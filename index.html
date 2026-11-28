@@ -3771,7 +3771,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     if(cur.h||cur.lines.length) secs.push(cur); return secs; }
   const mBul=l=>/^[・\-•]/.test(l), mTxt=l=>l.replace(/^[・\-•]\s*/,"");
   function memoSum(m){ const S=memoParse(m.body), f=h=>S.find(x=>x.h.includes(h));
-    const said=f("言われた"), fixed=f("直した"); if(said||fixed){ const n=x=>x?x.lines.filter(l=>mBul(l)&&!/まだなし/.test(l)).length:0; return "言われたこと "+n(said)+"・直したこと "+n(fixed); }
+    const saids=S.filter(x=>x.h.includes("言われた")), fixed=f("直した"); if(saids.length||fixed){ const n=x=>x?x.lines.filter(l=>mBul(l)&&!/まだなし/.test(l)).length:0; return "言われたこと "+saids.reduce((a,x)=>a+n(x),0)+(saids.length>1?"（"+saids.length+"つの根っこ）":"")+"・直したこと "+n(fixed); }
     const how=f("やり方"); if(how){ const parts=how.lines.filter(mBul).map(l=>mTxt(l).split(/[：:]/)); const done=parts.filter(x=>x[1]&&x[1].trim()).length; return parts.map(x=>x[0]).join("・")+"（"+done+"/"+parts.length+" 記入）"; }
     const first=S.flatMap(x=>x.lines).find(Boolean)||m.memo||""; return first.length>40?first.slice(0,40)+"…":first; }
   let mrCur=null;
