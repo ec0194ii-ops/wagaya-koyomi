@@ -1596,6 +1596,20 @@ h1,h2,h3,h4,.sech h2,.mhead h2,.oc2 h3,.tile .tx b,.datebig .dw,.brand b{font-fa
 .mrsec ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}.mrsec li{position:relative;padding:5px 0 5px 16px;font-size:14px;line-height:1.55;border-bottom:1px dashed var(--line)}.mrsec li:last-child{border-bottom:0}
 .mrsec li::before{content:"";position:absolute;left:3px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--accent)}.mrsec li b{margin-right:8px}
 .mrsec .z,.mrempty{color:var(--faint,#aaa)}.mrnext{font-size:12.5px;color:var(--muted);margin:0}.mract{display:flex;justify-content:flex-end}
+
+.dfseg{display:flex;gap:4px;margin-bottom:8px}.dfseg button{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 0;font:inherit;font-size:13px;color:var(--muted)}.dfseg button[aria-pressed=true]{background:var(--fg);color:var(--paper);border-color:var(--fg)}
+.dfnote{display:none;font-size:12.5px;background:var(--c-yellow,#fdf3d6);border-radius:10px;padding:8px 10px;margin:0 0 8px;line-height:1.55}.dflow[data-mode=hd] .dfnote{display:block}
+.dfb{position:relative;border-radius:14px;padding:8px 10px 4px;margin-bottom:8px;background:var(--sunk)}
+.dfb.on{background:color-mix(in srgb,var(--accent) 12%,var(--paper));box-shadow:0 0 0 2px var(--accent) inset}
+.dfbh{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}.dfbh b{font-size:14px}.dfbh small{font-size:11px;color:var(--muted)}.dfbh .now{display:none;margin-left:auto;font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:1px 8px}.dfb.on .now{display:inline-block}
+.dfl{position:relative;margin-left:16px;border-left:2px dashed var(--line)}
+.dfs{position:relative;display:flex;gap:10px;padding:7px 0 7px 12px}.dfs::before{content:"";position:absolute;left:-6px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.dfs .ic{flex:none;width:30px;height:30px;border-radius:10px;background:var(--paper);display:grid;place-items:center;font-size:16px}
+.dfs b{display:block;font-size:13.5px}.dfs span{display:block;font-size:12px;color:var(--muted);line-height:1.55}
+.dfs .ws{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.dfs .w{font-style:normal;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 8px}
+.dfs .w.c{background:var(--c-orange,#fde8d7);color:#9a4a14}.dfs .w.k{background:var(--c-blue,#e3ecfa);color:#28456c}.dfs .w.h{background:var(--c-gray,#eee);color:var(--muted)}
+.dfh{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--accent);margin:14px 0 6px}
+.ovflow{display:block;width:100%;text-align:left;border:0;background:var(--sunk);border-radius:10px;padding:7px 10px;margin:6px 0 0;font:inherit;font-size:12.5px;color:var(--fg)}.ovflow b{margin-right:4px}
 </style>
 </head>
 <body>
@@ -1798,27 +1812,20 @@ h1,h2,h3,h4,.sech h2,.mhead h2,.oc2 h3,.tile .tx b,.datebig .dw,.brand b{font-fa
     <div class="sech"><div><div class="eyebrow">My manual</div><h2 data-ic="🗺️">しあわせマップ（取扱説明書）</h2></div><span class="sub" id="mnSub"></span></div>
     <div class="card" id="mnBox"></div>
   </div>
-  <div class="sec" data-mtab="goal" data-fold="flow">
-    <div class="sech"><div><div class="eyebrow">How I use koyomi</div><h2 data-ic="🗺️">こよみの使い方</h2></div><span class="sub">毎日・毎週・毎月</span></div>
-    <div class="card">
-      <div class="vfh">毎日</div>
-      <div class="vflow">
-        <div class="vfs"><span class="ic">🌅</span><div><b>朝「おはよう」</b><span>チャットで言うと、天気・電車・予定・昨日のやり残しが届く → こよみで朝のルーティンにチェック</span></div></div>
-        <div class="vfs"><span class="ic">💬</span><div><b>思いついたらチャットへ</b><span>「買い物、◯◯」「やること、◯◯」「メモ、◯◯」。整理はClaudeがやる</span></div></div>
-        <div class="vfs"><span class="ic">🌙</span><div><b>19:45 明日の準備</b><span>通知を見て明日に備える。帰ったら「ただいま」でやり残しを確認</span></div></div>
-        <div class="vfs"><span class="ic">✏️</span><div><b>寝る前に日記3行</b><span>🙏感謝・🌱前進・👨‍👩‍👧家族。ここで書くか、チャットで話す → 23:00 就寝</span></div></div>
-      </div>
-      <div class="vfh">毎週・毎月</div>
-      <div class="vflow">
-        <div class="vfs"><span class="ic">🧭</span><div><b>日曜の夜 ふりかえり</b><span>からだ・ニュース・5つの軸がまとめて届く → 1〜5で採点して返信 → 来週の軸を1つ決める → 今週の日記からベスト1を選ぶ（Claudeは候補を出すだけ）</span></div></div>
-        <div class="vfs"><span class="ic">📰</span><div><b>毎月1日 月のまとめ</b><span>ニュースの月まとめ。軸を見直して、足したいことがあれば次の版に。月末に週のベストから「今月のいちばん」を選ぶ</span></div></div>
-      </div>
-      <div class="vfh">どこに入れる？</div>
+  <div class="sec" data-mtab="goal" data-fold="flow" id="flowSec">
+    <div class="sech"><div><div class="eyebrow">My daily system</div><h2 data-ic="🗺️">わたしの1日の流れ</h2></div><span class="sub">毎日・毎週・毎月・年度</span></div>
+    <div class="card dflow">
+      <div class="dfseg" role="group" aria-label="平日と休日"><button type="button" data-df="wd" aria-pressed="true">平日</button><button type="button" data-df="hd" aria-pressed="false">休日</button></div>
+      <p class="dfnote" data-only="hd">休みの日は、ゆづや家族と一緒に起きる。ルーティンはやる。順番と時間を家族のペースに合わせて差し込む</p>
+<div class="dfb" data-band="morning" data-from="0" data-to="9"><div class="dfbh"><b>🌅 朝</b><small>起きてから出発まで</small><em class="now">いまここ</em></div><div class="dfl"><div class="dfs"><span class="ic">☀️</span><div><b>起きたら「おはよう」</b><span>起きた時刻がそのまま記録される（目標 平日6:00）</span><div class="ws"><i class="w c">💬 Claude</i></div></div></div><div class="dfs"><span class="ic">📋</span><div><b>届いたものを見る</b><span>天気・電車・からだ（睡眠・体重）・今日の予定・ごみの日・昨日のやり残し・👉今日の1つ・🥗とりたい食材</span><div class="ws"><i class="w c">💬 Claude</i></div></div></div><div class="dfs"><span class="ic">🚦</span><div><b>コースを決める</b><span>🟢フル／🟡時短／🔴1分版。出発時刻から逆算して、パパが選ぶ → 今日の時間割りが出る</span><div class="ws"><i class="w c">💬 Claude</i></div></div></div><div class="dfs"><span class="ic">✅</span><div><b>朝のルーティン</b><span>水→ストレッチ→運動→体重→シャワー→風呂掃除→着替え→朝ごはん→食器→歯磨き→洗濯物→ゴミ出し。チェックはこよみで、「いま◯◯」と送るとペースを返す</span><div class="ws"><i class="w k">📱 こよみ☀️今日</i><i class="w c">💬 Claude</i></div></div></div></div></div><div class="dfb" data-band="day" data-from="9" data-to="18"><div class="dfbh"><b>🏢 日中</b><small>出発〜帰宅</small><em class="now">いまここ</em></div><div class="dfl"><div class="dfs"><span class="ic">🍽️</span><div><b>食べたら伝える</b><span>写真でもひと言でもOK → カロリー・栄養を計算して記録。翌朝「昨日のふりかえり」になる</span><div class="ws"><i class="w c">💬 Claude</i><i class="w k">📱 こよみ✏️記録</i></div></div></div><div class="dfs"><span class="ic">💡</span><div><b>思いついたらひと言</b><span>「買い物、◯◯」「やること、◯◯」「見た、◯◯」「掃除、◯◯」「ママに言われた、◯◯」 → 整理して置き場所へ</span><div class="ws"><i class="w c">💬 Claude</i></div></div></div><div class="dfs"><span class="ic">🔁</span><div><b>習慣</b><span>英語（スタサプ）・運動。できたらこよみでチェック</span><div class="ws"><i class="w k">📱 こよみ✏️記録</i></div></div></div></div></div><div class="dfb" data-band="night" data-from="18" data-to="24"><div class="dfbh"><b>🌙 夜</b><small>帰宅〜23:00就寝</small><em class="now">いまここ</em></div><div class="dfl"><div class="dfs"><span class="ic">🏠</span><div><b>帰ったら「ただいま」</b><span>今日のやり残しと、23:00就寝までの夜の時間割りが届く</span><div class="ws"><i class="w c">💬 Claude</i></div></div></div><div class="dfs"><span class="ic">🍚</span><div><b>夕ごはん＝今を生きる</b><span>いまの実験：スマホを食卓に置かない・ゆづに話しかけられたら手を止めて顔を見る</span><div class="ws"><i class="w k">📱 こよみ🧭軸</i></div></div></div><div class="dfs"><span class="ic">✏️</span><div><b>寝る前に日記3行</b><span>🙏感謝・🌱前進・👨‍👩‍👧家族＋集中度。実験の○×もここで。チャットで話してもOK</span><div class="ws"><i class="w k">📱 こよみ✏️記録</i><i class="w c">💬 Claude</i></div></div></div><div class="dfs"><span class="ic">😴</span><div><b>23:00 就寝</b><span>睡眠はWatchが記録 → 翌朝の「睡眠と調子」に出る</span><div class="ws"><i class="w h">⌚ Watch</i></div></div></div></div></div>
+      <div class="dfh">くりかえし</div>
+<div class="dfb" data-band="week" data-from="-1" data-to="-1"><div class="dfbh"><b>🧭 毎週 日曜の夜</b><small>ふりかえり</small><em class="now">いまここ</em></div><div class="dfl"><div class="dfs"><span class="ic">🏅</span><div><b>今週のベスト1を選ぶ</b><span>日記から。Claudeは候補を3つ出すだけ</span><div class="ws"><i class="w k">📱 こよみ✏️記録</i></div></div></div><div class="dfs"><span class="ic">🧪</span><div><b>実験を評価して、次を決める</b><span>効いたら「自分のルール」としてしあわせマップへ。改善ノートからも1つ</span><div class="ws"><i class="w k">📱 こよみ🧭軸</i></div></div></div><div class="dfs"><span class="ic">✅</span><div><b>今週の3つを決める</b><span>来週やることを3つまで → 今日タブの「今週」に出る</span><div class="ws"><i class="w c">💬 Claude</i><i class="w k">📱 こよみ☀️今日</i></div></div></div></div></div><div class="dfb" data-band="month" data-from="-1" data-to="-1"><div class="dfbh"><b>📰 毎月 月末〜1日</b><small>月のまとめ</small><em class="now">いまここ</em></div><div class="dfl"><div class="dfs"><span class="ic">🌟</span><div><b>今月のいちばんを選ぶ</b><span>週のベスト1から1つ。写真と一緒に思い出に</span><div class="ws"><i class="w k">📱 こよみ✏️記録</i></div></div></div><div class="dfs"><span class="ic">📊</span><div><b>月の目標をふりかえる・決める</b><span>カレンダーで終わった月の「どこまでできたか」を見て、来月の目標を自分で決める</span><div class="ws"><i class="w k">📱 こよみ📅計画</i></div></div></div></div></div><div class="dfb" data-band="year" data-from="-1" data-to="-1"><div class="dfbh"><b>📅 年度・年に数回</b><small>4月〜翌3月</small><em class="now">いまここ</em></div><div class="dfl"><div class="dfs"><span class="ic">🎬</span><div><b>プランA・B・Cの見直し</b><span>進み具合を見て、必要ならプランを切り替える。お金はざっくりの数字だけ年に数回</span><div class="ws"><i class="w k">📱 こよみ📅計画</i></div></div></div><div class="dfs"><span class="ic">🗺️</span><div><b>目的としあわせマップを見直す</b><span>家族4人の幸せ → 5つの柱。足したいことがあれば次の版に</span><div class="ws"><i class="w k">📱 こよみ🧭軸</i></div></div></div></div></div>
+      <div class="dfh">どこに入れる？</div>
       <div class="vflow">
         <div class="vfs"><span class="ic">📅</span><div><b>日時が決まっている → 予定</b><span>家族に関係ある部分だけ家族の予定に</span></div></div>
         <div class="vfs"><span class="ic">✅</span><div><b>やること → やること</b><span>2か月以上先のものは「先のお知らせ」にしまっておく</span></div></div>
         <div class="vfs"><span class="ic">🛒</span><div><b>家族で使うもの → 買い物</b><span>自分用は「くらし帳」の欲しいものへ</span></div></div>
-        <div class="vfs"><span class="ic">🤔</span><div><b>迷ったら → 5つの軸</b><span>Claudeが軸に照らして整理。決めるのはパパ</span></div></div>
+        <div class="vfs"><span class="ic">🗺️</span><div><b>わかったこと・コツ → しあわせマップ</b><span>中身は掃除メモ・改善ノート・見た読んだなど、それぞれの置き場所に</span></div></div>
       </div>
     </div>
   </div>
@@ -4483,6 +4490,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       const td=O.today&&O.today.date===todayKey?O.today.text:null, gt=!td?myTodos().filter(x=>!x.done&&gtOf(x)==="today")[0]:null;
       const tb=el("div","today"); tb.append(el("b","","👉 今日の1つ"), document.createTextNode(td||(gt?gt.title:"「おはよう」のときに一緒に決めます"))); w.append(tb);
       const wk=O.week&&O.week.to>=todayKey?O.week:null; const wl=el("p","ovwk"); wl.append(el("b","","✅ 今週 "), wk&&(wk.items||[]).length?wk.items.join("・"):"日曜のふりかえりで3つまで決めます"); w.append(wl);
+      { const st=dfStep(), fl=el("button","ovflow"); fl.type="button"; fl.append(el("b","","🗺 いま "+st[0]), document.createTextNode(" "+st[1]+" ›")); fl.addEventListener("click",()=>{ setMeTab("goal"); setTimeout(()=>{ const f=$("flowSec"); if(f){ f.classList.remove("folded"); f.scrollIntoView({block:"start",behavior:"smooth"}); } },60); }); w.append(fl); }
       const mk=ovMarks().filter(m=>m.date>=todayKey)[0]; const more=el("button","ovmore",(mk?"⏳ "+mk.ic+" "+mk.label+"まであと"+daysTo(mk.date)+"日　":"")+"📅 計画・進捗 ›"); more.type="button"; more.addEventListener("click",()=>setMeTab("dash")); w.append(more);
       return w; }
     if((O.focus||[]).length){ const f=el("div","fc"); f.append("いま力を入れる"); O.focus.forEach(x=>f.append(el("span","",(x.ic||"")+" "+x.label))); if(O.focusNote) f.title=O.focusNote; w.append(f); }
@@ -4677,6 +4685,13 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     // ④ 次に試すこと
     if(tryi.length){ box.append(el("div","mnh","🧪 次に試すこと")); tryi.forEach(e=>{ const r=el("div","mntry"); r.append(el("b","",(e.status==="running"?"いま：":md(e.start)+"〜：")+(e.action||sh(e))), el("small","","仮説："+(e.hypothesis||"")+(e.measure?"／測る："+e.measure:""))); box.append(r); }); }
   }
+
+  /* ---------- わたしの1日の流れ：平日／休日の切り替えと「いまここ」 ---------- */
+  function dfMark(){ const box=document.querySelector(".dflow"); if(!box) return; const h=new Date().getHours()+new Date().getMinutes()/60, dow=new Date().getDay();
+    box.querySelectorAll(".dfb").forEach(b=>{ const f=+b.dataset.from, t=+b.dataset.to; let on=f>=0&&h>=f&&h<t; if(b.dataset.band==="week") on=dow===0&&h>=18; b.classList.toggle("on",on); }); }
+  function dfStep(){ const h=new Date().getHours(); return h<9?["🌅 朝","おはよう → コースを決めてルーティン"]:h<18?["🏢 日中","食べたら伝える・思いついたらひと言"]:["🌙 夜","ただいま → ご飯は今を生きる → 日記3行 → 23:00"]; }
+  document.addEventListener("click",ev=>{ const b=ev.target.closest(".dfseg button"); if(!b) return; const v=b.dataset.df, box=b.closest(".dflow"); box.querySelectorAll(".dfseg button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false")); box.dataset.mode=v; });
+  setTimeout(dfMark,0); setInterval(dfMark,60000);
   /* ---------- 今日のダッシュボード ---------- */
   function renderDash(){
     const box=$("meDash"); if(!box) return; box.replaceChildren();
