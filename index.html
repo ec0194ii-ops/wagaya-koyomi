@@ -1589,6 +1589,13 @@ h1,h2,h3,h4,.sech h2,.mhead h2,.oc2 h3,.tile .tx b,.datebig .dw,.brand b{font-fa
 .mmsub .mmf{margin-left:12px}.mmf.z .t{color:var(--faint,#aaa);font-size:12px}
 .mmsoon{font-size:11.5px;color:var(--muted);margin:4px 0 0 14px}
 .mmlk{display:flex;flex-wrap:wrap;gap:4px;padding:6px 0 2px 14px}.mmlk button{border:1px solid var(--c);background:var(--cb);border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;color:var(--fg)}
+
+.mcseg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 0 6px}.mcseg button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;color:var(--muted)}.mcseg button[aria-pressed=true]{background:var(--fg);color:var(--paper);border-color:var(--fg)}
+.mrbody{display:flex;flex-direction:column;gap:12px}.mrcat{align-self:flex-start;font-size:11px;background:var(--sunk);color:var(--muted);border-radius:999px;padding:2px 9px}
+.mrsec h4{font-size:12.5px;color:var(--accent);margin:0 0 4px;letter-spacing:.04em}.mrsec p{margin:0 0 4px;font-size:14px;line-height:1.65}
+.mrsec ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}.mrsec li{position:relative;padding:5px 0 5px 16px;font-size:14px;line-height:1.55;border-bottom:1px dashed var(--line)}.mrsec li:last-child{border-bottom:0}
+.mrsec li::before{content:"";position:absolute;left:3px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--accent)}.mrsec li b{margin-right:8px}
+.mrsec .z,.mrempty{color:var(--faint,#aaa)}.mrnext{font-size:12.5px;color:var(--muted);margin:0}.mract{display:flex;justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -1949,6 +1956,14 @@ h1,h2,h3,h4,.sech h2,.mhead h2,.oc2 h3,.tile .tx b,.datebig .dw,.brand b{font-fa
   </div>
 </section>
 
+<div class="scrim" id="mrScrim" hidden>
+  <div class="sheet" id="mrSheet" role="dialog" aria-modal="true" aria-labelledby="mrTitle">
+    <div class="grab"></div>
+    <div class="shh"><h3 id="mrTitle"></h3><button type="button" class="lnk" id="mrClose" style="font-size:14px">閉じる</button></div>
+    <div id="mrBody" class="mrbody"></div>
+    <div class="mract"><button type="button" class="btn sm ghost" id="mrEdit">✏️ 編集</button></div>
+  </div>
+</div>
 <div class="scrim" id="kuScrim" hidden>
   <form class="sheet" id="kuForm" role="dialog" aria-modal="true" aria-labelledby="kuTitle" autocomplete="off">
     <div class="grab"></div>
@@ -3749,7 +3764,29 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
 
   /* ---------- パパのノート: personal space (server keeps it to the owner) ---------- */
   const meName=()=>{ const m=window.__koyomiMe?window.__koyomiMe():"papa"; return m==="mama"?"ママ":"パパ"; };
-  let kuMode="thing", kuEditing=null;
+  let kuMode="thing", kuEditing=null, kuMCatF="all";
+  /* ---------- わが家メモ：読む画面（【見出し】と「・」を整えて表示）と一覧の要約 ---------- */
+  function memoParse(body){ const secs=[]; let cur={h:"",lines:[]}; String(body||"").split("\n").forEach(l=>{ const t=l.trim(); const m=t.match(/^【(.+?)】\s*(.*)$/);
+      if(m){ if(cur.h||cur.lines.length) secs.push(cur); cur={h:m[1],lines:m[2]?[m[2]]:[]}; } else if(t) cur.lines.push(t); });
+    if(cur.h||cur.lines.length) secs.push(cur); return secs; }
+  const mBul=l=>/^[・\-•]/.test(l), mTxt=l=>l.replace(/^[・\-•]\s*/,"");
+  function memoSum(m){ const S=memoParse(m.body), f=h=>S.find(x=>x.h.includes(h));
+    const said=f("言われた"), fixed=f("直した"); if(said||fixed){ const n=x=>x?x.lines.filter(l=>mBul(l)&&!/まだなし/.test(l)).length:0; return "言われたこと "+n(said)+"・直したこと "+n(fixed); }
+    const how=f("やり方"); if(how){ const parts=how.lines.filter(mBul).map(l=>mTxt(l).split(/[：:]/)); const done=parts.filter(x=>x[1]&&x[1].trim()).length; return parts.map(x=>x[0]).join("・")+"（"+done+"/"+parts.length+" 記入）"; }
+    const first=S.flatMap(x=>x.lines).find(Boolean)||m.memo||""; return first.length>40?first.slice(0,40)+"…":first; }
+  let mrCur=null;
+  function openMemoRead(m){ mrCur=m; $("mrTitle").textContent=m.title||"（名前なし）"; const B=$("mrBody"); B.replaceChildren();
+    if(m.cat) B.append(el("span","mrcat",m.cat));
+    const S=memoParse(m.body); if(!S.length) B.append(el("p","empty","まだ中身がありません。"));
+    S.forEach(sec=>{ const w=el("section","mrsec"); if(sec.h) w.append(el("h4","",sec.h)); let ul=null;
+      sec.lines.forEach(l=>{ if(mBul(l)){ if(!ul){ ul=el("ul"); w.append(ul); } const li=el("li"); const t=mTxt(l), k=t.match(/^([^：:]{1,14})[：:]\s*(.*)$/);
+          if(k){ li.append(el("b","",k[1])); li.append(k[2]?document.createTextNode(k[2]):el("span","mrempty","（まだ）")); } else li.textContent=t; if(/まだなし|^（.*）$/.test(t)) li.className="z"; ul.append(li); }
+        else { ul=null; const p=el("p","",l.replace(/^→\s*/,"→ ")); if(/^（.*）$/.test(l)) p.className="z"; w.append(p); } });
+      B.append(w); });
+    if(m.next) B.append(el("p","mrnext","📅 次に替える・更新する日："+md(m.next)));
+    $("mrScrim").hidden=false; }
+  setTimeout(()=>{ $("mrClose").addEventListener("click",()=>{ $("mrScrim").hidden=true; }); $("mrScrim").addEventListener("click",e=>{ if(e.target===$("mrScrim")) $("mrScrim").hidden=true; });
+    $("mrEdit").addEventListener("click",()=>{ $("mrScrim").hidden=true; if(mrCur) openKu("memo",mrCur); }); },0);
   /* routine history: months {"m202611":"0010110…"} — one character per day ("1" = done). (The API only allows [A-Za-z0-9_] keys,
      so the old {"2026-11-07":1} log could never be saved.) Old log entries are still read if any exist. */
   // 習慣のメニュー（決めたハウ）：r.menu={weekday:[{t,min}],weekend:[...],min:"最低ライン"}、r.menuDone={"dYYYYMMDD":"0101"}。全部できた日をその習慣の「できた日」にする
@@ -3858,11 +3895,13 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       if(!list.length) box.append(el("p","empty",q?"見つかりませんでした。":"シャンプー、パジャマ、洗剤…「いつもの」を登録しておくと、買うときに迷いません。"));
     } else if(kuMode==="memo"){
       const soon=addDays(todayKey,30);
-      const list=memos.filter(m=>hit(m.title,m.body,m.cat)).sort((a,b)=>String(a.cat).localeCompare(String(b.cat),"ja")||String(a.title).localeCompare(String(b.title),"ja"));
+      const cats=[...new Set(memos.map(m=>m.cat||"その他"))].sort((a,b)=>a.localeCompare(b,"ja"));
+      if(cats.length>1){ const cs=el("div","mcseg"); [["all","すべて "+memos.length]].concat(cats.map(c=>[c,c.replace(/（.*）/,"")+" "+memos.filter(m=>(m.cat||"その他")===c).length])).forEach(([c,l])=>{ const b=el("button","",l); b.type="button"; b.setAttribute("aria-pressed",kuMCatF===c?"true":"false"); b.addEventListener("click",()=>{ kuMCatF=c; renderKu(); }); cs.append(b); }); box.append(cs); }
+      const list=memos.filter(m=>hit(m.title,m.body,m.cat)&&(kuMCatF==="all"||(m.cat||"その他")===kuMCatF)).sort((a,b)=>String(a.cat).localeCompare(String(b.cat),"ja")||String(a.title).localeCompare(String(b.title),"ja"));
       let cat=null;
-      list.forEach(m=>{ if(m.cat!==cat){ cat=m.cat; box.append(el("div","kuh",cat||"その他")); }
+      list.forEach(m=>{ if(kuMCatF==="all"&&m.cat!==cat){ cat=m.cat; box.append(el("div","kuh",cat||"その他")); }
         const r=el("div","kuit"); const b=el("button","tx"); b.type="button";
-        b.append(el("b","",m.title||"（名前なし）"), el("small","",String(m.body||"").replace(/\n+/g," / ")||m.memo||"")); b.addEventListener("click",()=>openKu("memo",m)); r.append(b);
+        b.append(el("b","",m.title||"（名前なし）"), el("small","",memoSum(m))); b.addEventListener("click",()=>openMemoRead(m)); r.append(b);
         if(m.next){ const late=m.next<todayKey, near=m.next<=soon; const t=el("span","go",(late?"⚠ ":"")+md(m.next)); if(!near) t.style.color="var(--muted)"; r.append(t); }
         box.append(r); });
       if(!list.length) box.append(el("p","empty",q?"見つかりませんでした。":"ゆづの服のサイズ、エアコンの型番、浄水器のフィルター交換日…覚えておきたいことを置いておく場所です。"));
@@ -4609,7 +4648,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     // ② マインドマップ：家族4人の幸せ → 5つの柱 → 枝（何を整える） → わかったこと（自分／研究／試す）
     const mm=el("div","mmap"); const core=el("div","mmc"); core.append(el("b","","🏠 家族4人の幸せ"), el("small","","健康・思い出・相棒・暮らしの力・知見")); mm.append(core);
     const brs=el("div","mmbs"), all=done.concat(tryi);
-    const goMemo=re=>()=>{ const m=memos.find(x=>re.test(x.title||"")); if(m) openKu("memo",m); else status("まだメモがありません"); };
+    const goMemo=re=>()=>{ const m=memos.find(x=>re.test(x.title||"")); if(m) openMemoRead(m); else status("まだメモがありません"); };
     const goKu=(mode,q)=>()=>{ setMeTab("life"); setKu(mode); $("kuQ").value=q||""; renderKu(); setTimeout(()=>$("kuQ").scrollIntoView({block:"start",behavior:"smooth"}),40); };
     const goMedia=()=>{ setMeTab("life"); setTimeout(()=>$("mdGrid").scrollIntoView({block:"start",behavior:"smooth"}),40); };
     const PIL=[
