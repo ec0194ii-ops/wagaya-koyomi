@@ -1,4 +1,5 @@
-// わが家のこよみ ウィジェット（Scriptable用） v3
+// わが家のこよみ ウィジェット（Scriptable用） v4
+// v4：習慣に読書、カロリーと「今日の1つ」を追加
 // v3：習慣（朝・英語・運動・日記）と今日の予報を一番上に。Parameter「カレンダー」で前の月＋週の表示
 // 月・週・今日のタイムラインを出します。
 // 予定はiPhoneのカレンダーに追加した「わが家のこよみ」から読みます（設定 → カレンダーアプリに表示）。
@@ -96,9 +97,10 @@ function habitList(h) {
   const k = h.today, out = [];
   if (h.morning) out.push({ ic: "🌅", label: "朝", st: mrState(h.morning, k), sk: streak(x => mrState(h.morning, x) > 0, k) });
   const find = re => (h.routines || []).find(r => re.test(r.title || ""));
-  const en = find(/英語/), ex = find(/運動/);
-  if (en) out.push({ ic: "📖", label: "英語", st: rtState(en, k), sk: streak(x => rtState(en, x) > 0, k), min: en.menuMin });
-  if (ex) out.push({ ic: "🏃", label: "運動", st: rtState(ex, k), sk: streak(x => rtState(ex, x) > 0, k) });
+  const en = find(/英語/), ex = find(/運動/), rd = find(/読書/);
+  if (en) out.push({ ic: "🇬🇧", label: "英語", st: rtState(en, k), sk: streak(x => rtState(en, x) > 0, k), min: en.menuMin });
+  if (ex) out.push({ ic: "🏃", label: "運動", st: rtState(ex, k), sk: streak(x => rtState(ex, x) > 0, k), min: ex.menuMin });
+  if (rd) out.push({ ic: "📚", label: "読書", st: rtState(rd, k), sk: streak(x => rtState(rd, x) > 0, k), min: rd.menuMin });
   const dy = x => { const n = +((h.diary || {})[x] || 0); return n >= 3 ? 2 : n ? 1 : 0; };
   out.push({ ic: "✏️", label: "日記", st: dy(k), sk: streak(x => dy(x) > 0, k) });
   return out;
@@ -120,8 +122,13 @@ function habitRow(w, h, compact) {
   });
   return hs;
 }
+// 今日のカロリーと「今日の1つ」を1行で
+function todayLine(w, h) { const m = h.meal || {}, parts = [];
+  if (m.goal) parts.push("🍽 " + Math.round(+m.kcal || 0).toLocaleString() + " / " + Math.round(+m.goal).toLocaleString() + "kcal");
+  if (h.today1) parts.push("👉 " + h.today1);
+  if (parts.length) { txt(w, parts.join("　"), 10.5, C.fg, true); w.addSpacer(2); } }
 function minLine(w, hs) { const left = hs.filter(x => x.st === 0); if (!left.length) { txt(w, "🎉 今日の習慣、全部ゼロじゃない！", 10.5, new Color("#448361"), true); return; }
-  const en = left.find(x => x.label === "英語"); txt(w, "まだ：" + left.map(x => x.label).join("・") + (en && en.min ? "　最低ライン→" + en.min : "　1分だけでもOK"), 10, C.muted, true); }
+  const f = left.find(x => x.min); txt(w, "まだ：" + left.map(x => x.label).join("・") + (f ? "　最低ライン→" + f.label + "：" + f.min : "　1分だけでもOK"), 10, C.muted, true); }
 
 // 今日のタイムライン（済んだ予定はうすく、いまの位置に赤い線）
 function timeline(col, todayEvs, max, size) {
@@ -245,6 +252,7 @@ async function habitWidget(d, h, family, todayEvs) {
   head(w, d); w.addSpacer(6);
   const hs = habitRow(w, h, family === "medium"); w.addSpacer(4);
   const fc = forecast(h); if (fc) { txt(w, fc, 10.5, C.fg, true); w.addSpacer(2); }
+  todayLine(w, h);
   minLine(w, hs);
   if (family === "large" || family === "extraLarge") {
     w.addSpacer(10); const row = w.addStack(); row.topAlignContent();
