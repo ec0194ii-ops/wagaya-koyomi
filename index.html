@@ -4637,7 +4637,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     if(values) values.axes.forEach(a=>{ const r=el("div","dbax"); const n=axScore(lastR,a); r.append(el("span","ic",a.ic), el("span","l",a.name)); const sp=el("div","vspark"); revs.forEach(rv=>{ const v=axScore(rv,a); const i=el("i",v?"":"na"); i.style.height=(v?v/5*100:12)+"%"; sp.append(i); }); r.append(sp, el("b","",n?n+"":"–")); r.addEventListener("click",()=>setMeTab("goal")); A.append(r); });
   }
   /* ---------- 📘 わたしの取扱説明書：実験・自分の経験・研究で「わかったこと」を分野ごとに ---------- */
-  const MN_LV=[["睡眠","😴"],["お酒","🍺"],["食事・水分","🍽️"],["運動","🏃"],["スマホ・環境","📱"],["書く・こころ","✍️"],["写真・思い出","📸"],["家族イベント","🎉"],["ママとの関係","💞"],["育児","🍼"],["掃除","🧽"],["料理","🍳"],["ファッション","👔"],["知見","🌏"]], MN_EF=[["集中","🎯"],["気分","🙂"],["からだ","💪"],["家族","👨‍👩‍👧"]];
+  const MN_LV=[["睡眠","😴"],["お酒","🍺"],["食事・水分","🍽️"],["運動","🏃"],["スマホ・環境","📱"],["書く・こころ","✍️"],["写真・思い出","📸"],["家族イベント","🎉"],["ママとの関係","💞"],["家族と向き合う","👀"],["育児","🍼"],["掃除","🧽"],["料理","🍳"],["ファッション","👔"],["知見","🌏"]], MN_EF=[["集中","🎯"],["気分","🙂"],["からだ","💪"],["家族","👨‍👩‍👧"]];
   let mnOpen=null;
   function renderManual(){ const box=$("mnBox"); if(!box) return; box.replaceChildren();
     const isMe=e=>!/研究/.test(e.source||""), lv=e=>e.lever||String(e.area||"その他").split("・")[0], sh=e=>e.short||e.rule||e.result||e.action||"";
@@ -4654,7 +4654,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     const PIL=[
       {k:"health",ic:"💪",n:"健康",h:200,lv:["睡眠","お酒","食事・水分","運動","スマホ・環境","書く・こころ"]},
       {k:"memory",ic:"📸",n:"思い出",h:25,lv:["写真・思い出","家族イベント"]},
-      {k:"partner",ic:"🤝",n:"相棒",h:330,lv:["ママとの関係","育児"],ln:[["🤝 改善ノート",goMemo(/改善ノート/)]],soon:"育児は、ゆづと2人目の年齢に合わせて（まずは新生児期から）"},
+      {k:"partner",ic:"🤝",n:"相棒",h:330,lv:["ママとの関係","家族と向き合う","育児"],ln:[["🤝 改善ノート",goMemo(/改善ノート/)]],soon:"育児は、ゆづと2人目の年齢に合わせて（まずは新生児期から）"},
       {k:"life",ic:"🧽",n:"暮らしの力",h:140,lv:["掃除","料理","ファッション"],ln:[["🧽 掃除メモ",goKu("memo","掃除")],["🍳 わが家の料理",goKu("recipe","")]]},
       {k:"know",ic:"🌏",n:"知見",h:265,lv:["知見"],ln:[["🎬 見た・読んだ",goMedia],["🌏 知見マップ",goMemo(/知見マップ/)]]}];
     const known=new Set(PIL.flatMap(P=>P.lv)); all.filter(e=>!known.has(lv(e))).forEach(e=>{ if(!PIL[0].lv.includes(lv(e))) PIL[0].lv.push(lv(e)); });
