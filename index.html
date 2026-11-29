@@ -678,6 +678,7 @@ a.btn{text-decoration:none;display:inline-block}
 .mrmama{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--c-purple);font-size:12.5px} .mrmama span{color:var(--muted)}
 .mrit{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer} .mrit:last-child{border-bottom:0}
 .mrit span{flex:1} .mrt{flex:none;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lvtag{flex:none;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--ac,#5b4a8a);color:#fff;opacity:.85} .lvtag.must{background:#d9534f} .lvwhy{display:block;font-size:11.5px;color:var(--muted)} .lvhd{font-size:12px;color:var(--muted);margin:10px 2px 2px;font-weight:700}
 .mrit input{width:20px;height:20px;accent-color:var(--accent);flex:none} .mrit.on span{color:var(--muted);text-decoration:line-through}
 .mrg{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;height:56px} .mrd{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .mrd i{display:block;width:100%;background:var(--accent);opacity:.45;border-radius:3px 3px 0 0} .mrd i.full{opacity:1} .mrd small{font-size:9.5px;color:var(--muted);margin-top:2px}
@@ -1877,6 +1878,10 @@ h1,h2,h3,h4,.sech h2,.mhead h2,.oc2 h3,.tile .tx b,.datebig .dw,.brand b{font-fa
   <div class="sec" id="mrSec" data-mtab="today" data-fold="morning" hidden>
     <div class="sech"><div><div class="eyebrow">Morning</div><h2 id="mrTitle" data-ic="🌅">朝のルーティン</h2></div><span class="sub" id="mrSub"></span></div>
     <div class="card"><div class="mrbar"><i id="mrFill"></i></div><div id="mrList"></div><div id="mrHist"></div></div>
+  </div>
+  <div class="sec" id="lvSec" data-mtab="today" data-fold="leave" hidden>
+    <div class="sech"><div><div class="eyebrow">Before you go</div><h2 id="lvTitle" data-ic="🎒">家を出る前の持ち物</h2></div><span class="sub" id="lvSub"></span></div>
+    <div class="card"><div id="lvList"></div></div>
   </div>
   <div class="sec" id="ntSec" data-mtab="today" data-fold="night" hidden>
     <div class="sech"><div><div class="eyebrow">Night</div><h2 id="ntTitle" data-ic="🌙">夜のチェック</h2></div><span class="sub" id="ntSub"></span></div>
@@ -3874,7 +3879,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
         for(let i=0;i<26*7;i++){ const k=addDays(start,i); const c=el("i",k>todayKey?"fu":lg[k]?"on":""); c.title=md(k); g.append(c); }
         w.append(g); hb.append(w); }); }
     const dn=rts.filter(r=>rtLog(r)[todayKey]).length; $("meRtSub").textContent=rts.length?"今日 "+dn+"/"+rts.length:"";
-    renderKu(); try{ renderMedia(); }catch(e){ console.warn(e); } renderBody(); renderNews(); renderMorning(); try{ renderNight(); }catch(e){ console.warn(e); } renderDiary(); renderMeal(); renderGoal(); renderWants(); renderGtd(); renderDayMemo(); renderDash(); renderBoard(); renderManual();
+    renderKu(); try{ renderMedia(); }catch(e){ console.warn(e); } renderBody(); renderNews(); renderMorning(); try{ renderLeave(); }catch(e){ console.warn(e); } try{ renderNight(); }catch(e){ console.warn(e); } renderDiary(); renderMeal(); renderGoal(); renderWants(); renderGtd(); renderDayMemo(); renderDash(); renderBoard(); renderManual();
   }
   $("meRtForm").addEventListener("submit",async ev=>{ ev.preventDefault(); const v=$("meRtIn").value.trim(); if(!v||!db) return; $("meRtIn").value="";
     try{ await db.collection("routines").add({title:v,log:{},createdAt:new Date().toISOString()}); }catch(e){ status("追加できませんでした。",true); } });
@@ -4838,6 +4843,19 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   function mrStat(c,k){ const {mins}=mrCourse(c,k), raw=mrRaw(c,k); let n=0,t=0; c.steps.forEach((_,i)=>{ if(!(mins[i]>0)||raw[i]==="s") return; t++; if(raw[i]==="1") n++; }); return {n,t}; }
   async function mrSave(c,patch){ if(!db) return; try{ await db.collection("notes").doc(c.id).update(patch); }catch(e){ status("保存できませんでした。",true); } }
   function mrTrim(o){ const ks=Object.keys(o).sort(); ks.slice(0,Math.max(0,ks.length-45)).forEach(k=>delete o[k]); return o; }
+  /* 🎒 家を出る前の持ち物（key:"leave"）：steps = いつもの持ち物。extra = {dYYYYMMDD:[{t,tag,why}]} はその日だけ（手袋（推奨）・傘・お土産など、Claudeが朝に入れる）。
+     done[dYYYYMMDD] は steps のあとに extra を続けて1文字ずつ */
+  function renderLeave(){ const sec=$("lvSec"); if(!sec) return; const c=checklists.find(x=>x.key==="leave"); sec.hidden=!c; if(!c) return;
+    $("lvTitle").textContent=c.title||"家を出る前の持ち物"; const L=$("lvList"); L.replaceChildren();
+    const ex=((c.extra||{})[mrKey(todayKey)]||[]).filter(x=>x&&x.t), items=c.steps.map(t=>({t})).concat(ex.map(x=>Object.assign({today:true},x)));
+    const v=String((c.done||{})[mrKey(todayKey)]||""), raw=items.map((_,i)=>v[i]||"0");
+    const write=(i,ch)=>{ const cur=raw.slice(); cur[i]=ch; const done=Object.assign({},c.done||{}); done[mrKey(todayKey)]=cur.join(""); return mrSave(c,{done:mrTrim(done)}); };
+    const row=(it,i)=>{ const on=raw[i]==="1"; const r=el("label","mrit"+(on?" on":"")); const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=on;
+      cb.addEventListener("change",()=>{ cb.disabled=true; write(i,cb.checked?"1":"0"); });
+      const sp=el("span","",it.t); if(it.why) sp.append(el("small","lvwhy",it.why)); r.append(cb,sp); if(it.tag) r.append(el("small","lvtag"+(it.tag==="必須"?" must":""),it.tag)); return r; };
+    if(ex.length){ L.append(el("div","lvhd","☀️ 今日だけ")); ex.forEach((it,j)=>L.append(row(it,c.steps.length+j))); L.append(el("div","lvhd","いつもの")); }
+    c.steps.forEach((t,i)=>L.append(row({t},i)));
+    const n=raw.filter(x=>x==="1").length; $("lvSub").textContent=n+"/"+items.length+(n===items.length?" 🎉 いってらっしゃい":""); }
   // 🌙 夜のチェック（朝のルーティンの夜版：実験・日記・みてね・就寝）
   function renderNight(){ const sec=$("ntSec"); if(!sec) return; const c=checklists.find(x=>x.key==="night"); sec.hidden=!c; if(!c) return;
     $("ntTitle").textContent=c.title||"夜のチェック"; const L=$("ntList"); L.replaceChildren();
