@@ -1615,6 +1615,8 @@ h1,h2,h3,h4,.sech h2,.mhead h2,.oc2 h3,.tile .tx b,.datebig .dw,.brand b{font-fa
 .mrph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mrph .ph{aspect-ratio:4/3;border:0.5px solid var(--line);border-radius:10px;background:var(--sunk) center/cover no-repeat;font:inherit;color:var(--muted)}
 .mrlnk{display:inline-block;font-size:13.5px;font-weight:700;color:var(--accent);text-decoration:none;padding:6px 0}
 .mrbig{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:12px}.mrbig[hidden]{display:none}.mrbig img{max-width:100%;max-height:90vh;object-fit:contain}.mrbig .tbtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;background:#fff;color:#222}
+
+.grt{margin:10px 0 0;background:var(--c-yellow,#fdf3d6);border-radius:14px;padding:10px 14px}.grt small{display:block;font-size:11.5px;font-weight:700;color:#8a6a10;margin-bottom:4px}.grt ul{margin:0;padding-left:1.1em}.grt li{font-size:14px;line-height:1.7}.grt .empty{font-size:12.5px;margin:0}
 </style>
 </head>
 <body>
@@ -1807,6 +1809,7 @@ h1,h2,h3,h4,.sech h2,.mhead h2,.oc2 h3,.tile .tx b,.datebig .dw,.brand b{font-fa
   </div>
   <div class="sec" data-mtab="goal">
     <div class="vpur" id="vPurpose"></div>
+    <div class="grt" id="vGrat"></div>
   </div>
   <div class="sec" data-mtab="goal">
     <div class="sech"><div><div class="eyebrow">Values</div><h2 data-ic="🧭">5つの軸</h2></div><span class="sub" id="vVer"></span></div>
@@ -4194,6 +4197,8 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     const pb=$("vPurpose"); if(!pb) return; pb.replaceChildren();
     if(!values){ pb.append(el("small","","MY PURPOSE"), el("p","","人生の目的と大切にしたいことは、Claudeとの相談で決めるとここに出ます。")); $("vAxes").replaceChildren(); $("vRev").replaceChildren(); return; }
     pb.append(el("small","","MY PURPOSE ・ 人生の目的"), el("p","",values.purpose||""));
+    { const G=$("vGrat"); if(G){ G.replaceChildren(); const gl=(values.gratitude||[]).filter(Boolean); G.append(el("small","","🙏 いつもの感謝（疲れたとき・日曜のふりかえりに読み返す）"));
+      if(gl.length){ const ul=el("ul"); gl.forEach(t=>ul.append(el("li","",t))); G.append(ul); } else G.append(el("p","empty","健康・家族・仕事など、当たり前だけどありがたいことをパパの言葉で入れていきます。チャットで「感謝、◯◯」と送ってください。")); } }
     if(values.rules){ const rr=el("div","vrules"); [["🔁",values.rules.habit],["✏️",values.rules.daily],["🌙",values.rules.weekly],["🤔",values.rules.decide]].forEach(([l,t])=>{ if(t) rr.append(el("div","",l+" "+t)); }); pb.append(rr); }
     $("vVer").textContent="v"+(values.version||1)+(values.updatedAt?"・"+md(values.updatedAt)+"更新":"");
     renderPlans();
