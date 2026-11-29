@@ -4126,7 +4126,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   function renderDiary(){
     const L=$("dyList"); if(!L) return; L.replaceChildren();
     const t=diaries.find(d=>d.date===todayKey), o=dyParse(t&&t.text);
-    [["dyG","g"],["dyP","p"],["dyF","f"],["dyIn","x"]].forEach(([id,k])=>{ const inp=$(id); if(document.activeElement!==inp) inp.value=o[k]; inp.closest("label").classList.toggle("on",!!o[k]); });
+    [["dyG","g"],["dyP","p"],["dyF","f"],["dyIn","x"]].forEach(([id,k])=>{ const inp=$(id); if(document.activeElement!==inp&&inp.dataset.dirty!=="1") inp.value=o[k]; inp.closest("label").classList.toggle("on",!!o[k]); });
     const n=DY3.filter(([k])=>o[k]).length; $("dyCnt").textContent=n===3?"🎉 今日の3行そろいました":`今日 ${n}/3 行`;
     const wk=diaries.filter(d=>d.date>addDays(todayKey,-7)&&dyCount(d.text)===3).length;
     $("dySub").textContent=diaries.length?`3行そろった日 ${wk}/7（この1週間）`:"";
@@ -4173,12 +4173,20 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     months.forEach(m=>{ const mb=dbOf("m",m), wk=dbests.filter(x=>x.scope==="w"&&x.key.slice(0,7)===m).sort((a,b)=>a.key.localeCompare(b.key)); if(m===mon&&!mb&&wk.every(x=>x.key>=lw)) return;
       const g=el("details","dbm"); if(m===months[0]) g.open=true; const sm=el("summary"); sm.append(el("b","",m.slice(0,4)+"年"+(+m.slice(5))+"月"), el("span","",mb?"🌟 "+mb.text:wk.length+"週")); g.append(sm);
       wk.forEach(x=>{ const r=el("div","dbw"+(mb&&mb.text===x.text?" top":"")); r.append(el("small","",md(x.key)+"の週"), el("span","",(x.ic||"🏅")+" "+x.text)); g.append(r); }); W.append(g); }); }
-  $("dyForm").addEventListener("submit",async ev=>{ ev.preventDefault(); if(!db) return;
+  // 入力したら自動で保存（チェックを押さなくても消えない）
+  const DY_IDS=["dyG","dyP","dyF","dyIn"]; let dyTimer=null, dyLast=null;
+  async function dySave(manual){ if(!db) return; clearTimeout(dyTimer);
     const g=$("dyG").value.trim(), p=$("dyP").value.trim(), f=$("dyF").value.trim(), x=$("dyIn").value.trim();
-    const v=[g&&"🙏感謝："+g, p&&"🌱前進："+p, f&&"👨‍👩‍👧家族："+f, x].filter(Boolean).join("\n"); if(!v) return;
+    const v=[g&&"🙏感謝："+g, p&&"🌱前進："+p, f&&"👨‍👩‍👧家族："+f, x].filter(Boolean).join("\n");
     const id=dyId(todayKey), cur=diaries.find(d=>d.id===id);
-    try{ if(cur) await db.collection("notes").doc(id).update({text:v}); else await db.collection("notes").doc(id).set({type:"diary",date:todayKey,text:v,_private:true}); document.activeElement&&document.activeElement.blur(); status([g,p,f].every(Boolean)?"🎉 3行そろいました。おつかれさま":"日記を保存しました"); }
-    catch(e){ status("保存できませんでした。",true); } });
+    if(!v&&!cur){ DY_IDS.forEach(i=>$(i).dataset.dirty=""); return; }
+    if(cur&&cur.text===v){ DY_IDS.forEach(i=>$(i).dataset.dirty=""); if(manual) status("日記は保存ずみです"); return; }
+    try{ if(cur) await db.collection("notes").doc(id).update({text:v}); else await db.collection("notes").doc(id).set({type:"diary",date:todayKey,text:v,_private:true});
+      DY_IDS.forEach(i=>$(i).dataset.dirty="");
+      const all3=[g,p,f].every(Boolean); if(manual||(all3&&dyLast!==true)) status(all3?"🎉 3行そろいました。おつかれさま":"日記を保存しました"); dyLast=all3; }
+    catch(e){ if(manual) status("保存できませんでした。",true); } }
+  DY_IDS.forEach(i=>{ const inp=$(i); inp.addEventListener("input",()=>{ inp.dataset.dirty="1"; clearTimeout(dyTimer); dyTimer=setTimeout(()=>dySave(false),900); }); inp.addEventListener("blur",()=>{ if(inp.dataset.dirty==="1") dySave(false); }); });
+  $("dyForm").addEventListener("submit",async ev=>{ ev.preventDefault(); document.activeElement&&document.activeElement.blur(); await dySave(true); });
 
   /* ---------- わたしの軸（note type:"values"）と週のふりかえり（type:"review"） ---------- */
   const axScore=(r,a)=>{ const sc=(r&&r.scores)||{}; const v=sc[a.key]??sc[a.name]??Object.entries(sc).find(([k])=>a.name.includes(k)||k.includes(a.name.slice(0,2)))?.[1]; const n=+v; return n>=1&&n<=5?n:null; };
