@@ -1610,6 +1610,7 @@ h1,h2,h3,h4,.sech h2,.mhead h2,.oc2 h3,.tile .tx b,.datebig .dw,.brand b{font-fa
 .dfs .w.c{background:var(--c-orange,#fde8d7);color:#9a4a14}.dfs .w.k{background:var(--c-blue,#e3ecfa);color:#28456c}.dfs .w.h{background:var(--c-gray,#eee);color:var(--muted)}
 .dfh{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--accent);margin:14px 0 6px}
 .ovflow{display:block;width:100%;text-align:left;border:0;background:var(--sunk);border-radius:10px;padding:7px 10px;margin:6px 0 0;font:inherit;font-size:12.5px;color:var(--fg)}.ovflow b{margin-right:4px}
+.mrlink{flex:none;font-size:11.5px;font-weight:700;color:#fff;background:#d33a2c;border-radius:999px;padding:3px 9px;text-decoration:none;margin-left:6px}
 </style>
 </head>
 <body>
@@ -4824,7 +4825,9 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       const sk=raw[i]==="s", on=raw[i]==="1";
       const r=el("label","mrit"+(on?" on":"")+(sk?" sk":"")); const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=on; cb.disabled=sk;
       cb.addEventListener("change",()=>{ cb.disabled=true; write(i,cb.checked?"1":"0"); });
-      r.append(cb, el("span","",names[i]||st)); r.append(el("small","mrt",sk?"今日はなし":mins[i]+"分"));
+      r.append(cb, el("span","",names[i]||st));
+      ((c.links||{})[i]||[]).forEach(L0=>{ if(!/^https:\/\//.test(L0.u||"")) return; const a=el("a","mrlink",L0.t||"▶ 動画"); a.href=L0.u; a.target="_blank"; a.rel="noopener"; a.addEventListener("click",ev=>ev.stopPropagation()); r.append(a); });
+      r.append(el("small","mrt",sk?"今日はなし":mins[i]+"分"));
       if((c.skippable||[]).includes(i)&&!on){ const x=el("button","mrsk",sk?"戻す":"なし"); x.type="button"; x.addEventListener("click",ev=>{ ev.preventDefault(); write(i,sk?"0":"s"); }); r.append(x); }
       L.append(r); });
     if(mama.length){ const mm=el("div","mrmama"); mm.append(el("b","","👩 ママにお願い"), el("span","",mama.join("・"))); L.append(mm); }
