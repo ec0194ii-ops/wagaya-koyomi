@@ -1875,6 +1875,10 @@ h1,h2,h3,h4,.sech h2,.mhead h2,.oc2 h3,.tile .tx b,.datebig .dw,.brand b{font-fa
     <div class="sech"><div><div class="eyebrow">Morning</div><h2 id="mrTitle" data-ic="🌅">朝のルーティン</h2></div><span class="sub" id="mrSub"></span></div>
     <div class="card"><div class="mrbar"><i id="mrFill"></i></div><div id="mrList"></div><div id="mrHist"></div></div>
   </div>
+  <div class="sec" id="ntSec" data-mtab="today" data-fold="night" hidden>
+    <div class="sech"><div><div class="eyebrow">Night</div><h2 id="ntTitle" data-ic="🌙">夜のチェック</h2></div><span class="sub" id="ntSub"></span></div>
+    <div class="card"><div id="ntList"></div></div>
+  </div>
   <div class="sec" data-mtab="today"><a class="dbnews" href="./?space=news">📰 けさのニュースを開く<span>日経・Yahoo!のまとめ ›</span></a></div>
   <div class="sec" id="dySec" data-mtab="body" data-fold="diary">
     <div class="sech"><div><div class="eyebrow">Diary</div><h2 data-ic="✏️">ひとこと日記</h2></div><span class="sub" id="dySub"></span></div>
@@ -3867,7 +3871,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
         for(let i=0;i<26*7;i++){ const k=addDays(start,i); const c=el("i",k>todayKey?"fu":lg[k]?"on":""); c.title=md(k); g.append(c); }
         w.append(g); hb.append(w); }); }
     const dn=rts.filter(r=>rtLog(r)[todayKey]).length; $("meRtSub").textContent=rts.length?"今日 "+dn+"/"+rts.length:"";
-    renderKu(); try{ renderMedia(); }catch(e){ console.warn(e); } renderBody(); renderNews(); renderMorning(); renderDiary(); renderMeal(); renderGoal(); renderWants(); renderGtd(); renderDayMemo(); renderDash(); renderBoard(); renderManual();
+    renderKu(); try{ renderMedia(); }catch(e){ console.warn(e); } renderBody(); renderNews(); renderMorning(); try{ renderNight(); }catch(e){ console.warn(e); } renderDiary(); renderMeal(); renderGoal(); renderWants(); renderGtd(); renderDayMemo(); renderDash(); renderBoard(); renderManual();
   }
   $("meRtForm").addEventListener("submit",async ev=>{ ev.preventDefault(); const v=$("meRtIn").value.trim(); if(!v||!db) return; $("meRtIn").value="";
     try{ await db.collection("routines").add({title:v,log:{},createdAt:new Date().toISOString()}); }catch(e){ status("追加できませんでした。",true); } });
@@ -4821,6 +4825,15 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   function mrStat(c,k){ const {mins}=mrCourse(c,k), raw=mrRaw(c,k); let n=0,t=0; c.steps.forEach((_,i)=>{ if(!(mins[i]>0)||raw[i]==="s") return; t++; if(raw[i]==="1") n++; }); return {n,t}; }
   async function mrSave(c,patch){ if(!db) return; try{ await db.collection("notes").doc(c.id).update(patch); }catch(e){ status("保存できませんでした。",true); } }
   function mrTrim(o){ const ks=Object.keys(o).sort(); ks.slice(0,Math.max(0,ks.length-45)).forEach(k=>delete o[k]); return o; }
+  // 🌙 夜のチェック（朝のルーティンの夜版：実験・日記・みてね・就寝）
+  function renderNight(){ const sec=$("ntSec"); if(!sec) return; const c=checklists.find(x=>x.key==="night"); sec.hidden=!c; if(!c) return;
+    $("ntTitle").textContent=c.title||"夜のチェック"; const L=$("ntList"); L.replaceChildren();
+    const raw=mrRaw(c,todayKey), d=diaries.find(x=>x.date===todayKey), dyOk=!!(d&&dyCount(d.text)>=3);
+    const write=(i,ch)=>{ const cur=mrRaw(c,todayKey); cur[i]=ch; const done=Object.assign({},c.done||{}); done[mrKey(todayKey)]=cur.join(""); return mrSave(c,{done:mrTrim(done)}); };
+    let n=0; c.steps.forEach((st,i)=>{ const auto=/日記/.test(st)&&dyOk, on=raw[i]==="1"||auto; if(on) n++;
+      const r=el("label","mrit"+(on?" on":"")); const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=on; cb.disabled=auto;
+      cb.addEventListener("change",()=>{ cb.disabled=true; write(i,cb.checked?"1":"0"); }); r.append(cb, el("span","",st)); if(auto) r.append(el("small","mrt","日記から✓")); L.append(r); });
+    $("ntSub").textContent="今日 "+n+"/"+c.steps.length+(n===c.steps.length?" 🎉":""); }
   function renderMorning(){
     const sec=$("mrSec"); if(!sec) return; const c=checklists.find(x=>x.key==="morning"); sec.hidden=!c; if(!c) return;
     $("mrTitle").textContent=c.title||"朝のルーティン";

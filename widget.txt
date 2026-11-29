@@ -101,6 +101,7 @@ function habitList(h) {
   if (en) out.push({ ic: "🇬🇧", label: "英語", st: rtState(en, k), sk: streak(x => rtState(en, x) > 0, k), min: en.menuMin });
   if (ex) out.push({ ic: "🏃", label: "運動", st: rtState(ex, k), sk: streak(x => rtState(ex, x) > 0, k), min: ex.menuMin });
   if (rd) out.push({ ic: "📚", label: "読書", st: rtState(rd, k), sk: streak(x => rtState(rd, x) > 0, k), min: rd.menuMin });
+  const nk = find(/日経/); if (nk) out.push({ ic: "📰", label: "日経", st: rtState(nk, k), sk: streak(x => rtState(nk, x) > 0, k), min: nk.menuMin });
   const dy = x => { const n = +((h.diary || {})[x] || 0); return n >= 3 ? 2 : n ? 1 : 0; };
   out.push({ ic: "✏️", label: "日記", st: dy(k), sk: streak(x => dy(x) > 0, k) });
   return out;
