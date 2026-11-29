@@ -128,7 +128,8 @@ function todayLine(w, h) { const m = h.meal || {}, parts = [];
   if (h.today1) parts.push("👉 " + h.today1);
   if (parts.length) { txt(w, parts.join("　"), 10.5, C.fg, true); w.addSpacer(2); } }
 function minLine(w, hs) { const left = hs.filter(x => x.st === 0); if (!left.length) { txt(w, "🎉 今日の習慣、全部ゼロじゃない！", 10.5, new Color("#448361"), true); return; }
-  const f = left.find(x => x.min); txt(w, "まだ：" + left.map(x => x.label).join("・") + (f ? "　最低ライン→" + f.label + "：" + f.min : "　1分だけでもOK"), 10, C.muted, true); }
+  const f = left.find(x => x.min); txt(w, "まだ：" + left.map(x => x.label).join("・"), 10, C.muted, true); w.addSpacer(1);
+  txt(w, f ? "最低ライン → " + f.label + "：" + f.min : "1分だけでもOK", 10, C.fg, true, 2); }
 
 // 今日のタイムライン（済んだ予定はうすく、いまの位置に赤い線）
 function timeline(col, todayEvs, max, size) {
