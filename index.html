@@ -15,9 +15,6 @@
 <script>if(/[?&]space=news\b/.test(location.search)){document.documentElement.classList.add("app-news");document.title="けさのニュース";document.querySelector('link[rel="manifest"]').href="news.webmanifest";document.addEventListener("DOMContentLoaded",function(){var a=document.querySelector('link[rel="apple-touch-icon"]');if(a)a.href="apple-touch-icon-news.png";var m=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(m)m.content="ニュース";});}</script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Outfit:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap">
 <style>
 /* Layout: family planner app — pastel aurora hero with big date, today-first week ribbon, agenda as a time column,
    bottom tab bar + floating add button that opens a sheet. One bold move: the aurora wash behind the date. */
@@ -1618,6 +1615,81 @@ h1,h2,h3,h4,.sech h2,.mhead h2,.oc2 h3,.tile .tx b,.datebig .dw,.brand b{font-fa
 .mrbig{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:12px}.mrbig[hidden]{display:none}.mrbig img{max-width:100%;max-height:90vh;object-fit:contain}.mrbig .tbtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;background:#fff;color:#222}
 
 .grt{margin:10px 0 0;background:var(--c-yellow,#fdf3d6);border-radius:14px;padding:10px 14px}.grt small{display:block;font-size:11.5px;font-weight:700;color:#8a6a10;margin-bottom:4px}.grt ul{margin:0;padding-left:1.1em}.grt li{font-size:14px;line-height:1.7}.grt .empty{font-size:12.5px;margin:0}
+
+/* ===================== 2026-12 見た目の土台：静かに・そろえる ===================== */
+:root{--f-display:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;--f-body:var(--f-display);--f-latin:var(--f-display);
+  --f-num:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Hiragino Sans",system-ui,sans-serif}
+:root:not([data-theme="dark"]){--accent:#1f6fc5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#529cca}}
+body{font-family:var(--f-body)}
+/* 見出しの絵文字バッジはやめる（中身のデータの絵文字はそのまま） */
+#pane-me h2[data-ic]::before,#meTitle::before,.brand b::before{content:none!important;display:none!important}
+.metabs .mti{display:none}
+.metabs button{font-size:13px!important;padding:11px 0 10px!important}
+.papanav .metabs{grid-template-columns:repeat(4,1fr)}
+.papanav #pane-me .spsw{display:none!important}
+#pane-me .mhead h2{color:var(--fg)!important}
+.papanav .metabs button[data-t="today"]{display:none}
+.mrit[hidden]{display:none!important}
+
+/* ===================== ☀️ 今日（パパ）：時間で変わる1画面 ===================== */
+.papanav #pane-me[data-mt="today"] :is(.spsw,.mhead,.menote,.metabs){display:none!important}
+#pane-me[data-mt="today"][data-tp="m"] [data-tpv]:not([data-tpv~="m"]),
+#pane-me[data-mt="today"][data-tp="d"] [data-tpv]:not([data-tpv~="d"]),
+#pane-me[data-mt="today"][data-tp="n"] [data-tpv]:not([data-tpv~="n"]){display:none!important}
+#pane-me[data-mt="today"] .sec{margin-top:18px}
+#pane-me[data-mt="today"] #mrHist{display:none}
+.tdtop{padding-top:16px}
+.tdhd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.tddate small{display:block;font-size:13px;color:var(--muted)}
+.tddate h2{margin:2px 0 0;font-size:26px;font-weight:700;letter-spacing:.01em;font-family:var(--f-display)}
+.tdwx{display:flex;align-items:center;gap:8px;border:0;background:none;padding:6px 0 0;color:var(--fg);text-align:right;cursor:pointer}
+.tdwx .tdic{width:30px;height:30px;fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tdwxt b{display:block;font-family:var(--f-num);font-size:17px;font-weight:600;line-height:1.2}
+.tdwxt .hi{color:#b4473c} .tdwxt .lo{color:#2f6bae} .tdwxt .sl{color:var(--faint);font-weight:400}
+.tdwxt small{display:block;font-size:11px;color:var(--muted)}
+.tdchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tdchip{display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border-radius:15px;background:var(--paper);border:1px solid var(--line);font-size:13px;color:var(--fg);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tdchip.gb{background:var(--c-yellow);border-color:transparent;color:#7a5b12;font-weight:600}
+.tdchip.lnk{background:none;border-color:transparent;color:var(--accent);cursor:pointer;padding:0 4px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tdchip.gb{color:#e8cf8f}}
+.tdseg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--sunk);border-radius:10px;padding:3px;margin-top:14px}
+.tdseg button{min-height:34px;border:0;background:none;border-radius:8px;font-size:13px;color:var(--muted);cursor:pointer}
+.tdseg button[aria-pressed="true"]{background:var(--paper);color:var(--fg);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+#pane-me[data-mt="today"] .medash{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.tdone{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.tdone small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.tdone b{display:block;font-size:17px;font-weight:700;line-height:1.45;margin-top:3px}
+.tdone b.none{font-size:14px;font-weight:500;color:var(--muted)}
+.tdone .late{display:block;font-size:12px;color:#b4473c;margin-top:2px}
+.tddue{display:flex;flex-direction:column}
+.tddr{display:flex;gap:12px;align-items:center;min-height:36px;font-size:14px;border-top:1px solid var(--line)} .tddr:first-child{border-top:0}
+.tddr .dt{flex:none;width:58px;font-family:var(--f-num);font-size:12px;color:var(--muted)}
+.tddr.late .dt{color:#b4473c;font-weight:600}
+.tddr .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tdDue .sech h2,#tdNight .sech h2{font-size:14px!important;color:var(--muted)}
+#tdDue .lnk,#tdNight .lnk{font-size:13px}
+.mrmore{display:block;width:100%;text-align:left;border:0;background:none;color:var(--accent);font-size:13px;padding:10px 0 2px;cursor:pointer}
+#lvList{display:flex;flex-wrap:wrap;gap:6px}
+#lvList .lvhd{width:100%}
+#lvList .mrit:not(.lvchip){width:100%}
+#lvList .mrit.lvchip{width:auto;border:1px solid var(--line);border-radius:16px;padding:4px 12px 4px 8px;gap:6px;min-height:34px;font-size:14px}
+#lvList .mrit.lvchip.on{background:var(--sunk);color:var(--muted)}
+#tdNight{gap:12px}
+.tdcard .tdch,.tdtmr .tdch{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tdch b{font-size:16px;font-weight:700} .tdch small{font-family:var(--f-num);font-size:13px;color:var(--muted)}
+.tddy{margin:8px 0 4px;font-size:14px;line-height:1.7;white-space:pre-line}
+.tdcard .lnk{margin-top:4px}
+.tdsum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tds{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tds small{display:block;font-size:11px;color:var(--muted)}
+.tds b{display:block;font-family:var(--f-num);font-size:20px;font-weight:600;margin-top:2px}
+.tds b i{font-style:normal;font-size:12px;color:var(--faint);font-weight:500}
+.tds.wide{grid-column:1/-1} .tds.wide b{font-size:14px;font-family:var(--f-body)}
+.tdtmr{background:var(--sunk);border-radius:12px;padding:12px 16px}
+.tdtmr .tdch b{font-size:14px}
+.tdtmr p{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--fg)}
+.nav button .tdic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -1860,34 +1932,38 @@ h1,h2,h3,h4,.sech h2,.mhead h2,.oc2 h3,.tile .tx b,.datebig .dw,.brand b{font-fa
     <button type="button" class="dbmoneybtn" id="dbMoneyBtn"><span>💰 お金</span><small id="dbMoneySub">🔒 タップで表示</small></button>
     <div class="card" id="dbMoney" hidden></div>
   </div>
+  <div class="tdtop" id="tdTop" data-mtab="today"></div>
+  <div class="tdseg" id="tdSeg" data-mtab="today" role="group" aria-label="時間帯"><button type="button" data-tp="m">朝</button><button type="button" data-tp="d">日中</button><button type="button" data-tp="n">夜</button></div>
   <div class="medash" id="meDash" data-mtab="today"></div>
-  <div class="sec" data-mtab="today" data-fold="meday">
+  <div class="sec" data-mtab="today" data-tpv="d" data-fold="meday">
     <div class="sech"><div><div class="eyebrow">Today</div><h2 id="meToday" data-ic="📅">今日</h2></div><button type="button" class="lnk" id="meAddEv">＋ 自分の予定</button></div>
     <div class="tlbar"><div class="tlv" id="tlView" role="group" aria-label="表示"><button type="button" data-v="list">📋 リスト</button><button type="button" data-v="tl">🕒 タイムライン</button></div></div>
     <div class="tldays" id="tlDays" hidden></div>
     <div class="card" id="meDay"></div>
     <div class="card tlcard" id="tlBox" hidden></div>
   </div>
-  <div class="sec" id="gtSec" data-mtab="today" data-fold="gtd">
+  <div class="sec" id="gtSec" data-mtab="today" data-tpv="d" data-fold="gtd">
     <div class="sech"><div><div class="eyebrow">Tasks</div><h2 data-ic="✅">やること</h2></div><span class="sub" id="gtSub"></span></div>
     <div class="gtseg" id="gtSeg" role="group" aria-label="やることのフォルダ"></div>
     <div class="card"><div id="gtList"></div>
       <form class="wbadd" id="gtForm" autocomplete="off"><input type="text" id="gtIn" maxlength="120" placeholder="＋ やることを追加" aria-label="やること"><button type="submit">追加</button></form>
     </div>
   </div>
-  <div class="sec" id="mrSec" data-mtab="today" data-fold="morning" hidden>
+  <div class="sec" id="mrSec" data-mtab="today" data-tpv="m" data-fold="morning" hidden>
     <div class="sech"><div><div class="eyebrow">Morning</div><h2 id="mrTitle" data-ic="🌅">朝のルーティン</h2></div><span class="sub" id="mrSub"></span></div>
     <div class="card"><div class="mrbar"><i id="mrFill"></i></div><div id="mrList"></div><div id="mrHist"></div></div>
   </div>
-  <div class="sec" id="lvSec" data-mtab="today" data-fold="leave" hidden>
+  <div class="sec" id="lvSec" data-mtab="today" data-tpv="m" data-fold="leave" hidden>
     <div class="sech"><div><div class="eyebrow">Before you go</div><h2 id="lvTitle" data-ic="🎒">家を出る前の持ち物</h2></div><span class="sub" id="lvSub"></span></div>
     <div class="card"><div id="lvList"></div></div>
   </div>
-  <div class="sec" id="ntSec" data-mtab="today" data-fold="night" hidden>
+  <div class="sec" id="ntSec" data-mtab="today" data-tpv="n" data-fold="night" hidden>
     <div class="sech"><div><div class="eyebrow">Night</div><h2 id="ntTitle" data-ic="🌙">夜のチェック</h2></div><span class="sub" id="ntSub"></span></div>
     <div class="card"><div id="ntList"></div></div>
   </div>
-  <div class="sec" data-mtab="today"><a class="dbnews" href="./?space=news">📰 けさのニュースを開く<span>日経・Yahoo!のまとめ ›</span></a></div>
+  <div class="sec" id="tdNight" data-mtab="today" data-tpv="n"></div>
+  <div class="sec" id="tdDue" data-mtab="today" data-tpv="m" hidden></div>
+  <div class="sec" data-mtab="today" data-tpv="m"><a class="dbnews" href="./?space=news">📰 けさのニュースを開く<span>日経・Yahoo!のまとめ ›</span></a></div>
   <div class="sec" id="dySec" data-mtab="body" data-fold="diary">
     <div class="sech"><div><div class="eyebrow">Diary</div><h2 data-ic="✏️">ひとこと日記</h2></div><span class="sub" id="dySub"></span></div>
     <div class="card">
@@ -3888,17 +3964,17 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   // パパのノート：上のタブで切り替え・見出しを押すとたたむ（選んだ状態はこの端末に覚えておく）
   const lsGet=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } }, lsSet=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
   function setMeTab(t){ if(!["dash","today","goal","body","news","life"].includes(t)) t="dash"; $("pane-me").dataset.mt=t;
-    $("meTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t?"true":"false")); lsSet("koyomi-me-tab",t); }
+    $("meTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t?"true":"false")); lsSet("koyomi-me-tab",t); if(t!=="today") lsSet("koyomi-note-tab",t); navSync(); }
   $("meTabs").addEventListener("click",ev=>{ const b=ev.target.closest("button[data-t]"); if(!b) return; { const O=["goal","dash","today","body","life"], d=O.indexOf(b.dataset.t)-O.indexOf($("pane-me").dataset.mt); if(d){ const P=$("pane-me"); P.classList.remove("mtin-l","mtin-r"); void P.offsetWidth; P.classList.add(d>0?"mtin-l":"mtin-r"); setTimeout(()=>P.classList.remove("mtin-l","mtin-r"),320); } } setMeTab(b.dataset.t); $("meTabs").scrollIntoView({block:"start",behavior:"smooth"}); });
   setMeTab(lsGet("koyomi-me-tab")||"today");
-  { const ORD=["goal","dash","today","body","life"], P=$("pane-me"); let sx=null, sy=0, st=0, horiz=null;
+  { const ORD0=["goal","dash","today","body","life"], P=$("pane-me"), ordOf=()=>document.body.classList.contains("papanav")?ORD0.filter(x=>x!=="today"):ORD0; let sx=null, sy=0, st=0, horiz=null;
     const slideIn=dir=>{ P.classList.remove("mtin-l","mtin-r"); void P.offsetWidth; P.classList.add(dir>0?"mtin-l":"mtin-r"); setTimeout(()=>P.classList.remove("mtin-l","mtin-r"),320); };
-    const go=dir=>{ const i=ORD.indexOf(P.dataset.mt), j=i+dir; if(i<0||j<0||j>=ORD.length) return false; setMeTab(ORD[j]); slideIn(dir); $("meTabs").scrollIntoView({block:"start",behavior:"smooth"}); return true; };
+    const go=dir=>{ const ORD=ordOf(), i=ORD.indexOf(P.dataset.mt), j=i+dir; if(i<0||j<0||j>=ORD.length) return false; setMeTab(ORD[j]); slideIn(dir); $("meTabs").scrollIntoView({block:"start",behavior:"smooth"}); return true; };
     const reset=()=>{ P.classList.remove("swiping"); P.style.removeProperty("--sx"); };
-    P.addEventListener("touchstart",ev=>{ const t=ev.touches[0]; horiz=null; if(ev.touches.length!==1||ev.target.closest("input,textarea,select,.tl,.tldays,.tlq,.hzseg,.gtseg,.dyweek,.kuseg,.mdtiles,.cyyr,[data-noswipe]")){ sx=null; return; } sx=t.clientX; sy=t.clientY; st=Date.now(); },{passive:true});
+    P.addEventListener("touchstart",ev=>{ const t=ev.touches[0]; horiz=null; if((document.body.classList.contains("papanav")&&P.dataset.mt==="today")||ev.touches.length!==1||ev.target.closest("input,textarea,select,.tl,.tldays,.tlq,.hzseg,.gtseg,.dyweek,.kuseg,.mdtiles,.cyyr,[data-noswipe]")){ sx=null; return; } sx=t.clientX; sy=t.clientY; st=Date.now(); },{passive:true});
     P.addEventListener("touchmove",ev=>{ if(sx==null) return; const t=ev.touches[0], dx=t.clientX-sx, dy=t.clientY-sy;
       if(horiz==null&&(Math.abs(dx)>10||Math.abs(dy)>10)) horiz=Math.abs(dx)>Math.abs(dy)*1.3;
-      if(!horiz) return; const i=ORD.indexOf(P.dataset.mt), edge=(i===0&&dx>0)||(i===ORD.length-1&&dx<0);
+      if(!horiz) return; const ORD=ordOf(), i=ORD.indexOf(P.dataset.mt), edge=(i===0&&dx>0)||(i===ORD.length-1&&dx<0);
       P.classList.add("swiping"); P.style.setProperty("--sx",(edge?dx*0.25:dx*0.6)+"px"); },{passive:true});
     P.addEventListener("touchend",ev=>{ if(sx==null) return; const t=ev.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy; sx=null; const wasH=horiz; horiz=null;
       if(wasH&&Math.abs(dx)>=60&&Math.abs(dy)<Math.abs(dx)*0.7){ reset(); if(go(dx<0?1:-1)) return; }
@@ -4326,7 +4402,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   const isWeekend=k=>[0,6].includes(k2d(k).getDay());
   function renderMeTimeline(){
     const box=$("tlBox"); if(!box) return; if(!tlDay||tlDay<todayKey) tlDay=todayKey;
-    const mode=tlMode||"tl";
+    const mode=tlMode||(eventsOn(tlDay).length||isWeekend(todayKey)?"tl":"list");
     $("tlView").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===mode?"true":"false"));
     $("meDay").hidden=mode==="tl"; box.hidden=mode!=="tl"; $("tlDays").hidden=mode!=="tl"; if(mode!=="tl") return;
     const ds=$("tlDays"); ds.replaceChildren();
@@ -4511,8 +4587,9 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       bt.addEventListener("click",async()=>{ const v=cur===i+1?null:i+1, id=hlId(); try{ if(r) await db.collection("notes").doc(id).update({cond:v}); else await db.collection("notes").doc(id).set({type:"health",date:todayKey,_private:true,cond:v}); status(v?"今日の調子を記録しました":"調子の記録を消しました"); }catch(e){ status("保存できませんでした"); } }); cd.append(bt); });
     const dr=el("button","drk"+(r&&+r.drink?" on":""),"🍺"+(r&&+r.drink?" お酒あり":" お酒")); dr.type="button";
     dr.addEventListener("click",async()=>{ const v=r&&+r.drink?0:1, id=hlId(); try{ if(r) await db.collection("notes").doc(id).update({drink:v}); else await db.collection("notes").doc(id).set({type:"health",date:todayKey,_private:true,drink:v}); }catch(e){ status("保存できませんでした"); } }); cd.append(dr); k.append(cd);
-    const ins=slInsights(); if(ins.length){ const ul=el("ul","ins"); ins.forEach(t=>ul.append(el("li","",t))); k.append(ul); }
+    const ins=slInsights(); let insUl=null; if(ins.length){ insUl=el("ul","ins"); ins.forEach(t=>insUl.append(el("li","",t))); }
     const more=el("div","more"); more.hidden=!slMiniOpen;
+    if(insUl) more.append(insUl);
     if(fc){ if(fc.why.length) more.append(el("div","",fc.why.join("・"))); const ul=el("ul"); fc.tips.forEach(t=>ul.append(el("li","",t))); more.append(ul); }
     const go=el("button","","📊 14日のグラフと「調子に効くこと」 ›"); go.type="button"; go.addEventListener("click",()=>setMeTab("dash")); more.append(go); k.append(more);
     top.addEventListener("click",()=>{ slMiniOpen=!slMiniOpen; more.hidden=!slMiniOpen; });
@@ -4737,12 +4814,13 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   /* ---------- 今日のダッシュボード ---------- */
   function renderDash(){
     const box=$("meDash"); if(!box) return; box.replaceChildren();
-    const ovw=overviewCard(); if(ovw) box.append(ovw);
+    try{ renderTdTop(); renderTdDue(); renderTdNight(); }catch(e){ console.warn(e); }
+    box.append(tdOneCard());
     const of=$("ovFull"); if(of){ of.replaceChildren(); const c=overviewCard("full"); if(c) of.append(c); else of.append(el("p","empty","今年度の目標はまだありません。")); }
     try{ renderCy(); }catch(e){ console.warn(e); }
-    box.append(sleepMini());
+    { const sm=sleepMini(); if(sm){ sm.dataset.tpv="m"; box.append(sm); } }
     if([0,6].includes(k2d(todayKey).getDay())){ const ws=weekStart(todayKey); const hit=[[364,"1年前の今週"],[28,"1か月前の今週"]].map(([n,l])=>{ const b=dbests.find(x=>x.scope==="w"&&x.key===weekStart(addDays(ws,-n))); return b?[l,b]:null; }).find(Boolean);
-      if(hit){ const r=el("div","mdmem"); r.append(el("small","","💭 "+hit[0]+"のベスト"), el("b","",(hit[1].ic||"")+" "+hit[1].text)); r.addEventListener("click",()=>{ setMeTab("body"); }); box.append(r); } }
+      if(hit){ const r=el("div","mdmem"); r.dataset.tpv="m"; r.append(el("small","","💭 "+hit[0]+"のベスト"), el("b","",(hit[1].ic||"")+" "+hit[1].text)); r.addEventListener("click",()=>{ setMeTab("body"); }); box.append(r); } }
     if(mealCfg||meals.length){ const T=mealTgt(), N=mealNeeds(T,mealSum), ym=meals.find(x=>x.date===addDays(todayKey,-1));
       const yv=ym?(()=>{ const s=mealSum(ym), k=Math.round(+s.kcal||0), d=k-T.kcal, out=["昨日 "+k+"kcal"+(d>T.kcal*0.08?"（+"+d+"）":"")];
         if(+s.f>T.f*1.15) out.push("脂質多め"); if(+s.salt>T.salt*1.15) out.push("塩分多め"); if(+s.p<T.p*0.8) out.push("たんぱく質少なめ"); if(+s.fiber<T.fiber*0.75) out.push("野菜少なめ");
@@ -4750,8 +4828,8 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       if(N.foods.length||yv){ const r=el("div","mdfood"); const tx=el("div");
         if(N.foods.length){ const a=el("p"); a.append(el("b","","🥗 今日とりたい "), N.foods.join("・")); tx.append(a); }
         if(yv){ const b=el("p","y"); b.append(el("b","","📋 "), yv); tx.append(b); }
-        r.append(tx); r.addEventListener("click",()=>setMeTab("body")); box.append(r); } }
-    if(values&&values.axes.length){ const dn=Math.floor(k2d(todayKey).getTime()/864e5), a=values.axes[((dn%values.axes.length)+values.axes.length)%values.axes.length];
+        r.dataset.tpv="m"; r.append(tx); r.addEventListener("click",()=>setMeTab("body")); box.append(r); } }
+    if(false&&values&&values.axes.length){ const dn=Math.floor(k2d(todayKey).getTime()/864e5), a=values.axes[((dn%values.axes.length)+values.axes.length)%values.axes.length];
       const ax=el("div","mdaxis"); const tx=el("div"); tx.append(el("small","","今日の軸"), el("b","",a.name+" — "+(a.short||""))); ax.append(el("span","ic",a.ic||"🧭"), tx);
       ax.addEventListener("click",()=>setMeTab("goal")); box.append(ax); }
     const tiles=el("div","mdtiles");
@@ -4762,7 +4840,6 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     const rts=routines, rd=rts.filter(r=>rtLog(r)[todayKey]).length; tile("🔁",rd,rts.length,"習慣",rts.length?rd/rts.length:0,jump("body","meRt"),rts.length&&rd===rts.length?"ok":"");
     const t=diaries.find(d=>d.date===todayKey), dc=t?dyCount(t.text):0; tile("✏️",dc,3,"日記3行",dc/3,jump("body","dySec"),dc===3?"ok":"");
     const due=myTodos().filter(x=>!x.done&&gtOf(x)==="today").length; tile("✅",due,null,due?"今日やる":"やること",null,()=>{ gtBox="today"; lsSet("koyomi-gt","today"); renderGtd(); jump("today","gtSec")(); },due?"warn":"ok");
-    box.append(tiles);
   }
 
   /* ---------- 🎬📚 見た・読んだ（タイトル・★・ひとこと。表紙はGoogle Books／iTunesから自動でさがす） ---------- */
@@ -4850,7 +4927,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     const ex=((c.extra||{})[mrKey(todayKey)]||[]).filter(x=>x&&x.t), items=c.steps.map(t=>({t})).concat(ex.map(x=>Object.assign({today:true},x)));
     const v=String((c.done||{})[mrKey(todayKey)]||""), raw=items.map((_,i)=>v[i]||"0");
     const write=(i,ch)=>{ const cur=raw.slice(); cur[i]=ch; const done=Object.assign({},c.done||{}); done[mrKey(todayKey)]=cur.join(""); return mrSave(c,{done:mrTrim(done)}); };
-    const row=(it,i)=>{ const on=raw[i]==="1"; const r=el("label","mrit"+(on?" on":"")); const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=on;
+    const row=(it,i)=>{ const on=raw[i]==="1"; const r=el("label","mrit"+(on?" on":"")+(it.today?"":" lvchip")); const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=on;
       cb.addEventListener("change",()=>{ cb.disabled=true; write(i,cb.checked?"1":"0"); });
       const sp=el("span","",it.t); if(it.why) sp.append(el("small","lvwhy",it.why)); r.append(cb,sp); if(it.tag) r.append(el("small","lvtag"+(it.tag==="必須"?" must":""),it.tag)); return r; };
     if(ex.length){ L.append(el("div","lvhd","☀️ 今日だけ")); ex.forEach((it,j)=>L.append(row(it,c.steps.length+j))); L.append(el("div","lvhd","いつもの")); }
@@ -4865,6 +4942,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       const r=el("label","mrit"+(on?" on":"")); const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=on; cb.disabled=auto;
       cb.addEventListener("change",()=>{ cb.disabled=true; write(i,cb.checked?"1":"0"); }); r.append(cb, el("span","",st)); if(auto) r.append(el("small","mrt","日記から✓")); L.append(r); });
     $("ntSub").textContent="今日 "+n+"/"+c.steps.length+(n===c.steps.length?" 🎉":""); }
+  let mrAll=false;
   function renderMorning(){
     const sec=$("mrSec"); if(!sec) return; const c=checklists.find(x=>x.key==="morning"); sec.hidden=!c; if(!c) return;
     $("mrTitle").textContent=c.title||"朝のルーティン";
@@ -4892,7 +4970,11 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       ((c.links||{})[i]||[]).forEach(L0=>{ if(!/^https:\/\//.test(L0.u||"")) return; const a=el("a","mrlink",L0.t||"▶ 動画"); a.href=L0.u; a.target="_blank"; a.rel="noopener"; a.addEventListener("click",ev=>ev.stopPropagation()); r.append(a); });
       r.append(el("small","mrt",sk?"今日はなし":mins[i]+"分"));
       if((c.skippable||[]).includes(i)&&!on){ const x=el("button","mrsk",sk?"戻す":"なし"); x.type="button"; x.addEventListener("click",ev=>{ ev.preventDefault(); write(i,sk?"0":"s"); }); r.append(x); }
-      L.append(r); });
+      r.dataset.st=on||sk?"x":"o"; L.append(r); });
+    { const rows=[...L.querySelectorAll(".mrit")], open=rows.filter(r=>r.dataset.st==="o"), done=rows.length-open.length;
+      if(rows.length>4&&!mrAll){ let shown=0; rows.forEach(r=>{ const vis=r.dataset.st==="o"&&shown<3; if(vis) shown++; r.hidden=!vis; });
+        const more=el("button","mrmore",(open.length>3?"残り"+(open.length-3)+"つ":"すべて")+(done?"・完了"+done:"")+"を表示"); more.type="button"; more.addEventListener("click",()=>{ mrAll=true; renderMorning(); }); L.append(more); }
+      else if(rows.length>4){ const less=el("button","mrmore","たたむ"); less.type="button"; less.addEventListener("click",()=>{ mrAll=false; renderMorning(); }); L.append(less); } }
     if(mama.length){ const mm=el("div","mrmama"); mm.append(el("b","","👩 ママにお願い"), el("span","",mama.join("・"))); L.append(mm); }
     const H=$("mrHist"); H.replaceChildren(); H.append(el("div","hlrh","この2週間"));
     const g=el("div","mrg"); for(let i=13;i>=0;i--){ const k=addDays(todayKey,-i), S=mrStat(c,k), r=S.t?S.n/S.t:0;
@@ -4901,6 +4983,92 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     H.append(g);
   }
 
+  /* ---------- ☀️ 今日（パパ）：時間で中身が変わる1画面（朝・日中・夜）2026-12 ---------- */
+  let tdTp=null;   // 押して選んだ時間帯（開き直すと自動に戻る）
+  function tdAuto(){ const h=new Date().getHours(); return h<4?"n":h<10?"m":h<18?"d":"n"; }
+  function tdApply(){ const P=$("pane-me"); if(!P) return; const tp=tdTp||tdAuto(); P.dataset.tp=tp;
+    const S=$("tdSeg"); if(S) S.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tp===tp?"true":"false")); }
+  $("tdSeg").addEventListener("click",ev=>{ const b=ev.target.closest("button[data-tp]"); if(!b) return; tdTp=b.dataset.tp; tdApply(); window.scrollTo(0,0); });
+  setInterval(()=>{ if(!tdTp) tdApply(); },60000);
+  const TD_IC={
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    cloud:'<path d="M7 18h10.5a3.5 3.5 0 0 0 .3-7 5.5 5.5 0 0 0-10.6 1.6A2.8 2.8 0 0 0 7 18z"/>',
+    suncloud:'<circle cx="8.5" cy="8.5" r="3"/><path d="M8.5 2.5v1.3M2.5 8.5h1.3M4.3 4.3l.9.9M12.7 4.3l-.9.9"/><path d="M10 19.5h8a3 3 0 0 0 .2-6 4.5 4.5 0 0 0-8.6 1.3A2.4 2.4 0 0 0 10 19.5z"/>',
+    rain:'<path d="M7 15h10.5a3.5 3.5 0 0 0 .3-7 5.5 5.5 0 0 0-10.6 1.6A2.8 2.8 0 0 0 7 15z"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/>',
+    snow:'<path d="M7 15h10.5a3.5 3.5 0 0 0 .3-7 5.5 5.5 0 0 0-10.6 1.6A2.8 2.8 0 0 0 7 15z"/><path d="M9 19h.01M13 20h.01M17 19h.01"/>',
+    today:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'
+  };
+  function tdIcon(name){ const s=document.createElementNS("http://www.w3.org/2000/svg","svg"); s.setAttribute("viewBox","0 0 24 24"); s.setAttribute("aria-hidden","true"); s.setAttribute("class","tdic"); s.innerHTML=TD_IC[name]||TD_IC.cloud; return s; }
+  const tdWx=t=>{ t=String(t||""); return /雪/.test(t)?"snow":/雨/.test(t)?"rain":/晴/.test(t)&&/くもり|曇/.test(t)?"suncloud":/晴/.test(t)?"sun":"cloud"; };
+  function tdGarb(k){ const d=k2d(k), dow=d.getDay(), nth=Math.ceil(d.getDate()/7);
+    return garbage.filter(g=>(g.weekdays||[]).includes(dow)&&(!(g.weeks||[]).length||(g.weeks||[]).includes(nth))).map(g=>g.kind||g.short||"ごみ"); }
+  const tdPlain=t=>String(t||"").replace(/^🔒/,"");
+  const tdMd=k=>{ const d=k2d(k); return (d.getMonth()+1)+"/"+d.getDate(); };
+  function tdOne(){ const O=values&&values.overview; if(O&&O.today&&O.today.date===todayKey&&O.today.text) return {text:O.today.text};
+    const t=myTodos().filter(x=>!x.done&&gtOf(x)==="today")[0]; return t?{text:tdPlain(t.title),id:t.id,due:t.due}:null; }
+  function tdOneCard(){ const one=tdOne(), w=el("div","tdone"); w.append(el("small","","今日の1つ"));
+    const b=el("b",one?"":"none",one?one.text:"「おはよう」のときに一緒に決めます"); w.append(b);
+    if(one&&one.due&&one.due<todayKey) w.append(el("span","late",tdMd(one.due)+"から持ち越し"));
+    return w; }
+  function renderTdTop(){ const box=$("tdTop"); if(!box) return; box.replaceChildren(); const d=k2d(todayKey);
+    const hd=el("div","tdhd"), L=el("div","tddate"); L.append(el("small","",DOW[d.getDay()]+"曜日"), el("h2","",(d.getMonth()+1)+"月"+d.getDate()+"日")); hd.append(L);
+    const w=weather&&(weather.days||[]).find(x=>x.date===todayKey);
+    if(w){ const wb=el("button","tdwx"); wb.type="button"; wb.setAttribute("aria-label","くわしい天気（家族のホーム）"); wb.append(tdIcon(tdWx(w.text)));
+      const t=el("span","tdwxt"), tv=el("b"); tv.append(el("span","hi",w.hi!=null?w.hi+"°":"–"), el("span","sl"," / "), el("span","lo",w.lo!=null?w.lo+"°":"–"));
+      t.append(tv, el("small","",(w.text||"")+(w.pop!=null?"・雨"+w.pop+"%":""))); wb.append(t); wb.addEventListener("click",()=>selectTab("home")); hd.append(wb); }
+    box.append(hd);
+    const chips=el("div","tdchips");
+    tdGarb(todayKey).forEach(k=>chips.append(el("span","tdchip gb",k+"の日")));
+    const now=new Date(), nm=now.getHours()*60+now.getMinutes(), tm=t=>{ const m=/^(\d{1,2}):(\d{2})/.exec(t||""); return m?(+m[1])*60+(+m[2]):null; };
+    const evs=eventsOn(todayKey).slice().sort((a,b)=>(a.time||"").localeCompare(b.time||""));
+    const nx=evs.find(e=>tm(e.time)!=null&&tm(e.time)>=nm)||evs.find(e=>!e.time);
+    chips.append(el("span","tdchip",nx?(nx.time?nx.time+" ":"")+tdPlain(nx.title):"今日の予定なし"));
+    const fam=el("button","tdchip lnk","家族のホーム ›"); fam.type="button"; fam.addEventListener("click",()=>selectTab("home")); chips.append(fam);
+    box.append(chips); tdApply(); }
+  function renderTdDue(){ const sec=$("tdDue"); if(!sec) return; sec.replaceChildren();
+    const one=tdOne(), lim=addDays(todayKey,7);
+    const xs=myTodos().filter(x=>!x.done&&x.due&&x.due<=lim&&!(one&&one.id===x.id)).sort((a,b)=>String(a.due).localeCompare(String(b.due))).slice(0,3);
+    sec.hidden=!xs.length; if(!xs.length) return;
+    const h=el("div","sech"); h.append(el("h2","","近いしめきり"));
+    const all=el("button","lnk","すべて"); all.type="button"; all.addEventListener("click",()=>{ tdTp="d"; tdApply(); setTimeout(()=>{ const g=$("gtSec"); if(g){ g.classList.remove("folded"); g.scrollIntoView({block:"start",behavior:"smooth"}); } },40); }); h.append(all); sec.append(h);
+    const box=el("div","tddue"); xs.forEach(x=>{ const r=el("div","tddr"+(x.due<todayKey?" late":"")); const dd=k2d(x.due);
+      r.append(el("span","dt",tdMd(x.due)+" "+DOW[dd.getDay()]), el("span","tx",tdPlain(x.title))); box.append(r); }); sec.append(box); }
+  function renderTdNight(){ const sec=$("tdNight"); if(!sec) return; sec.replaceChildren();
+    // 日記
+    const dy=diaries.find(x=>x.date===todayKey), n=dy?dyCount(dy.text):0;
+    const c1=el("div","card tdcard"), h1=el("div","tdch"); h1.append(el("b","","ひとこと日記"), el("small","",n+" / 3")); c1.append(h1);
+    if(dy&&dy.text) c1.append(el("p","tddy",String(dy.text)));
+    const go=el("button","lnk",n>=3?"日記をひらく ›":"日記を書く ›"); go.type="button";
+    go.addEventListener("click",()=>{ setMeTab("body"); setTimeout(()=>{ const s=$("dySec"); if(s){ s.classList.remove("folded"); s.scrollIntoView({block:"start",behavior:"smooth"}); } },60); });
+    c1.append(go); sec.append(c1);
+    // 今日の積み上げ（できたことだけを数える）
+    const tiles=el("div","tdsum"), tile=(lab,val,sub)=>{ const d=el("div","tds"); const b=el("b","",val); if(sub) b.append(el("i","",sub)); d.append(el("small","",lab), b); tiles.append(d); };
+    const mc=checklists.find(x=>x.key==="morning"); if(mc){ const S=mrStat(mc,todayKey); if(S.t) tile("朝ルーティン",String(S.n)," / "+S.t); }
+    const hr=health.find(x=>x.date===todayKey); if(hr&&+hr.steps>0) tile("歩数",Math.round(+hr.steps).toLocaleString());
+    const ws=weekStart(todayKey), wk=routines.map(r=>{ const lg=rtLog(r); let c=0; for(let k=ws;k<=todayKey;k=addDays(k,1)) if(lg[k]) c++; return [String(r.title).split(/[（(]/)[0],c]; }).filter(x=>x[1]>0);
+    if(wk.length){ const d=el("div","tds wide"); d.append(el("small","","今週の習慣"), el("b","",wk.map(x=>x[0]+" "+x[1]).join("・"))); tiles.append(d); }
+    if(tiles.children.length){ const h=el("div","sech"); h.append(el("h2","","今日の積み上げ")); sec.append(h, tiles); }
+    // 明日のひと言
+    const tk=addDays(todayKey,1), td=k2d(tk), w=weather&&(weather.days||[]).find(x=>x.date===tk), bits=[];
+    tdGarb(tk).forEach(g=>bits.push(g+"の日"));
+    const te=eventsOn(tk).slice().sort((a,b)=>(a.time||"").localeCompare(b.time||""));
+    bits.push(te.length?(te[0].time?te[0].time+" ":"")+tdPlain(te[0].title)+(te.length>1?" ほか"+(te.length-1)+"件":""):"予定なし");
+    const lv=checklists.find(x=>x.key==="leave"); (((lv&&lv.extra)||{})[mrKey(tk)]||[]).forEach(x=>{ if(x&&x.t) bits.push(String(x.t).replace(/^[^\p{L}\p{N}]+/u,"")+"を持つ"); });
+    myTodos().filter(x=>!x.done&&x.due===tk).forEach(x=>bits.push("しめきり："+tdPlain(x.title)));
+    const c2=el("div","tdtmr"), h2=el("div","tdch");
+    h2.append(el("b","","明日 "+tdMd(tk)+"（"+DOW[td.getDay()]+"）"), el("small","",w?((w.hi!=null?w.hi+"°":"")+(w.lo!=null?" / "+w.lo+"°":"")+" "+(w.text||"")).trim():""));
+    c2.append(h2, el("p","",bits.join("・"))); sec.append(c2); }
+  // パパの下のタブ：「ホーム」の場所を「今日」に、「ノート」は全体図・記録・ストック
+  function papaNavOn(){ document.body.classList.add("papanav"); const b=$("tab-home");
+    if(b&&!b.dataset.td){ b.dataset.td="1"; b.replaceChildren(tdIcon("today"), document.createTextNode("今日")); }
+    navSync(); }
+  function navSync(){ if(!document.body.classList.contains("papanav")) return; const P=$("pane-me"), onMe=!!P&&!P.hidden, today=onMe&&P.dataset.mt==="today";
+    const h=$("tab-home"), m=$("tab-me"); if(h) h.setAttribute("aria-selected",today?"true":"false"); if(m) m.setAttribute("aria-selected",onMe&&!today?"true":"false"); }
+  document.addEventListener("click",ev=>{ if(!document.body.classList.contains("papanav")) return; const b=ev.target.closest&&ev.target.closest("#tab-home,#tab-me"); if(!b) return;
+    ev.stopPropagation(); ev.preventDefault();
+    if(b.id==="tab-home"){ selectTab("me"); setMeTab("today"); }
+    else{ selectTab("me"); if($("pane-me").dataset.mt==="today") setMeTab(lsGet("koyomi-note-tab")||"dash"); }
+    window.scrollTo(0,0); },true);
   /* ---------- けさのニュース: a daily Nikkei digest written by the morning task (private note rows type:"news") ---------- */
   let nwSel=null;
   /* ニュースの挿絵：記事の中身からテーマを選び、オリジナルのイラストを描く（写真は使わない） */
@@ -5286,6 +5454,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     TABS.forEach(t=>{const tb=$("tab-"+t); if(tb) tb.setAttribute("aria-selected",t===k?"true":"false");$("pane-"+t).hidden=t!==k});
     try{localStorage.setItem("wagaya-tab2",k)}catch(e){} window.scrollTo(0,0);
     if(k==="cal") renderCal();
+    navSync();
   }
   TABS.forEach(t=>{const tb=$("tab-"+t); if(tb) tb.addEventListener("click",()=>selectTab(t))});
   document.querySelectorAll("[data-more]").forEach(b=>b.addEventListener("click",()=>selectTab("more")));
@@ -5441,12 +5610,13 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       db.collection("notes").onSnapshot(s=>{const all=rows(s); values=all.find(x=>x.type==="values"&&x._private&&Array.isArray(x.axes))||null; money=all.find(x=>x.type==="money"&&x._private)||null; dbests=all.filter(x=>x.type==="diarybest"&&x._private&&x.key); medias=all.filter(x=>x.type==="media"&&x._private&&x.title).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.createdAt||"").localeCompare(String(a.createdAt||""))); exps=all.filter(x=>x.type==="experiment"&&x._private).sort((a,b)=>String(b.start).localeCompare(String(a.start))); daymemos=all.filter(x=>x.type==="daymemo"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); reviews=all.filter(x=>x.type==="review"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); memos=all.filter(x=>x.type==="memo"&&x._private); health=all.filter(x=>x.type==="health"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")); hlLogs={}; all.forEach(x=>{ if(x.type==="healthlog"&&x._private&&x.res) hlLogs[x.res]=x; }); diaries=all.filter(x=>x.type==="diary"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); checklists=all.filter(x=>x.type==="checklist"&&x._private&&Array.isArray(x.steps)); news=all.filter(x=>x.type==="news"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); meals=all.filter(x=>x.type==="meal"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); mealCfg=all.find(x=>x.type==="mealcfg"&&x._private)||null; recaps=all.filter(x=>x.type==="newsrecap"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); hlReps=all.filter(x=>x.type==="healthreport"&&x._private&&Array.isArray(x.lines)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.id).localeCompare(String(a.id))); renderMe(); freqRec=all.find(x=>x.key==="shopfreq")||null; storeRec=all.find(x=>x.key==="shopstore")||null; renderShop();});
       db.collection("shopping").onSnapshot(s=>{const all=rows(s); wants=all.filter(x=>x._private&&x.list==="wants"); shop=all.filter(x=>!(x._private&&x.list==="wants"));renderShop();renderHome();renderWants()});
       db.collection("wishes").onSnapshot(s=>{wishes=rows(s);renderWish()});
-      db.collection("garbage").onSnapshot(s=>{garbage=rows(s);renderHome();renderCal();renderPlaces()});
+      db.collection("garbage").onSnapshot(s=>{garbage=rows(s);renderHome();renderCal();renderPlaces();try{renderTdTop();renderTdNight()}catch(e){}});
       db.collection("places").onSnapshot(s=>{places=rows(s);renderPlaces()});
       db.collection("photos").onSnapshot(s=>{photos=rows(s);renderHome();renderCal()});
       db.collection("outings").onSnapshot(s=>{outings=rows(s);renderOutings();renderHome();renderCal()});
       db.doc("info/outings").onSnapshot(s=>{ogMeta=s.exists?s.data():null;renderOutings()});
-      db.doc("info/weather").onSnapshot(s=>{weather=s.exists?s.data():null;renderHome();renderCal()});
+      db.doc("info/weather").onSnapshot(s=>{weather=s.exists?s.data():null;renderHome();renderCal();try{renderTdTop();renderTdNight()}catch(e){}});
+      if(me==="papa") papaNavOn();
       if(/[?&]space=me\b/.test(location.search)) selectTab("me");
       else if(!/[?&](space|tab)=/.test(location.search)&&me==="papa"){ selectTab("me"); setMeTab("today"); }   // パパは開いたら自分の「今日」から
       if(/[?&]space=news\b/.test(location.search)){ selectTab("me"); setMeTab("news"); }
