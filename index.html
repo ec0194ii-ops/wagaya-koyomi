@@ -5627,7 +5627,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
   window.__koyomiRefresh=()=>refresh(); window.__koyomiMe=()=>me;
   let ownPw=null;
-  async function refresh(){ const j=await api("snapshot"); recs.clear(); (j.items||[]).forEach(r=>recs.set(r.id,r)); if(j.member){me=j.member;LS.set("koyomi-member",me)} if(typeof j.own_pw==="boolean"&&j.own_pw!==ownPw){ ownPw=j.own_pw; pwUI(); } emit(); }
+  async function refresh(){ const j=await api("snapshot"); recs.clear(); srv.clear(); (j.items||[]).forEach(r=>{ srv.set(r.id,r); recs.set(r.id,r); }); pend.forEach((p,id)=>{ if(p.del) recs.delete(id); else recs.set(id,p.rec); }); if(j.member){me=j.member;LS.set("koyomi-member",me)} if(typeof j.own_pw==="boolean"&&j.own_pw!==ownPw){ ownPw=j.own_pw; pwUI(); } emit(); }
   function pwUI(){ const box=$("pwBox"); if(!box) return; const papa=me==="papa"; box.hidden=!papa; if(!papa) return;
     $("pwState").textContent=ownPw?"🔒 設定ずみ":"まだ決めていません";
     $("pwCur").placeholder=ownPw?"いまのパパのパスワード":"いまの合言葉（家族の合言葉）";
@@ -5643,21 +5643,33 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     finally{ $("pwSave").disabled=false; } });
   // "_private" in what the screens pass means "only me": it travels as a flag, never inside the stored payload
   const PRIVATE_KINDS=["thing","recipe","routine"];
-  async function save(kind,id,version,payload,deleted){
+  /* 保存は記録ごとに1本ずつ順番に送る（連続でタップしても前の保存の結果で上書きされて「ついたり消えたり」しないように）。
+     送信中の変更（pend）は、30秒ごとの更新や前の保存の返事が来ても画面に残す。 */
+  const srv=new Map(), pend=new Map(), chain=new Map();
+  function save(kind,id,version,payload,deleted){
     const prev=recs.get(id);
     let priv; if(payload&&"_private" in payload){ priv=!!payload._private; payload=Object.assign({},payload); delete payload._private; }
     if(PRIVATE_KINDS.includes(kind)) priv=true;   // くらし帳・ルーティン are always personal
     const owner=priv===undefined?(prev&&prev.owner)||null:(priv?me:null);
-    if(deleted) recs.delete(id); else recs.set(id,{id,kind,version:version+1,payload,owner});
+    const rec={id,kind,version:version+1,payload,owner};
+    if(deleted) recs.delete(id); else recs.set(id,rec);
+    const p=pend.get(id)||{n:0}; p.n++; p.rec=rec; p.del=!!deleted; pend.set(id,p);
     emit();
-    try{
-      const j=await api("save",Object.assign({id,kind,version,payload,deleted:!!deleted},priv===undefined?{}:{private:priv}));
-      if(j.record){ if(j.record.deleted_at) recs.delete(id); else recs.set(id,j.record); emit(); }
-    }catch(e){
-      if(prev) recs.set(id,prev); else recs.delete(id); emit();
-      if(e.status===409){ await refresh().catch(()=>{}); status("家族が先に変更していたので、最新の内容に更新しました。",true); }
-      throw e;
-    }
+    const run=async()=>{
+      const base=srv.get(id), ver=base?base.version:version;
+      try{
+        const j=await api("save",Object.assign({id,kind,version:ver,payload,deleted:!!deleted},priv===undefined?{}:{private:priv}));
+        if(j.record){ if(j.record.deleted_at) srv.delete(id); else srv.set(id,j.record); }
+        if(--p.n===0){ pend.delete(id); if(j.record){ if(j.record.deleted_at) recs.delete(id); else recs.set(id,j.record); } emit(); }
+      }catch(e){
+        if(--p.n===0){ pend.delete(id); const b=srv.get(id); if(b) recs.set(id,b); else recs.delete(id); emit(); }
+        if(e.status===409){ await refresh().catch(()=>{}); status("家族が先に変更していたので、最新の内容に更新しました。",true); }
+        throw e;
+      }
+    };
+    const t=(chain.get(id)||Promise.resolve()).catch(()=>{}).then(run);
+    chain.set(id,t); t.finally(()=>{ if(chain.get(id)===t) chain.delete(id); }).catch(()=>{});
+    return t;
   }
   db={
     collection(c){ return {
