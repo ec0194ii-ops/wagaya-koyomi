@@ -642,7 +642,7 @@ a.btn{text-decoration:none;display:inline-block}
 .nwcard .row1{display:flex;gap:12px;align-items:flex-start}
 .nwcard .tx{flex:1;min-width:0}
 .nwcard h4{margin:0;font-size:17px;font-weight:800;line-height:1.45;color:var(--fg);letter-spacing:.01em}
-.nwcard .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px} .nwcard .tag{font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 7px;background:#1f3a68;color:#fff} .nwcard .tag.lt{background:var(--sunk);color:var(--muted)}
+.nwcard .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px} .nwcard .tag{font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 7px;background:#1f3a68;color:#fff} .nwcard .tag.lt{background:var(--sunk);color:var(--muted)} .nwcard .tag.pg{background:#fff;color:#1f3a68;box-shadow:inset 0 0 0 1.5px #1f3a68} .nwcard .tag.pg1{background:#c8102e;color:#fff;box-shadow:none} .nwcard .tag.web{background:var(--sunk);color:var(--muted)}
 .nwcard .lead{margin-top:7px;font-size:13px;line-height:1.65;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .nwcard.open .lead{-webkit-line-clamp:unset;display:block;color:var(--fg)}
 .nwcard .th{flex:none;width:68px;height:68px;border-radius:12px;display:grid;place-items:center;font-size:30px}
@@ -5344,14 +5344,14 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     if(!secs.length){ if(n.note) box.append(el("p","hlrn",String(n.note))); return; }
     if(!window.__nwCat||!secs.some(sc=>sc.cat===window.__nwCat)) window.__nwCat=secs[0].cat;
     const shortCat=c=>String(c||"ニュース").replace(/（.*?）/g,"");
-    const NW_IC=[[/朝刊/,"🗞️","#e6ecf7"],[/マーケット/,"📈","#e7f3ec"],[/経済|政策/,"🏛️","#eef0f6"],[/国際/,"🌏","#e8f1f8"],[/ビジネス|企業/,"🏢","#f3efe6"],[/テック|AI/,"🤖","#efeaf7"],[/消費|マーケティング/,"🛍️","#fbece9"],[/関西|滋賀/,"🏯","#f4eee4"],[/Yahoo/,"🔥","#fdeee2"],[/雑談|スポーツ/,"⚽","#e9f5ea"]];
+    const NW_IC=[[/1面|朝刊/,"🗞️","#e6ecf7"],[/オピニオン|社説/,"✍️","#f1eee8"],[/総合|政治/,"🏛️","#eef0f6"],[/金融/,"🏦","#e7f3ec"],[/マーケット/,"📈","#e7f3ec"],[/経済|政策/,"🏛️","#eef0f6"],[/国際/,"🌏","#e8f1f8"],[/ビジネス|企業/,"🏢","#f3efe6"],[/テック|AI/,"🤖","#efeaf7"],[/消費|マーケティング/,"🛍️","#fbece9"],[/関西|滋賀/,"🏯","#f4eee4"],[/Yahoo/,"🔥","#fdeee2"],[/雑談|スポーツ/,"⚽","#e9f5ea"]];
     const icOf=c=>{ for(const [re,ic,bg] of NW_IC) if(re.test(String(c))) return [ic,bg]; return ["📰","var(--sunk)"]; };
     const cats=el("div","nwcats"); secs.forEach(sc=>{ const b=el("button","",shortCat(sc.cat)+" "+sc.items.length); b.type="button"; b.setAttribute("aria-pressed",sc.cat===window.__nwCat?"true":"false");
       b.addEventListener("click",()=>{ window.__nwCat=sc.cat; renderNews(); }); cats.append(b); }); box.append(cats);
     const sc=secs.find(x=>x.cat===window.__nwCat), [ic,bg]=icOf(sc.cat);
     sc.items.forEach((it,i)=>{ const u=safeUrl(it.u); const c=el("div","nwcard"+(i===0?" top":""));
       const r1=el("div","row1"), tx=el("div","tx"); tx.append(el("h4","",String(it.t||"")));
-      const tg=el("div","tags"); if(it.m) tg.append(el("span","tag","会員限定")); if(it.time) tg.append(el("span","tag lt",String(it.time))); if(tg.children.length) tx.append(tg);
+      const tg=el("div","tags"); const pg=String(it.pg||""); if(pg) tg.append(el("span","tag pg"+(/^1面/.test(pg)?" pg1":""),pg)); else if(it.src) tg.append(el("span","tag "+(it.src==="電子版"?"web":"pg"),String(it.src))); if(it.m) tg.append(el("span","tag","会員限定")); if(it.time) tg.append(el("span","tag lt",String(it.time))); if(tg.children.length) tx.append(tg);
       if(it.s) tx.append(el("div","lead",String(it.s)));
       const ak=nwArtKey(it,sc.cat); if(i===0){ c.append(nwPic(it,ak,"nwhero")); r1.append(tx); } else r1.append(tx,nwPic(it,ak,"nwth")); c.append(r1);
       const dt=el("div","dt");
