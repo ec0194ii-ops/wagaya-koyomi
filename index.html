@@ -1690,6 +1690,66 @@ body{font-family:var(--f-body)}
 .tdtmr .tdch b{font-size:14px}
 .tdtmr p{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--fg)}
 .nav button .tdic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===================== 🗺 全体図（2026-12） ===================== */
+@media (min-width:900px){ .wrap:has(#pane-me:not([hidden])[data-mt="dash"]){max-width:1080px} }
+#mapSec{margin-top:16px}
+#mapBox{display:flex;flex-direction:column;gap:16px}
+.mptop small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.mptop h3{margin:4px 0 0;font-size:22px;font-weight:700;line-height:1.4}
+.mpaxes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mpaxes span{font-size:12px;padding:3px 10px;border-radius:12px;background:var(--sunk);color:var(--fg)}
+.mpaxes span.on{background:var(--c-blue);color:var(--accent);font-weight:700}
+.mptop .lnk{margin-top:8px;font-size:13px}
+.mpnow{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px}
+.mpnh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.mpnh h3{margin:0;font-size:16px;font-weight:700} .mpnh small{font-size:12px;color:var(--muted);font-family:var(--f-num)}
+.mp3{margin-top:14px}
+.mpline{position:relative;height:6px;background:var(--sunk);border-radius:3px}
+.mpline i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:3px}
+.mpline.thin{height:4px} .mpline.thin i{background:color-mix(in srgb,var(--accent) 35%,var(--paper))}
+.mplab{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--faint);margin-top:5px;font-family:var(--f-num)}
+.mptrack{position:relative;margin-top:30px}
+.mptrack .mk{position:absolute;top:-2px;width:10px;height:10px;margin-left:-5px;border-radius:5px;background:var(--paper);border:2px solid var(--muted);box-sizing:border-box}
+.mptrack .mk.past{border-color:var(--accent)}
+.mpme{position:absolute;top:-25px;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--accent-ink);background:var(--accent);border-radius:9px;padding:1px 8px;white-space:nowrap}
+.mpme::after{content:"";position:absolute;left:50%;bottom:-11px;width:12px;height:12px;margin-left:-6px;border-radius:6px;background:var(--accent);border:2px solid var(--paper);box-sizing:border-box}
+.mpchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mpchip{font-size:13px;padding:5px 11px;border-radius:9px;background:var(--sunk)}
+.mpchip b{font-family:var(--f-num)} .mpchip small{font-size:12px;color:var(--muted)}
+.mpchip.next{background:var(--c-blue)} .mpchip.next b{color:var(--accent)}
+.mpcols{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.mpleft{flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.mpright{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.mph{margin:4px 2px 0;font-size:15px;font-weight:700}
+.mpg{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.mpgh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.mpgh b{display:block;font-size:16px;font-weight:700} .mpgh small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.mpst{flex:none;font-size:12px;font-weight:600;padding:3px 10px;border-radius:11px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.mpst.ok{background:var(--c-green);color:#2e6b48} .mpst.warn{background:#fbebda;color:#8a4b0f} .mpst.bad{background:var(--c-red);color:#9c3a31}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mpst.ok{color:#8fcfa8} :root:not([data-theme="light"]) .mpst.warn{background:#3a2c1c;color:#e5b27a} :root:not([data-theme="light"]) .mpst.bad{color:#ef9a90}}
+.mpchart{display:block;width:100%;max-width:620px;height:auto;margin-top:10px;overflow:visible}
+.mpchart .gl{stroke:var(--line);stroke-width:1} .mpchart .ax{fill:var(--faint);font-size:12px;font-family:var(--f-num)}
+.mpchart .zone{fill:color-mix(in srgb,var(--accent) 10%,transparent)}
+.mpchart .pace{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4}
+.mpchart .act{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.mpchart .now{fill:var(--accent);stroke:var(--paper);stroke-width:2}
+.mpchart .nowt{fill:var(--accent);font-size:13px;font-weight:700}
+.mpnote{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+.mpmeans{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.mpbar{position:relative;height:10px;border-radius:5px;background:var(--sunk);margin-top:16px}
+.mpbar .zone{position:absolute;top:0;bottom:0;right:0;border-radius:0 5px 5px 0;background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.mpbar .dot{position:absolute;top:-4px;width:18px;height:18px;margin-left:-9px;border-radius:9px;background:var(--accent);border:3px solid var(--paper);box-sizing:border-box;box-shadow:0 0 0 1px var(--accent)}
+.mpbar.fill .f{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--accent)}
+.mpsc{position:relative;height:18px;margin-top:6px;font-size:12px;color:var(--muted);font-family:var(--f-num)}
+.mpsc span{position:absolute;left:0} .mpsc span b{color:var(--accent)} .mpsc .mid{transform:translateX(-50%)} .mpsc .end{left:auto;right:0}
+.mpstep{margin-top:8px;font-size:13px}
+.mplist{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+.mpr{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;font-size:14px;border-top:1px solid var(--line)} .mpr:first-child{border-top:0}
+.mpr small{flex:none;font-size:12px;color:var(--muted);font-family:var(--f-num)} .mpr small.ok{color:#2e6b48;font-weight:600}
+.mpempty{margin:0;padding:14px 16px;border:1px dashed var(--line);border-radius:14px;font-size:14px;color:var(--muted)}
+.mpone{display:block;width:100%;text-align:left;border:0;border-radius:14px;background:var(--accent);color:var(--accent-ink);padding:14px 16px;cursor:pointer}
+.mpone small{display:block;font-size:12px;opacity:.85} .mpone b{display:block;font-size:16px;margin-top:3px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -1874,8 +1934,8 @@ body{font-family:var(--f-body)}
   <div class="mhead"><h2 id="meTitle">パパのノート</h2></div>
   <p class="menote">🔒 ここはパパだけのページです。ママのスマホには出ません。</p>
   <div class="metabs" id="meTabs" role="group" aria-label="ノートの切り替え">
+    <button type="button" data-t="dash" aria-pressed="false"><span class="mti">🗺</span>全体図</button>
     <button type="button" data-t="goal" aria-pressed="false"><span class="mti">🧭</span>軸</button>
-    <button type="button" data-t="dash" aria-pressed="false"><span class="mti">📅</span>計画・進捗</button>
     <button type="button" data-t="today" aria-pressed="true"><span class="mti">☀️</span>今日</button>
     <button type="button" data-t="body" aria-pressed="false"><span class="mti">✏️</span>記録</button>
     <button type="button" data-t="life" aria-pressed="false"><span class="mti">📒</span>ストック</button>
@@ -1912,7 +1972,8 @@ body{font-family:var(--f-body)}
       </div>
     </div>
   </div>
-  <div class="sec" data-mtab="dash">
+  <div class="sec" data-mtab="dash" id="mapSec"><div id="mapBox"></div></div>
+  <div class="sec" data-mtab="dash" hidden>
     <div class="sech"><div><div class="eyebrow">This year</div><h2 data-ic="📅">今年度・今月</h2></div><span class="sub" id="ovSub"></span></div>
     <div id="ovFull"></div>
   </div>
@@ -3965,9 +4026,9 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   const lsGet=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } }, lsSet=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
   function setMeTab(t){ if(!["dash","today","goal","body","news","life"].includes(t)) t="dash"; $("pane-me").dataset.mt=t;
     $("meTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t?"true":"false")); lsSet("koyomi-me-tab",t); if(t!=="today") lsSet("koyomi-note-tab",t); navSync(); }
-  $("meTabs").addEventListener("click",ev=>{ const b=ev.target.closest("button[data-t]"); if(!b) return; { const O=["goal","dash","today","body","life"], d=O.indexOf(b.dataset.t)-O.indexOf($("pane-me").dataset.mt); if(d){ const P=$("pane-me"); P.classList.remove("mtin-l","mtin-r"); void P.offsetWidth; P.classList.add(d>0?"mtin-l":"mtin-r"); setTimeout(()=>P.classList.remove("mtin-l","mtin-r"),320); } } setMeTab(b.dataset.t); $("meTabs").scrollIntoView({block:"start",behavior:"smooth"}); });
+  $("meTabs").addEventListener("click",ev=>{ const b=ev.target.closest("button[data-t]"); if(!b) return; { const O=["dash","goal","today","body","life"], d=O.indexOf(b.dataset.t)-O.indexOf($("pane-me").dataset.mt); if(d){ const P=$("pane-me"); P.classList.remove("mtin-l","mtin-r"); void P.offsetWidth; P.classList.add(d>0?"mtin-l":"mtin-r"); setTimeout(()=>P.classList.remove("mtin-l","mtin-r"),320); } } setMeTab(b.dataset.t); $("meTabs").scrollIntoView({block:"start",behavior:"smooth"}); });
   setMeTab(lsGet("koyomi-me-tab")||"today");
-  { const ORD0=["goal","dash","today","body","life"], P=$("pane-me"), ordOf=()=>document.body.classList.contains("papanav")?ORD0.filter(x=>x!=="today"):ORD0; let sx=null, sy=0, st=0, horiz=null;
+  { const ORD0=["dash","goal","today","body","life"], P=$("pane-me"), ordOf=()=>document.body.classList.contains("papanav")?ORD0.filter(x=>x!=="today"):ORD0; let sx=null, sy=0, st=0, horiz=null;
     const slideIn=dir=>{ P.classList.remove("mtin-l","mtin-r"); void P.offsetWidth; P.classList.add(dir>0?"mtin-l":"mtin-r"); setTimeout(()=>P.classList.remove("mtin-l","mtin-r"),320); };
     const go=dir=>{ const ORD=ordOf(), i=ORD.indexOf(P.dataset.mt), j=i+dir; if(i<0||j<0||j>=ORD.length) return false; setMeTab(ORD[j]); slideIn(dir); $("meTabs").scrollIntoView({block:"start",behavior:"smooth"}); return true; };
     const reset=()=>{ P.classList.remove("swiping"); P.style.removeProperty("--sx"); };
@@ -4815,6 +4876,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   function renderDash(){
     const box=$("meDash"); if(!box) return; box.replaceChildren();
     try{ renderTdTop(); renderTdDue(); renderTdNight(); }catch(e){ console.warn(e); }
+    try{ renderMap(); }catch(e){ console.warn(e); }
     box.append(tdOneCard());
     const of=$("ovFull"); if(of){ of.replaceChildren(); const c=overviewCard("full"); if(c) of.append(c); else of.append(el("p","empty","今年度の目標はまだありません。")); }
     try{ renderCy(); }catch(e){ console.warn(e); }
@@ -5069,6 +5131,86 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     if(b.id==="tab-home"){ selectTab("me"); setMeTab("today"); }
     else{ selectTab("me"); if($("pane-me").dataset.mt==="today") setMeTab(lsGet("koyomi-note-tab")||"dash"); }
     window.scrollTo(0,0); },true);
+  /* ---------- 🗺 全体図：目的 → 現在地 → 今年度のゴール（ペースで見る）→ 今月 → 今週 → 今日の1つ（2026-12） ---------- */
+  function mapFy(){ const d=k2d(todayKey), y=d.getMonth()>=3?d.getFullYear():d.getFullYear()-1; return {from:y+"-04-01",to:(y+1)+"-03-31"}; }
+  const mapPct=(a,b,k)=>{ const t=(k2d(b)-k2d(a))/864e5; return t>0?Math.max(0,Math.min(1,(k2d(k)-k2d(a))/864e5/t)):0; };
+  function mapWeights(){ return health.filter(h=>+h.weight>0).map(h=>({k:h.date,v:+h.weight})).sort((a,b)=>a.k.localeCompare(b.k)); }
+  // 体重：ペース線（期の始まり→今月の目標→年度の目標）上の「今日の目安」と比べる
+  function mapWeightPace(it,P){ const O=values.overview||{}, pts=[[P.from||todayKey,+it.start]];
+    (O.periods||[]).filter(Q=>Q.key!=="fy").forEach(Q=>(Q.items||[]).forEach(x=>{ if(x.kind==="weight"&&x.by&&x.by<(it.by||P.to)) pts.push([x.by,+x.target]); }));
+    pts.push([it.by||P.to,+it.target]); pts.sort((a,b)=>a[0].localeCompare(b[0]));
+    let exp=pts[0][1]; for(let i=1;i<pts.length;i++){ if(todayKey<=pts[i][0]){ exp=pts[i-1][1]+(pts[i][1]-pts[i-1][1])*mapPct(pts[i-1][0],pts[i][0],todayKey); break; } exp=pts[i][1]; }
+    if(todayKey<pts[0][0]) exp=pts[0][1]; return {pts,exp}; }
+  function mapStatus(cls,txt){ return el("span","mpst "+cls,txt); }
+  function mapWeightCard(it,P){ const ws=mapWeights(), cur=ws.length?ws[ws.length-1].v:null, {pts,exp}=mapWeightPace(it,P);
+    const c=el("div","mpg"); const hd=el("div","mpgh"), tl=el("div"); tl.append(el("b","",it.label)); if(it.qual) tl.append(el("small","",it.qual)); hd.append(tl);
+    if(cur==null){ hd.append(mapStatus("","記録まだ")); c.append(hd); return c; }
+    const diff=cur-exp; hd.append(cur<=it.target?mapStatus("ok","達成"):diff<=0.05?mapStatus("ok","ペースどおり"+(diff<-0.05?"・"+Math.abs(diff).toFixed(1)+"kg先":"")):diff<=0.6?mapStatus("warn","少し遅れ・"+diff.toFixed(1)+"kg"):mapStatus("bad","遅れ・"+diff.toFixed(1)+"kg")); c.append(hd);
+    // グラフ
+    const x0=addDays(pts[0][0],-21), x1=pts[pts.length-1][0], W=560, H=170, L=34, R=10, T=12, B=24;
+    const data=ws.filter(w=>w.k>=x0&&w.k<=x1), vs=data.map(d=>d.v).concat(pts.map(p=>p[1]));
+    const lo=Math.floor(Math.min(...vs)-0.5), hi=Math.ceil(Math.max(...vs)+0.5);
+    const X=k=>L+mapPct(x0,x1,k)*(W-L-R), Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+    let g=""; const step=(hi-lo)>6?2:1; for(let v=Math.ceil(lo);v<=hi;v+=step){ g+=`<line x1="${L}" y1="${Y(v).toFixed(1)}" x2="${W-R}" y2="${Y(v).toFixed(1)}" class="gl"/><text x="2" y="${(Y(v)+4).toFixed(1)}" class="ax">${v}</text>`; }
+    for(let d=k2d(x0), i=0;i<14;i++){ d=new Date(d.getFullYear(),d.getMonth()+1,1); const k=ymd(d); if(k>x1) break; g+=`<text x="${X(k).toFixed(1)}" y="${H-6}" class="ax" text-anchor="middle">${d.getMonth()+1}月</text>`; }
+    g+=`<rect x="${L}" y="${Y(it.target).toFixed(1)}" width="${W-L-R}" height="${Math.max(2,Y(it.target-0.9)-Y(it.target)).toFixed(1)}" class="zone"/>`;
+    g+=`<polyline points="${pts.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}" class="pace"/>`;
+    if(data.length) g+=`<polyline points="${data.map(d=>X(d.k).toFixed(1)+","+Y(d.v).toFixed(1)).join(" ")}" class="act"/>`;
+    const lx=X(ws[ws.length-1].k), ly=Y(cur); g+=`<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="4.5" class="now"/><text x="${(lx+10).toFixed(1)}" y="${(ly-14).toFixed(1)}" class="nowt">いま ${cur.toFixed(1)}</text>`;
+    const s=document.createElementNS("http://www.w3.org/2000/svg","svg"); s.setAttribute("viewBox",`0 0 ${W} ${H}`); s.setAttribute("class","mpchart"); s.setAttribute("role","img");
+    s.setAttribute("aria-label",`体重の推移。いま${cur.toFixed(1)}kg、今日の目安${exp.toFixed(1)}kg、目標${it.target}kg`); s.innerHTML=g; c.append(s);
+    c.append(el("p","mpnote","点線＝この線の上か下にいれば届くペース（今日の目安 "+exp.toFixed(1)+"kg）"));
+    return c; }
+  function mapScoreCard(it){ const G=(values.goals&&values.goals[it.metric])||{}, sc=((values.goals&&values.goals.scores&&values.goals.scores[it.metric])||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))), last=sc[sc.length-1], v=last?+last.score:+it.start;
+    const lo=Math.min(+it.start,v), hi=+it.target, mn=+G.min||null, pc=x=>Math.max(0,Math.min(100,(x-lo)/(hi-lo)*100));
+    const c=el("div","mpg"); const hd=el("div","mpgh"), tl=el("div"); tl.append(el("b","",it.label)); if(it.qual) tl.append(el("small","",it.qual)); hd.append(tl);
+    hd.append(v>=(mn||hi)?mapStatus("ok","達成"):G.next&&G.next>=todayKey?mapStatus("","次の本番 "+md(G.next)):mapStatus("","測定まだ")); c.append(hd);
+    const bar=el("div","mpbar"); if(mn){ const z=el("i","zone"); z.style.left=pc(mn)+"%"; bar.append(z); } const dot=el("i","dot"); dot.style.left=pc(v)+"%"; bar.append(dot); c.append(bar);
+    const sc2=el("div","mpsc"); const a=el("span","",""); a.append(el("b","",String(v)), document.createTextNode(last&&last.date&&daysTo(last.date)>-180?" 最新":" 前回"+(last&&last.date?"（"+String(last.date).slice(0,4)+"年）":""))); sc2.append(a);
+    if(mn){ const m=el("span","mid",String(mn)); m.style.left=pc(mn)+"%"; sc2.append(m); } sc2.append(el("span","end",String(hi))); c.append(sc2);
+    return c; }
+  function mapManualCard(it,pi,ii){ const r=ovEval(it), c=el("div","mpg"); const hd=el("div","mpgh"), tl=el("div"); tl.append(el("b","",it.label)); if(it.qual) tl.append(el("small","",it.qual)); hd.append(tl);
+    hd.append(it.draft?mapStatus("","指標まだ"):r.p>=1?mapStatus("ok","達成"):mapStatus("",Math.round((r.p||0)*100)+"%")); c.append(hd);
+    if(it.draft){ c.append(el("p","mpnote",it.detail||"数字はパパが決める")); return c; }
+    const bar=el("div","mpbar fill"); const f=el("i","f"); f.style.width=((r.p||0)*100)+"%"; bar.append(f); c.append(bar);
+    const b=el("button","lnk mpstep","進み具合を変える（25%ずつ）"); b.type="button"; b.addEventListener("click",async()=>{ const ov=JSON.parse(JSON.stringify(values.overview)); const t=ov.periods[pi].items[ii]; t.p=((+t.p||0)+25)%125; try{ await db.collection("notes").doc(values.id).update({overview:ov}); }catch(e){ status("変えられませんでした。",true); } }); c.append(b);
+    return c; }
+  function mapMeans(it){ const ws=weekStart(todayKey); const pick=it.kind==="weight"?r=>r.axis==="health"||/運動/.test(r.title):it.metric==="toeic"?r=>/英語/.test(r.title):null; if(!pick) return null;
+    const xs=routines.filter(pick).map(r=>{ const lg=rtLog(r); let n=0; for(let k=ws;k<=todayKey;k=addDays(k,1)) if(lg[k]) n++; return String(r.title).split(/[（(]/)[0]+" 今週"+n+"日"; }); return xs.length?el("p","mpmeans","手段："+xs.join("・")):null; }
+  function renderMap(){ const box=$("mapBox"); if(!box) return; box.replaceChildren(); const O=values&&values.overview; if(!values){ box.append(el("p","empty","目的と目標がまだありません。")); return; }
+    // 目的
+    const top=el("div","mptop"); top.append(el("small","","目的"), el("h3","",String(values.purpose||"").split("。")[0]));
+    const ch=el("div","mpaxes"), foc=((O&&O.focus)||[]).map(f=>String(f.label)); foc.forEach(f=>ch.append(el("span","on","いま力を入れる："+f)));
+    (values.axes||[]).forEach(a=>{ const nm=String(a.name||"").replace(/が土台|の実感|との時間・経験/g,""); if(!foc.some(f=>f.includes(nm)||nm.includes(f))) ch.append(el("span","",nm)); }); top.append(ch);
+    const toAx=el("button","lnk","軸としあわせマップ ›"); toAx.type="button"; toAx.addEventListener("click",()=>setMeTab("goal")); top.append(toAx); box.append(top);
+    // 現在地
+    const fy=mapFy(), FP=((O&&O.periods)||[]).find(P=>P.key==="fy"), v3=values.vision&&values.vision.to;
+    const now=el("div","mpnow"); const nh=el("div","mpnh"); nh.append(el("h3","","いま、どこにいる？"));
+    const fyP=mapPct(fy.from,fy.to,todayKey); nh.append(el("small","","今年度 "+Math.round(fyP*100)+"% 経過・あと"+daysTo(fy.to)+"日")); now.append(nh);
+    if(v3){ const s3=(values.vision&&values.vision.from)||(FP&&FP.from)||fy.from, p3=mapPct(s3,v3,todayKey); const r=el("div","mp3"); const b=el("div","mpline thin"); const f=el("i"); f.style.width=Math.max(1,p3*100)+"%"; b.append(f); r.append(b);
+      const lb=el("div","mplab"); lb.append(el("span","",md(s3)+" スタート"), el("span","","3年後の姿 "+v3.slice(0,4)+"年"+(+v3.slice(5,7))+"月・あと"+daysTo(v3)+"日")); r.append(lb); now.append(r); }
+    const marks=ovMarks().filter(m=>m.date>=fy.from&&m.date<=fy.to&&!m.goal);
+    const tr=el("div","mptrack"); const ln=el("div","mpline"); const f2=el("i"); f2.style.width=(fyP*100)+"%"; ln.append(f2); tr.append(ln);
+    marks.forEach(m=>{ const d=el("i","mk"+(m.date<todayKey?" past":"")); d.style.left=(mapPct(fy.from,fy.to,m.date)*100)+"%"; d.title=m.label; tr.append(d); });
+    const me=el("span","mpme","いま"); me.style.left=(fyP*100)+"%"; tr.append(me); now.append(tr);
+    const lb2=el("div","mplab"); lb2.append(el("span","","4月"), el("span","","3/31")); now.append(lb2);
+    const up=marks.filter(m=>m.date>=todayKey); if(up.length){ const ol=el("div","mpchips"); up.forEach((m,i)=>{ const c=el("span","mpchip"+(i===0?" next":"")); c.append(el("b","",m.month?(+m.date.slice(5,7))+"月":md(m.date)), document.createTextNode(" "+m.label)); if(i===0&&!m.month) c.append(el("small",""," あと"+daysTo(m.date)+"日")); ol.append(c); }); now.append(ol); }
+    box.append(now);
+    // 2列：左＝今年度のゴール、右＝今月→今週→今日
+    const cols=el("div","mpcols"), left=el("div","mpleft"), right=el("div","mpright");
+    left.append(el("h3","mph","今年度のゴール"));
+    if(FP&&(FP.items||[]).length){ const pi=O.periods.indexOf(FP); FP.items.forEach((it,ii)=>{ const card=it.kind==="weight"?mapWeightCard(it,FP):it.kind==="score"?mapScoreCard(it):mapManualCard(it,pi,ii); const mn=mapMeans(it); if(mn) card.append(mn); left.append(card); }); }
+    else left.append(el("p","empty","今年度の目標はまだありません。"));
+    const MP=((O&&O.periods)||[]).find(P=>P.key==="m"&&P.to>=todayKey&&(P.from||todayKey)<=todayKey);
+    if(MP){ right.append(el("h3","mph",(k2d(MP.from||todayKey).getMonth()+1)+"月 ・あと"+daysTo(MP.to)+"日")); const l=el("div","mplist");
+      (MP.items||[]).forEach(it=>{ const r=ovEval(it), row=el("div","mpr"); let t;
+        if(it.kind==="weight"){ const ws=mapWeights(), cur=ws.length?ws[ws.length-1].v:null; t=cur==null?"–":cur<=it.target?"達成":"あと"+(cur-it.target).toFixed(1)+"kg"; }
+        else if(it.kind==="score") t=r.txt; else t=r.p>=1?"できた":r.p>0?Math.round(r.p*100)+"%":"これから";
+        row.append(el("span","",it.label), el("small",t==="達成"||t==="できた"?"ok":"",t)); l.append(row); }); right.append(l); }
+    right.append(el("h3","mph","今週")); const wk=O&&O.week&&O.week.to>=todayKey?O.week:null;
+    if(wk&&(wk.items||[]).length){ const l=el("div","mplist"); wk.items.forEach(x=>l.append(el("div","mpr",String(x)))); right.append(l); } else right.append(el("p","mpempty","日曜のふりかえりで、今週の3つを決める"));
+    right.append(el("h3","mph","今日")); const one=tdOne(), tb=el("button","mpone"); tb.type="button"; tb.append(el("small","","今日の1つ"), el("b","",one?one.text:"「おはよう」のときに決める")); tb.addEventListener("click",()=>{ selectTab("me"); setMeTab("today"); }); right.append(tb);
+    cols.append(left,right); box.append(cols); }
   /* ---------- けさのニュース: a daily Nikkei digest written by the morning task (private note rows type:"news") ---------- */
   let nwSel=null;
   /* ニュースの挿絵：記事の中身からテーマを選び、オリジナルのイラストを描く（写真は使わない） */
