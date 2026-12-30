@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>合言葉を決め直す｜わが家のこよみ</title>
+<style>:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f9f6ef;color:#3f4139;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7}main{max-width:460px;margin:0 auto;padding:32px 20px 60px}h1{font-size:22px;margin:0 0 8px}p{margin:0 0 14px;font-size:14px;color:#62645a}fieldset{border:1px solid #e5dfd1;border-radius:16px;background:#fffdf9;padding:16px;margin:0 0 14px}legend{font-weight:700;font-size:16px;padding:0 6px}label{display:block;font-size:13px;font-weight:700;margin-top:8px}input[type=password],input[type=text]{width:100%;font-size:16px;padding:12px;border:1px solid #cfc8b7;border-radius:10px;background:#fff;color:#222;margin-top:4px}.s{display:flex;gap:8px;align-items:center;font-weight:400;font-size:14px;min-height:44px}.s input{width:20px;height:20px}button,a.b{display:block;width:100%;border:0;border-radius:12px;background:#567259;color:#fff;font:700 16px/1.4 inherit;font-size:16px;font-weight:700;padding:14px;text-align:center;text-decoration:none}button:disabled{opacity:.5}#m{font-weight:700;color:#a8382c;min-height:26px;margin-top:12px}</style></head>
+<body><main><h1>合言葉を決め直す</h1>
+<div id="f"><p>変えたいほうだけ入れてください。空欄のほうは今のままです。どちらも6文字以上で、別々のものにしてください。</p>
+<form id="g" autocomplete="off">
+<fieldset><legend>家族の合言葉</legend><p>ママがログインするときに使います。</p><label>新しい合言葉<input type="password" id="a1" autocomplete="new-password"></label><label>もう一度<input type="password" id="a2" autocomplete="new-password"></label></fieldset>
+<fieldset><legend>パパだけのパスワード</legend><p>パパがログインするときに使います。忘れたときだけ入れてください。</p><label>新しいパスワード<input type="password" id="b1" autocomplete="new-password"></label><label>もう一度<input type="password" id="b2" autocomplete="new-password"></label></fieldset>
+<label class="s"><input type="checkbox" id="v">文字を表示する（日本語も入れられます）</label>
+<button id="go">決める</button></form></div><div id="m" role="alert"></div><a class="b" id="ok" href="./" hidden>こよみを開く</a></main>
+<script>
+const $=i=>document.getElementById(i), t=(location.hash.match(/^#([0-9a-f]{64})$/)||[])[1]; history.replaceState(null,"",location.pathname);
+const E={link:"このリンクは期限切れか、もう使われています。Claudeに新しいリンクを頼んでください。",empty:"変えたいほうを入れてください。",short:"6文字以上にしてください。",same:"家族の合言葉とパパのパスワードは、別のものにしてください。"};
+if(!t){ $("f").hidden=true; $("m").textContent="Claudeからもらったリンクを、もう一度開いてください。"; }
+$("v").onchange=()=>["a1","a2","b1","b2"].forEach(i=>$(i).type=$("v").checked?"text":"password");
+$("g").onsubmit=async e=>{ e.preventDefault(); const a=$("a1").value,b=$("b1").value; $("m").textContent="";
+  if(a!==$("a2").value){ $("m").textContent="家族の合言葉が、2回で違っています。"; return; } if(b!==$("b2").value){ $("m").textContent="パパのパスワードが、2回で違っています。"; return; }
+  if(!a&&!b){ $("m").textContent=E.empty; return; } $("go").disabled=true; $("go").textContent="保存しています…";
+  try{ const r=await fetch("https://psxhtyfllmhfkadzltxi.supabase.co/functions/v1/koyomi-reset",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:t,family:a,papa:b})}); const j=await r.json();
+    if(j.ok){ $("f").hidden=true; $("m").style.color="#3c5a40"; $("m").textContent=[j.family&&"家族の合言葉",j.papa&&"パパのパスワード"].filter(Boolean).join("と")+"を決め直しました。ホーム画面のこよみを開いて、新しいものでログインしてください。"; $("ok").hidden=false; return; }
+    $("m").textContent=E[j.error]||"保存できませんでした。もう一度お試しください。"; }
+  catch(x){ $("m").textContent="つながりませんでした。電波のよいところでもう一度お試しください。"; }
+  $("go").disabled=false; $("go").textContent="決める"; };
+</script></body></html>
