@@ -694,6 +694,8 @@ a.btn{text-decoration:none;display:inline-block}
 .hlin{display:flex;gap:8px} .hlin label{flex:1;min-width:0;font-size:11.5px;font-weight:700;color:var(--muted)}
 .hlin input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;font-weight:400;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:7px 9px;background:var(--paper);margin-top:2px}
 .kuh{font-size:11.5px;font-weight:700;color:var(--muted);margin:10px 2px 0}
+.babyentry{display:flex;align-items:center;gap:12px;background:var(--yuzu-soft);color:var(--fg);border-radius:18px;padding:12px 14px;margin:14px 0 0;text-decoration:none;min-height:64px} .babyentry[hidden]{display:none}
+.babyentry svg{flex:none;width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round} .babyentry b{display:block;font-size:16px} .babyentry small{display:block;font-size:12px;color:var(--muted)} .babyentry>span:nth-child(2){flex:1;min-width:0}
 .keepentry{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--paper);border-radius:20px;padding:10px 14px 10px 10px;margin:4px 0 12px;box-shadow:var(--shadow);text-align:left;color:var(--fg)}
 .keepentry .kth{flex:none;width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--accent) 10%,var(--paper)) center/cover no-repeat;display:grid;place-items:center;font-size:24px}
 .keepentry b{display:block;font-size:15px} .keepentry small{display:block;font-size:12px;color:var(--muted)} .keepentry>span:nth-child(2){flex:1;min-width:0}
@@ -1869,6 +1871,7 @@ html.isMama{--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
     <button type="button" id="qkPrint"><span class="e" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.500h7l4 4v13H7z"/><path d="M14 3.500v4h4M9.500 12h6M9.500 15.500h6"/></svg></span><b>プリント</b><small id="qkPrintN">撮ってためる</small></button>
     <button type="button" id="qkShop"><span class="e" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 9h13l-1.200 10.500H6.700z"/><path d="M9 9V7.500a3 3 0 0 1 6 0V9"/></svg></span><b>買い物</b><small id="qkShopN"></small></button>
   </div>
+  <a class="babyentry" id="babyEntry" href="baby.html" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M10 9.200h.01M14 9.200h.01M10.500 11.300q1.500 1 3 0M12 4q-.300-1.800 1.500-2M5 21q0-6 7-6t7 6z"/></svg><span><b id="babyT">出産準備リスト</b><small>やること・買い物・病院・楽しみ</small></span><span aria-hidden="true">›</span></a>
   <div class="sec" id="monthSec">
     <div class="sech"><div><div class="eyebrow">This month</div><h2 id="moTitle"></h2></div></div>
     <div class="card mocard">
@@ -2322,7 +2325,7 @@ html.isMama{--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
 <section id="pane-more" role="tabpanel" aria-labelledby="tab-more" hidden>
   <div class="mhead"><button type="button" class="tbtn" id="moreBack">‹ もどる</button><h2>その他・設定</h2></div>
   <div class="sec" style="margin-top:12px">
-    <div class="card golist"><button type="button" class="btn ghost" id="goPlace">🏥 病院・よく行くところ ›</button><button type="button" class="btn ghost" id="goPrint">📄 園のプリント ›</button></div>
+    <div class="card golist"><button type="button" class="btn ghost" id="goPlace">🏥 病院・よく行くところ ›</button><button type="button" class="btn ghost" id="goPrint">📄 園のプリント ›</button><a class="btn ghost" id="goBaby" href="baby.html" style="text-decoration:none" hidden>👶 出産準備リスト ›</a></div>
   </div>
   <div class="sec">
     <div class="sech"><h2>ホームに出すもの</h2><span class="sub">このスマホだけ</span></div>
@@ -4042,6 +4045,11 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   const KEEP_CAT={toy:"おもちゃ",made:"作ってくれたもの",memento:"記念のもの",clothes:"服・小物",other:"そのほか"};
   const KEEP_MAX=6;
   let keepFilter="all", kpEditing=null, kpPhotos=[];   // kpPhotos: [{path}|{blob,url,w,h}]
+  /* 出産準備リスト（baby.html）への入口。予定日は家族共有の note / type:"baby" から */
+  function renderBaby(all){ const L=all.filter(x=>x.type==="baby"&&!x._private), day=k=>{ const x=L.find(y=>y.col==="info"&&y.key===k), v=x&&x.v&&x.v.v; return /^\d{4}-\d{2}-\d{2}$/.test(v||"")?v:""; };
+    const on=L.some(x=>x.col==="content"); $("babyEntry").hidden=$("goBaby").hidden=!on; if(!on) return;
+    const due=day("due"), born=day("born"), gap=(a,b)=>Math.round((k2d(a)-k2d(b))/864e5), n=due?gap(due,todayKey):0;
+    $("babyT").textContent=born?"生まれて "+Math.max(1,gap(todayKey,born)+1)+"日目":!due?"出産準備リスト":n>0?"赤ちゃんに会えるまで あと"+n+"日":n===0?"今日が予定日":"予定日から "+(-n)+"日"; }
   function renderKeeps(){
     const g=$("keepGrid"); if(!g) return; g.replaceChildren();
     const F=[["all","ぜんぶ"],...Object.entries(KEEP_CAT).filter(([k])=>keeps.some(x=>x.cat===k)),["gone","手放したもの"]];
@@ -5933,7 +5941,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
 
   /* login */
   function showLogin(on){ $("login").hidden=!on; }
-  function signOutLocal(){ token=null; LS.del("koyomi-token"); LS.del("koyomi-shopcache"); LS.del("koyomi-shopticks"); showLogin(true); }
+  function signOutLocal(){ token=null; LS.del("koyomi-token"); LS.del("koyomi-shopcache"); LS.del("koyomi-shopticks"); LS.del("koyomi-baby-cache"); LS.del("koyomi-baby-pend"); showLogin(true); }
   let lgMember="papa";
   const setLg=m=>{lgMember=m; const h=$("lgHint"); if(h) h.hidden=m!=="papa";$("lgPapa").setAttribute("aria-pressed",m==="papa"?"true":"false");$("lgMama").setAttribute("aria-pressed",m==="mama"?"true":"false")};
   $("lgPapa").addEventListener("click",()=>setLg("papa")); $("lgMama").addEventListener("click",()=>setLg("mama"));
@@ -5999,7 +6007,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       db.collection("recipes").onSnapshot(s=>{recipes=rows(s);renderMe()});
       db.collection("routines").onSnapshot(s=>{routines=rows(s);renderMe()});
       db.collection("keeps").onSnapshot(s=>{keeps=rows(s);renderKeeps();renderMemHome()});
-      db.collection("notes").onSnapshot(s=>{const all=rows(s); prints=all.filter(x=>x.type==="print"&&!x._private); renderPrints(); values=all.find(x=>x.type==="values"&&x._private&&Array.isArray(x.axes))||null; money=all.find(x=>x.type==="money"&&x._private)||null; dbests=all.filter(x=>x.type==="diarybest"&&x._private&&x.key); medias=all.filter(x=>x.type==="media"&&x._private&&x.title).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.createdAt||"").localeCompare(String(a.createdAt||""))); exps=all.filter(x=>x.type==="experiment"&&x._private).sort((a,b)=>String(b.start).localeCompare(String(a.start))); daymemos=all.filter(x=>x.type==="daymemo"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); reviews=all.filter(x=>x.type==="review"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); memos=all.filter(x=>x.type==="memo"&&x._private); health=all.filter(x=>x.type==="health"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")); hlLogs={}; all.forEach(x=>{ if(x.type==="healthlog"&&x._private&&x.res) hlLogs[x.res]=x; }); diaries=all.filter(x=>x.type==="diary"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); checklists=all.filter(x=>x.type==="checklist"&&x._private&&Array.isArray(x.steps)); news=all.filter(x=>x.type==="news"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); meals=all.filter(x=>x.type==="meal"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); mealCfg=all.find(x=>x.type==="mealcfg"&&x._private)||null; recaps=all.filter(x=>x.type==="newsrecap"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); hlReps=all.filter(x=>x.type==="healthreport"&&x._private&&Array.isArray(x.lines)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.id).localeCompare(String(a.id))); renderMe(); staples=all.find(x=>x.type==="staples"&&!x._private)||null; storeRec=all.find(x=>x.key==="shopstore")||null; if(storeRec) storeRec=Object.assign({},storeRec,{map:Object.fromEntries((storeRec.list||[]).map(x=>[x.n,x.s]))}); renderShop();});
+      db.collection("notes").onSnapshot(s=>{const all=rows(s); renderBaby(all); prints=all.filter(x=>x.type==="print"&&!x._private); renderPrints(); values=all.find(x=>x.type==="values"&&x._private&&Array.isArray(x.axes))||null; money=all.find(x=>x.type==="money"&&x._private)||null; dbests=all.filter(x=>x.type==="diarybest"&&x._private&&x.key); medias=all.filter(x=>x.type==="media"&&x._private&&x.title).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.createdAt||"").localeCompare(String(a.createdAt||""))); exps=all.filter(x=>x.type==="experiment"&&x._private).sort((a,b)=>String(b.start).localeCompare(String(a.start))); daymemos=all.filter(x=>x.type==="daymemo"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); reviews=all.filter(x=>x.type==="review"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); memos=all.filter(x=>x.type==="memo"&&x._private); health=all.filter(x=>x.type==="health"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")); hlLogs={}; all.forEach(x=>{ if(x.type==="healthlog"&&x._private&&x.res) hlLogs[x.res]=x; }); diaries=all.filter(x=>x.type==="diary"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); checklists=all.filter(x=>x.type==="checklist"&&x._private&&Array.isArray(x.steps)); news=all.filter(x=>x.type==="news"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); meals=all.filter(x=>x.type==="meal"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); mealCfg=all.find(x=>x.type==="mealcfg"&&x._private)||null; recaps=all.filter(x=>x.type==="newsrecap"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); hlReps=all.filter(x=>x.type==="healthreport"&&x._private&&Array.isArray(x.lines)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.id).localeCompare(String(a.id))); renderMe(); staples=all.find(x=>x.type==="staples"&&!x._private)||null; storeRec=all.find(x=>x.key==="shopstore")||null; if(storeRec) storeRec=Object.assign({},storeRec,{map:Object.fromEntries((storeRec.list||[]).map(x=>[x.n,x.s]))}); renderShop();});
       db.collection("shopping").onSnapshot(s=>{const all=rows(s); wants=all.filter(x=>x._private&&x.list==="wants"); shop=all.filter(x=>!(x._private&&x.list==="wants"));renderShop();renderHome();renderPrints();renderWants()});
       db.collection("wishes").onSnapshot(s=>{wishes=rows(s);renderWish()});
       db.collection("garbage").onSnapshot(s=>{garbage=rows(s);renderHome();renderCal();renderPlaces();try{renderTdTop();renderTdNight()}catch(e){}});

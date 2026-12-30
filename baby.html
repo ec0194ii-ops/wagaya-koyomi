@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>出産準備リスト</title><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="こよみ">
+<meta name="theme-color" content="#f7e6ac" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#4a3d17" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:light dark;--bg:#fbf9f5;--ink:#3b3a35;--sub:#716d62;--line:#e6e0d4;--hero:#f7e6ac;--soft:#f6f0df;--red:#b04a36;--fill:#5f7159;--onfill:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1c19;--ink:#f1ede4;--sub:#b5afa2;--line:#3d3a33;--hero:#4a3d17;--soft:#2b2820;--red:#f0a08e;--fill:#a9bda1;--onfill:#1d1c19}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding-bottom:calc(84px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);font:500 16px/1.6 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}h1,h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;letter-spacing:.03em}h1{line-height:1.2}h2{font-size:22px;line-height:1.3}h3{font-size:17px}
+.w{max-width:760px;margin:auto;padding-inline:16px}.s{font-size:14px;color:var(--sub)}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:2px}[hidden]{display:none!important}
+[aria-pressed=true],[aria-selected=true]{background:var(--fill);color:var(--onfill)}
+.sec{padding-top:28px}.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0}.chips button{flex:none}
+summary{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--hero);padding:calc(10px + env(safe-area-inset-top)) 0 14px}.back{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:700}#hd{display:grid;grid-template-columns:minmax(0,1fr) min(38%,220px);gap:8px;align-items:end}#hd h1{font-size:18px}#cd{font-weight:700;font-size:18px;line-height:1.2;margin-top:4px}#cd b{font-size:clamp(56px,18vw,88px);line-height:1;margin:0 4px}#cd2{font-size:15px}#baby svg{display:block;width:100%}#bb{transform-origin:80px 70px}
+header details{margin-top:8px;font-size:15px}header summary{min-height:32px}
+header label{display:grid;font-size:14px;max-width:220px;margin:4px 0 8px}
+#dates{list-style:none}#dates li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding:4px 0}
+#tabs{position:fixed;inset:auto 0 0;z-index:3;background:var(--bg);border-top:1px solid var(--line);padding:6px 0 calc(8px + env(safe-area-inset-bottom))}
+#tabs .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}#tabs button{border:0;padding:4px;line-height:1.3;font-weight:700;min-height:52px}#tabs small{display:block;font-size:13px;font-weight:500}
+</style>
+<header><div class="w"><a class="back" href="./">‹ こよみ</a><div id="hd"><div><h1>出産準備リスト</h1><p id="cd"></p><p id="cd2"></p></div><div id="baby"></div></div>
+<details id="dd"><summary>予定日と、時期の目安</summary><label for="due">出産予定日<input type="date" id="due"></label><ul id="dates"></ul><label for="born">生まれたら、誕生日を入れる<input type="date" id="born"></label></details></div></header>
+<nav id="tabs" hidden aria-label="切り替え"><div class="w" role="tablist"><button role="tab" id="tab-todo" data-tab="todo" aria-controls="todo">やること<small id="n-todo"></small></button><button role="tab" id="tab-buy" data-tab="buy" aria-controls="buy">買い物<small id="n-buy"></small></button><button role="tab" id="tab-hosp" data-tab="hosp" aria-controls="hosp">病院<small id="n-hosp"></small></button><button role="tab" id="tab-fun" data-tab="fun" aria-controls="fun">楽しみ<small id="n-fun"></small></button></div></nav>
+
+<style>
+#nx{list-style:none;margin-top:4px}#nx li{padding:8px 0;border-bottom:1px solid var(--line)}#nx b{color:var(--red)}
+.ph{border-bottom:1px solid var(--line)}.ph>summary{display:flex;align-items:center;gap:10px;min-height:60px;list-style:none;font-size:20px;font-weight:700}.ph>summary::-webkit-details-marker{display:none}
+.ph>summary .s{margin-left:auto}.ph>summary::before{content:"＋";width:22px}.ph[open]>summary::before{content:"−"}
+.ls{list-style:none}.ls li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;border-top:1px solid var(--line);padding:4px 0}
+.ls label{display:grid;place-items:center start;height:44px;cursor:pointer}
+input[type=checkbox]{appearance:none;width:26px;height:26px;min-height:0;padding:0;margin:0;border:2px solid var(--sub);border-radius:8px;display:grid;place-items:center;cursor:pointer}
+input:checked{background:var(--fill);border-color:var(--fill)}input:checked::after{content:"";width:7px;height:13px;border:solid var(--onfill);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.t{padding:9px 0}.t summary{list-style:none}.t summary::-webkit-details-marker{display:none}.t summary::after{content:"くわしく";font-size:13px;color:var(--sub);margin-left:8px;text-decoration:underline;white-space:nowrap}.t details[open] summary::after{content:"とじる"}
+.t details p{font-size:15px;background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:6px}.done .n{color:var(--sub);text-decoration:line-through}
+.who{font-size:13px;padding:11px 0 0 8px;color:var(--sub);white-space:nowrap}.del{padding:0 8px;font-size:13px;border:0;color:var(--red)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;padding:10px 0 16px}
+</style>
+<div class="w" id="gate" hidden style="padding-block:40px"><p id="gateT"></p><p style="margin-top:12px"><a href="./" style="color:inherit;font-weight:700">こよみを開く ›</a></p></div>
+<main hidden>
+<section id="todo" class="w" role="tabpanel" aria-labelledby="tab-todo">
+<div class="sec"><h2>次にやること</h2><ul id="nx"></ul></div>
+<div class="chips" id="flt" style="margin-top:14px"><button data-f="">全部</button><button data-f="p">パパ</button><button data-f="m">ママ</button><button data-f="b">ふたり</button><button id="left">残りだけ</button></div>
+<div id="phases"></div></section>
+
+<style>
+#seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 6px}#seg button{padding:0 4px;font-weight:700}
+.card{border-bottom:1px solid var(--line);padding:16px 0}.card .q{font-size:14px;color:var(--sub)}.card .rec{font-size:15px;margin:6px 0 10px}.card .rec b{color:var(--red)}
+.card ul{padding-left:1.2em;font-size:15px;background:var(--soft);border-radius:10px;padding-block:8px;margin-bottom:10px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.three button{padding:0 2px;font-size:15px}.three .r{border:2px solid var(--ink);font-weight:700}
+.pic{display:block;background:#fdf3cf;border-radius:14px;padding:8px}.pic svg{display:block;width:100%}
+.hd{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}.big{width:96px}.sm{width:56px;padding:5px;border-radius:10px}
+.ls .im{grid-template-columns:40px 56px minmax(0,1fr) auto;column-gap:10px;align-items:center}.ls .io{grid-template-columns:56px minmax(0,1fr) auto;column-gap:10px;align-items:center}
+.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mb,.mt{display:block;min-height:36px;border:0;padding:4px 0;font-size:14px;text-align:start;background:none}.mb{color:var(--sub);text-decoration:underline}.mt{background:var(--soft);padding:6px 10px;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.memo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:6px 0 10px}.memo textarea{padding:8px 10px;resize:vertical}
+.grp{margin:20px 0 4px}.row2{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+</style>
+<section id="buy" class="w" role="tabpanel" aria-labelledby="tab-buy" hidden>
+<div class="sec"><h2>おさがりから仕分ける</h2><p id="shopIntro" style="margin-top:6px"></p></div>
+<div id="seg"><button data-g="sort"></button><button data-g="buy"></button><button data-g="ok"></button></div>
+<div id="shop"></div></section>
+
+<style>
+#fee{display:grid;gap:10px;margin-top:10px}#fee div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}#fee i{grid-column:1/-1;display:block;height:16px;border-radius:8px;background:var(--hero);overflow:hidden}#fee u{display:block;height:100%;background:var(--red);margin-left:auto}
+dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);margin-top:8px}dt,dd{border-top:1px solid var(--line);padding:9px 0}dt{font-size:14px;color:var(--sub);padding-top:11px}
+.call{display:block;background:var(--hero);color:var(--ink);border-radius:14px;padding:12px 16px;text-decoration:none;font-weight:700;margin-top:10px}.call span{font-size:26px;display:block;line-height:1.3}
+#epi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}#epi button{padding:0 2px}
+.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 24px;margin:12px 0}.pc ul,.dots{padding-left:1.2em}
+.qa{border-top:1px solid var(--line);padding:12px 0}.qa label{font-weight:700;display:block}.qa textarea{width:100%;min-height:48px;padding:10px 12px;margin-top:6px;resize:vertical;display:block}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}.f label{display:grid;font-size:14px}
+</style>
+<section id="hosp" class="w" role="tabpanel" aria-labelledby="tab-hosp" hidden>
+<div class="sec"><h2>陣痛・破水のときの電話</h2>
+<a class="call" id="call"></a><ul class="dots" id="callL" style="margin-top:12px"></ul>
+<p class="s" style="margin-top:8px">意識がもうろうとする、大量に出血しているときは119番。</p>
+<div class="f"><label for="i-night">夜間・休日の番号（違う場合）<input id="i-night" type="tel" autocomplete="off"></label><label for="i-taxi">タクシー<input id="i-taxi" type="tel" autocomplete="off"></label><label for="i-yuzu">上の子をお願いする人・電話<input id="i-yuzu" autocomplete="off"></label></div></div>
+
+<div class="sec"><h2>無痛分娩をどうする？</h2><div id="epi"><button data-e="">検討中</button><button data-e="yes">する</button><button data-e="no">しない</button></div>
+<div id="epiBox"><p id="epiMsg"></p>
+<div class="pc"><div><h3>よいところ</h3><ul id="good"></ul></div><div><h3>知っておくこと</h3><ul id="know"></ul></div></div>
+<p id="epiT"></p></div></div>
+
+<div class="sec"><h2>健診で聞くこと</h2><p class="s" id="askN"></p><div id="qs"></div></div>
+
+<div class="sec"><h2>費用の目安</h2><div id="fee"></div><p class="s" id="feeN" style="margin-top:10px"></p></div>
+
+<div class="sec"><h2>産院の決まり</h2><dl id="rules"></dl></div>
+
+<div class="sec"><h2>入院バッグ</h2><p class="s" id="bagN"></p><div id="bagBox" style="margin-top:8px"></div></div>
+</section>
+<style>
+#now{background:var(--soft);border-radius:16px;padding:16px;margin-top:10px}#now b{font-size:26px;line-height:1.3}#now i{display:block;height:14px;border-radius:7px;background:var(--bg);margin:10px 0 4px;overflow:hidden}#now u{display:block;height:100%;background:var(--red)}
+#wk{list-style:none;margin-top:8px}#wk li{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;border-top:1px solid var(--line);padding:6px 0}#wk label:first-child{display:grid;place-items:center start;height:44px}#wk .now{background:var(--hero);border-radius:14px;border:0;padding:12px 12px;font-weight:700;font-size:18px}#wk .now .s{color:inherit}
+.joy{list-style:none;margin-top:8px}.joy li{display:grid;grid-template-columns:5.5em minmax(0,1fr);border-top:1px solid var(--line);padding:9px 0}.joy b{color:var(--red)}
+</style>
+<section id="fun" class="w" role="tabpanel" aria-labelledby="tab-fun" hidden>
+<div class="sec"><h2>いまの赤ちゃん</h2><div id="now"></div></div>
+<div class="sec"><h2>会えるまで、週に1つの楽しみ</h2><ul id="wk"></ul></div>
+<div class="sec"><h2>わが家の楽しみを足す</h2><div id="funBox"></div></div>
+<div class="sec"><h2>会えたあとの楽しみ</h2><ul class="joy" id="joy"></ul></div>
+</section></main>
+
+<style>footer{padding-block:36px 24px}footer a{color:inherit}footer ul{padding-left:1.2em}
+#un{position:fixed;inset:auto 16px calc(84px + env(safe-area-inset-bottom));margin:auto;max-width:440px;background:var(--fill);color:var(--onfill);border-radius:12px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:4}#un button{color:var(--ink);flex:none}</style>
+<footer class="w s"><p id="st" role="status">読み込んでいます…</p><details><summary style="min-height:44px;padding-top:10px">情報のもと</summary><ul id="src"></ul><p id="srcN"></p></details></footer>
+<div id="un" hidden role="status"><span id="unt"></span><button id="undo">元に戻す</button></div>
+<script src="baby-icons.js"></script><script src="baby.js"></script></body></html>
