@@ -2337,9 +2337,9 @@ body{font-family:var(--f-body)}
         <div class="row2"><span id="pwLabel">パパだけのパスワード</span><span class="sub" id="pwState"></span></div>
         <small id="pwNote">決めると、「パパ」でログインするときはこのパスワードが必要になります。家族の合言葉ではパパとして入れなくなるので、パパのノートと🔒の予定を守れます。</small>
         <form id="pwForm" autocomplete="off" style="display:grid;gap:8px;margin-top:8px">
-          <input type="password" id="pwCur" placeholder="いまの合言葉" autocomplete="current-password" aria-label="いまの合言葉・パスワード" required>
-          <input type="password" id="pwNew" placeholder="新しいパスワード（6文字以上）" autocomplete="new-password" minlength="6" aria-label="新しいパスワード" required>
-          <input type="password" id="pwNew2" placeholder="もう一度" autocomplete="new-password" minlength="6" aria-label="新しいパスワード（確認）" required>
+          <input type="password" autocapitalize="off" autocorrect="off" spellcheck="false" id="pwCur" placeholder="いまの合言葉" autocomplete="current-password" aria-label="いまの合言葉・パスワード" required>
+          <input type="password" autocapitalize="off" autocorrect="off" spellcheck="false" id="pwNew" placeholder="新しいパスワード（6文字以上）" autocomplete="new-password" minlength="6" aria-label="新しいパスワード" required>
+          <input type="password" autocapitalize="off" autocorrect="off" spellcheck="false" id="pwNew2" placeholder="もう一度" autocomplete="new-password" minlength="6" aria-label="新しいパスワード（確認）" required>
           <button type="button" class="pwshow" data-for="pwCur,pwNew,pwNew2">あ 日本語で入力する（文字を表示）</button>
           <button class="btn sm" type="submit" id="pwSave" style="justify-self:end">パスワードを決める</button>
         </form>
@@ -2361,9 +2361,9 @@ body{font-family:var(--f-body)}
       <button type="button" id="lgPapa" aria-pressed="true"><span class="pp p-papa">パ</span>パパ</button>
       <button type="button" id="lgMama" aria-pressed="false"><span class="pp p-mama">マ</span>ママ</button>
     </div>
-    <input type="password" id="lgPass" placeholder="家族の合言葉" autocomplete="current-password" aria-label="家族の合言葉" required>
+    <input type="password" autocapitalize="off" autocorrect="off" spellcheck="false" id="lgPass" placeholder="家族の合言葉" autocomplete="current-password" aria-label="家族の合言葉" required>
     <button type="button" class="pwshow" data-for="lgPass">あ 日本語で入力する（文字を表示）</button>
-    <small class="lghint" id="lgHint" hidden>パパだけのパスワードを決めている場合は、そちらを入れてください。</small>
+    <small class="lghint" id="lgHint" hidden>パパは「パパだけのパスワード」で入ります（家族の合言葉では入れません）。</small>
     <div class="lerr" id="lgErr" role="alert"></div>
     <button class="btn" type="submit" id="lgBtn">はじめる</button>
   </form>
