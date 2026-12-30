@@ -3478,7 +3478,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   function renderMemHome(){
     // cover: today's photo turns the top of the home screen into a magazine cover
     let tp=photoOf(todayKey); const hero=$("hero");
-    if(!tp&&isMama()){ const ps=photos.filter(p=>p.path&&p.date<=todayKey).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,14); const sh=ps.flatMap(p=>dayShots(p).map((x,i)=>({date:p.date,path:x.path,caption:i?"":p.caption}))); if(sh.length){ const c=sh[Math.floor(k2d(todayKey)/864e5)%sh.length]; tp=Object.assign({},c,{src:urlFor(c.path)}); } }   // 今日の写真がない日は、最近の思い出から日がわりで
+    if(!tp){ const ps=photos.filter(p=>p.path&&p.date<=todayKey).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,14); const sh=ps.flatMap(p=>dayShots(p).map((x,i)=>({date:p.date,path:x.path,caption:i?"":p.caption}))); if(sh.length){ const c=sh[Math.floor(k2d(todayKey)/864e5)%sh.length]; tp=Object.assign({},c,{src:urlFor(c.path)}); } }   // 今日の写真がない日は、最近の思い出から日がわりで
     hero.classList.toggle("cover",!!(tp&&tp.src)); $("hCov").style.backgroundImage=tp&&tp.src?cssUrl(tp.src):"";
     $("hCap").textContent=tp&&tp.caption?"“"+tp.caption+"”":"";
     // one year ago today, else the same day last month
