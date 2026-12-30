@@ -1763,10 +1763,25 @@ body{font-family:var(--f-body)}
 .prc .tx{flex:1;min-width:0} .prc h4{margin:0;font-size:16px;overflow-wrap:anywhere} .prc p{margin:4px 0 0;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-line} .prc .hot{color:var(--danger);font-weight:700}
 .prc .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px} .prc .acts button{min-height:40px}
 .golist{display:grid;gap:8px} .golist .btn{width:100%;min-height:46px}
-.isMama #meEntry,.isMama #pane-home>.note{display:none}
+/* ===== ママの画面（2026-12）：ノートは出さない・セージグリーンと生成り・入力は短く ===== */
+.isMama :is(#meEntry,#tab-me,#pane-me){display:none!important}
+.isMama #pane-home>.note{display:none}
+.isMama .nav .in{grid-template-columns:repeat(4,1fr)}
+@media (prefers-color-scheme:light){ html.isMama.isMama:not([data-theme="dark"]){--bg:#f9f6ef;--paper:#fffdf9;--sunk:#f1ede2;--fg:#3f4139;--muted:#6f7165;--faint:#aeaea0;--line:#e5dfd1;--accent:#567259;--accent-ink:#fff;--glass:rgba(255,253,249,.95);--c-blue:#e6ede3;--c-purple:#efece4;--c-gray:#f1ede2} }
+@media (prefers-color-scheme:dark){ html.isMama.isMama:not([data-theme="light"]){--accent:#a3c0a4;--accent-ink:#1c241d;--c-blue:#28342a} }
+.isMama :is(.btn:not(.ghost),.fab,.suggest .pri){background:var(--accent)!important;color:var(--accent-ink)!important}
+.isMama .whenpick label:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.isMama .card,.isMama .qk button{border-radius:18px} .isMama .btn{border-radius:12px!important}
+.isMama .hero.cover{min-height:250px} .isMama .hero.cover .hcov{background-position:center 35%}
+.isMama #homeSuggest .suggest{background:var(--c-blue);border-radius:18px} .isMama #homeSuggest .tx small{display:none}
+#evMore,#shopMore{display:none;border:0;background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0;text-align:left}
+#evForm.brief .fold{display:none!important} #evForm.brief #evMore{display:block}
+.isMama #shopMore{display:block} .isMama #shopWhereAdd:not(.open){display:none}
+.papabox summary{min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--muted);cursor:pointer}
 </style>
 </head>
 <body>
+<script>try{ if(localStorage.getItem("koyomi-token")&&localStorage.getItem("koyomi-member")==="mama") document.documentElement.classList.add("isMama"); }catch(e){}</script>
 
 <div class="wrap">
 
@@ -1809,11 +1824,11 @@ body{font-family:var(--f-body)}
       <p class="empty" id="agEmpty">予定はありません。のんびりできる日です。</p>
     </div>
   </div>
-  <div id="homeSuggest"></div>
   <div class="sec" id="dlSec">
-    <div class="sech"><div><div class="eyebrow">Todo</div><h2>今日・今週のTodo</h2></div><button type="button" class="lnk" id="dlAll">すべて ›</button></div>
+    <div class="sech"><div><div class="eyebrow">やること</div><h2>今日・今週のやること</h2></div><button type="button" class="lnk" id="dlAll">すべて ›</button></div>
     <div class="card"><div id="dlList"></div></div>
   </div>
+  <div id="homeSuggest"></div>
   <div class="sec" id="wxSec" hidden>
     <div class="sech"><div><div class="eyebrow">Weather</div><h2>大津市の天気</h2></div><span class="sub" id="wxMeta"></span></div>
     <div class="card yw" id="wxHome"></div>
@@ -1876,12 +1891,12 @@ body{font-family:var(--f-body)}
 
 <!-- ================= TODO ================= -->
 <section id="pane-todo" role="tabpanel" aria-labelledby="tab-todo" hidden>
-  <div class="mhead"><h2>Todo</h2><button type="button" class="gear" data-more aria-label="その他・設定"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+  <div class="mhead"><h2>やること</h2><button type="button" class="gear" data-more aria-label="その他・設定"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   <div id="pgTodo">
     <div class="sec" style="margin-top:14px">
       <div class="card">
         <form id="todoForm" autocomplete="off" style="display:grid;grid-template-columns:1fr auto;gap:8px">
-          <input style="grid-column:1/-1" type="text" id="todoInput" placeholder="Todo（例：申込用紙を提出）" aria-label="Todo" required>
+          <input style="grid-column:1/-1" type="text" id="todoInput" placeholder="やること（例：申込用紙を提出）" aria-label="やること" required>
           <div class="whenpick" id="todoWhen" role="radiogroup" aria-label="期限" style="grid-column:1/-1"></div>
           <input type="date" id="todoDue" aria-label="期限の日にち" hidden>
           <button class="btn" type="submit" style="grid-column:2">追加</button>
@@ -1889,11 +1904,11 @@ body{font-family:var(--f-body)}
       </div>
     </div>
     <div class="sec">
-      <div class="sech"><div><div class="eyebrow">This week</div><h2>今週のTodo</h2></div><span class="sub" id="twRange"></span></div>
+      <div class="sech"><div><div class="eyebrow">This week</div><h2>今週のやること</h2></div><span class="sub" id="twRange"></span></div>
       <div class="card weekboard" id="weekBoard"></div>
     </div>
     <div class="sec">
-      <div class="card"><div id="todoGroups"></div><p class="empty" id="todoEmpty">Todoはありません。</p></div>
+      <div class="card"><div id="todoGroups"></div><p class="empty" id="todoEmpty">やることはありません。</p></div>
       <details class="card" id="todoDoneBox" hidden><summary>終わったもの（<span class="num" id="todoDoneN">0</span>）</summary><ul class="items" id="todoDone"></ul></details>
     </div>
   </div>
@@ -1901,13 +1916,13 @@ body{font-family:var(--f-body)}
 
 <!-- ================= WISH ================= -->
 <section id="pane-wish" role="tabpanel" aria-labelledby="tab-wish" hidden>
-  <div class="mhead"><h2>Wish</h2><button type="button" class="gear" data-more aria-label="その他・設定"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+  <div class="mhead"><h2>やりたいこと</h2><button type="button" class="gear" data-more aria-label="その他・設定"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   <div id="pgWish">
     <div class="sec" style="margin-top:14px">
       <p class="wlead">「今年こんなことしたいね」を家族でためておくノートです。予定があいている日に、カレンダーがそっと提案します。</p>
       <div class="card">
         <form id="wishForm" autocomplete="off" style="display:flex;flex-direction:column;gap:10px">
-          <input type="text" id="wishInput" placeholder="Wish（例：水族館に行く）" aria-label="Wish" required>
+          <input type="text" id="wishInput" placeholder="やりたいこと（例：水族館に行く）" aria-label="やりたいこと" required>
           <div class="whenpick" id="wishWhen" role="radiogroup" aria-label="いつごろ"></div>
           <div class="addrow"><input type="text" id="wishNote" placeholder="ひとこと（場所・メモ）" aria-label="ひとこと"><button class="btn" type="submit">ためる</button></div>
         </form>
@@ -1934,6 +1949,7 @@ body{font-family:var(--f-body)}
         <input type="text" id="shopInput" placeholder="買うもの（例：牛乳 2）" aria-label="買うもの" required>
         <button class="btn" type="submit">追加</button>
       </form>
+      <button type="button" id="shopMore">お店を選ぶ（おまかせでOK）</button>
       <div class="where" id="shopWhereAdd" aria-label="買う場所"></div>
       <div class="whint" id="shopWhint"></div>
       <div class="freq" id="shopFreq" aria-label="よく買うもの"></div>
@@ -2235,7 +2251,7 @@ body{font-family:var(--f-body)}
     <div class="row"><label class="f">提出する日<input type="date" id="prDue"></label><label class="f">行事の日<input type="date" id="prDate"></label></div>
     <label class="f">持ち物<input type="text" id="prBring" maxlength="120" placeholder="例：お弁当、水筒、レジャーシート"></label>
     <label class="f">メモ<textarea id="prMemo" rows="2" maxlength="500" placeholder="例：9時集合、雨なら延期"></textarea></label>
-    <p class="phnote">提出する日は家族のTodoに、行事の日はカレンダーに入ります。分かるところだけで大丈夫です。</p>
+    <p class="phnote">提出する日は家族のやることに、行事の日はカレンダーに入ります。分かるところだけで大丈夫です。</p>
     <div style="display:flex;justify-content:space-between;gap:8px"><button type="button" class="btn ghost sm" id="prDel" hidden>消す</button><button type="submit" class="btn" id="prSave" style="margin-left:auto">保存する</button></div>
   </form>
 </div>
@@ -2261,7 +2277,7 @@ body{font-family:var(--f-body)}
         <li>置いたウィジェットを長押し →「ウィジェットを編集」→ Script で「こよみ」を選ぶ</li>
         <li>はじめに一度だけ、Scriptableで「こよみ」をタップして動かし、カレンダーへのアクセスを「許可」する（下の「カレンダーアプリに表示」を先に済ませておくと、週と月も出ます）</li>
       </ol>
-      <p class="phnote" style="margin:6px 0 0">小：今日のタイムライン／中：これから1週間＋今日／大：今月のカレンダー＋今日のタイムライン＋1週間。<br>Todoと買い物リストのウィジェットにしたいときは、もう1つウィジェットを置き、「ウィジェットを編集」の Parameter に「リスト」と入れてください。</p>
+      <p class="phnote" style="margin:6px 0 0">小：今日のタイムライン／中：これから1週間＋今日／大：今月のカレンダー＋今日のタイムライン＋1週間。<br>やることと買い物リストのウィジェットにしたいときは、もう1つウィジェットを置き、「ウィジェットを編集」の Parameter に「リスト」と入れてください。</p>
       <div class="row2" style="margin-top:8px"><span>ウィジェット用のコード</span><button class="btn sm" type="button" id="wgBtn">コードをコピー</button></div>
       <small class="phnote" id="wgNote">コードには家族専用のリンクが入っています。家族以外には渡さないでください。コピーし直すと、このスマホで前にコピーしたコードは使えなくなります。</small>
     </div>
@@ -2283,8 +2299,8 @@ body{font-family:var(--f-body)}
     <div class="card"><ul class="rules" id="garbRules"></ul><p class="empty" id="garbEmpty">ゴミ出しカレンダーの写真をClaudeに送ると登録されます。</p></div>
   </div>
   <div class="sec">
-    <div class="sech"><h2>Wish</h2></div>
-    <div class="card"><button type="button" class="btn ghost" id="toWish" style="width:100%">Wishを開く ›</button></div>
+    <div class="sech"><h2>やりたいこと</h2></div>
+    <div class="card"><button type="button" class="btn ghost" id="toWish" style="width:100%">やりたいことを開く ›</button></div>
   </div>
   <div class="sec">
     <div class="sech"><h2>このスマホの設定</h2><span class="sub" id="whoami"></span></div>
@@ -2327,12 +2343,12 @@ body{font-family:var(--f-body)}
   </form>
 </div>
 
-<button class="fab" id="fab" type="button" aria-label="予定やTodoを追加">＋</button>
+<button class="fab" id="fab" type="button" aria-label="予定ややることを追加">＋</button>
 
 <nav class="nav" aria-label="メニュー"><div class="in" role="tablist">
   <button role="tab" id="tab-home" aria-controls="pane-home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z"/></svg>ホーム</button>
   <button role="tab" id="tab-cal" aria-controls="pane-cal" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>カレンダー</button>
-  <button role="tab" id="tab-todo" aria-controls="pane-todo" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>Todo<span class="bd" id="todoBadge" hidden></span></button>
+  <button role="tab" id="tab-todo" aria-controls="pane-todo" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>やること<span class="bd" id="todoBadge" hidden></span></button>
   <button role="tab" id="tab-shop" aria-controls="pane-shop" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>買い物<span class="bd" id="shopBadge" hidden></span></button>
   <button role="tab" id="tab-me" aria-controls="pane-me" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6 3.5h11a1.5 1.5 0 0 1 1.5 1.5v14A1.5 1.5 0 0 1 17 20.5H6z"/><path d="M6 3.5v17M9.5 8h5.5M9.5 11.5h5.5"/></svg>ノート</button>
 </div></nav>
@@ -2348,27 +2364,28 @@ body{font-family:var(--f-body)}
       <div class="qmulti" id="qMulti" hidden></div>
       <div class="favs" id="favs"></div>
     </div>
-    <div class="seg" role="group" aria-label="追加するもの"><button type="button" id="mEv" aria-pressed="true">予定</button><button type="button" id="mTodo" aria-pressed="false">Todo</button></div>
+    <div class="seg" role="group" aria-label="追加するもの"><button type="button" id="mEv" aria-pressed="true">予定</button><button type="button" id="mTodo" aria-pressed="false">やること</button></div>
     <label class="f">なにする？<input type="text" id="evTitle" required></label>
-    <div style="font-size:12px;color:var(--muted);font-weight:700">種類</div>
-    <div class="catpick" id="catPick" role="radiogroup" aria-label="種類"></div>
+    <div class="fold" style="font-size:12px;color:var(--muted);font-weight:700">種類</div>
+    <div class="catpick fold" id="catPick" role="radiogroup" aria-label="種類"></div>
     <div id="evOnly" style="display:flex;flex-direction:column;gap:12px">
       <div class="row"><label class="f">日にち<input type="date" id="evDate"></label><label class="f" id="endDateWrap" hidden>おわりの日<input type="date" id="evEndDate"></label></div>
-      <label class="toggle"><input type="checkbox" id="evSpan">何日か続く予定（期間）</label>
-      <div class="row"><label class="f">はじまり<input type="time" id="evTime"></label><label class="f">おわり<input type="time" id="evEnd"></label></div>
-      <label class="f" id="remindWrap" hidden>通知<select id="evRemind"><option value="">30分前（おすすめ）</option><option value="10">10分前</option><option value="60">1時間前</option><option value="120">2時間前</option><option value="none">通知しない</option></select></label>
-      <div class="row"><label class="f">くりかえし<select id="evRepeat"><option value="">しない</option><option value="weekly">毎週おなじ曜日</option></select></label><label class="f" id="untilWrap" hidden>いつまで<input type="date" id="evUntil"></label></div>
+      <label class="toggle fold"><input type="checkbox" id="evSpan">何日か続く予定（期間）</label>
+      <div class="row"><label class="f">はじまり<input type="time" id="evTime"></label><label class="f fold">おわり<input type="time" id="evEnd"></label></div>
+      <label class="f fold" id="remindWrap" hidden>通知<select id="evRemind"><option value="">30分前（おすすめ）</option><option value="10">10分前</option><option value="60">1時間前</option><option value="120">2時間前</option><option value="none">通知しない</option></select></label>
+      <div class="row fold"><label class="f">くりかえし<select id="evRepeat"><option value="">しない</option><option value="weekly">毎週おなじ曜日</option></select></label><label class="f" id="untilWrap" hidden>いつまで<input type="date" id="evUntil"></label></div>
     </div>
     <div id="todoOnly" hidden><label class="f">締め切り<input type="date" id="tdDue"></label></div>
-    <div style="font-size:12px;color:var(--muted);font-weight:700">だれの？</div>
-    <div class="whopick">
+    <button type="button" id="evMore">＋ くわしく入れる（だれの・持ち物・くりかえし）</button>
+    <div class="fold" style="font-size:12px;color:var(--muted);font-weight:700">だれの？</div>
+    <div class="whopick fold">
       <label class="p-family"><input type="checkbox" id="w-family"><span class="pp sm p-family">家</span>家族みんな</label>
       <label class="p-papa"><input type="checkbox" id="w-papa"><span class="pp sm p-papa">パ</span>パパ</label>
       <label class="p-mama"><input type="checkbox" id="w-mama"><span class="pp sm p-mama">マ</span>ママ</label>
       <label class="p-yuzu"><input type="checkbox" id="w-yuzu"><span class="pp sm p-yuzu">ゆ</span>ゆづ</label>
     </div>
-    <div class="plpick" id="plPick" hidden></div>
-    <label class="f">メモ・持ち物<textarea id="evMemo" rows="2" placeholder="例：保険証、上履き"></textarea></label>
+    <div class="plpick fold" id="plPick" hidden></div>
+    <label class="f fold">メモ・持ち物<textarea id="evMemo" rows="2" placeholder="例：保険証、上履き"></textarea></label>
     <label class="pvt" id="pvtWrap"><input type="checkbox" id="evPrivate"><span><b>🔒 自分だけ</b><small>家族のスマホには出ません・通知もしません</small></span></label>
     <div style="display:flex;justify-content:flex-end;gap:8px"><button type="submit" class="btn" id="evSubmit">追加する</button></div>
   </form>
@@ -2623,7 +2640,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
 
   /* ---------- home ---------- */
   function renderHome(){
-    const d=now; $("hD").textContent=d.getDate(); $("hM").textContent=["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]+" "+d.getFullYear();
+    const d=now; $("hD").textContent=d.getDate(); $("hM").textContent=d.getFullYear()+"年"+(d.getMonth()+1)+"月";
     $("hW").textContent=DOW[d.getDay()]+"曜日"; $("hHol").textContent=HOL[todayKey]||"";
     const h=d.getHours(); const greet=h<10?"おはようございます":h<17?"こんにちは":"こんばんは";
     const nE=eventsOn(todayKey).length, nD=todos.filter(t=>!t.done&&t.due&&t.due<=todayKey).length;
@@ -2651,7 +2668,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     // deadlines
     // today's and this week's todos (what used to sit on the wall calendar's margin)
     const s0h=weekStart(todayKey), e0h=addDays(s0h,6);
-    const open=todos.filter(t=>!t.done);
+    const open=todos.filter(t=>!t.done&&!papaOnly(t));
     const todayL=open.filter(t=>t.due&&t.due<=todayKey&&t.span!=="week").sort((a,b)=>a.due.localeCompare(b.due));
     const weekL=open.filter(t=>!todayL.includes(t)&&((t.due&&t.due<=e0h)||(!t.due&&t.week===s0h))).sort((a,b)=>(a.span==="week")-(b.span==="week")||String(a.due).localeCompare(String(b.due)));
     const doneToday=todos.filter(t=>t.done&&inWeek(t,s0h)).length;
@@ -2659,11 +2676,11 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     const row=t=>{const d2=dueText(t);const r=el("div","todoi");r.append(chk(t),labelWith("tt",t,t.title),el("span","dd "+d2.cls,t.due===todayKey?"今日":d2.txt));r.addEventListener("click",ev=>{if(!ev.target.closest(".chk"))openSheet("todo",t)});return r};
     if(todayL.length){ dl.append(el("div","tgh","今日まで")); todayL.slice(0,5).forEach(t=>dl.append(row(t))); }
     if(weekL.length){ dl.append(el("div","tgh","今週（〜"+md(e0h)+"）")); weekL.slice(0,6).forEach(t=>dl.append(row(t))); if(weekL.length>6) dl.append(el("p","empty","ほか"+(weekL.length-6)+"件")); }
-    if(!todayL.length&&!weekL.length) dl.append(el("p","empty",doneToday?"今週の分はぜんぶ終わりました！":"今週のTodoはありません。"));
+    if(!todayL.length&&!weekL.length) dl.append(el("p","empty",doneToday?"今週の分はぜんぶ終わりました！":"今週のやることはありません。"));
     $("dlSec").hidden=false;
     // weather: 7-day strip, tap a day for details; today shows the 3-hourly chart
     renderWx();
-    const openT=todos.filter(t=>!t.done&&!(t.due&&t.due>addDays(todayKey,60))).length; $("todoBadge").hidden=!openT; $("todoBadge").textContent=openT;
+    const openT=todos.filter(t=>!t.done&&!papaOnly(t)&&!(t.due&&t.due>addDays(todayKey,60))).length; $("todoBadge").hidden=!openT; $("todoBadge").textContent=openT;
     const left=shop.filter(s=>!s.done).length; $("shopBadge").hidden=!left; $("shopBadge").textContent=left;
   }
 
@@ -2943,9 +2960,9 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     }
     // this week's note, like the right margin of the wall calendar
     const wn=$("calWeekNote"); wn.replaceChildren();
-    if(wk){ const s0=weekStart(calSel); const note=el("div","wknote"); const h=el("h4"); h.append(s0===weekStart(todayKey)?"今週のTodo":md(s0)+"の週のTodo");
+    if(wk){ const s0=weekStart(calSel); const note=el("div","wknote"); const h=el("h4"); h.append(s0===weekStart(todayKey)?"今週のやること":md(s0)+"の週のやること");
       const go=el("button","","一覧 ›"); go.type="button"; go.addEventListener("click",()=>{selectTab("todo");setList("todo")}); h.append(go); note.append(h);
-      const n=weekNoteRows(s0,note,6); if(!n) note.append(el("p","empty","この週のTodoはありません。")); wn.append(note); }
+      const n=weekNoteRows(s0,note,6); if(!n) note.append(el("p","empty","この週のやることはありません。")); wn.append(note); }
     renderCalDay();
   }
   function renderCalDay(){
@@ -3041,7 +3058,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     formMode=m;
     $("mEv").setAttribute("aria-pressed",m==="ev"?"true":"false"); $("mTodo").setAttribute("aria-pressed",m==="todo"?"true":"false");
     $("evOnly").hidden=m!=="ev"; $("todoOnly").hidden=m!=="todo";
-    $("evFormTitle").textContent=(m==="ev"?"予定":"Todo")+(editing?"を直す":"を追加");
+    $("evFormTitle").textContent=(m==="ev"?"予定":"やること")+(editing?"を直す":"を追加");
     $("evTitle").placeholder=m==="ev"?"例：歯医者、七五三":"例：申込用紙を提出";
   }
   function syncBits(){ $("remindWrap").hidden=!$("evTime").value; $("endDateWrap").hidden=!$("evSpan").checked; $("untilWrap").hidden=$("evRepeat").value!=="weekly"; }
@@ -3074,12 +3091,14 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     if(!x) setCat("");
     $("evPrivate").checked=x&&x.id?!!x._private:!!window.__meDefault; $("pvtWrap").hidden=(window.__koyomiMe&&window.__koyomiMe())==="mama"&&!$("evPrivate").checked; syncPrivate();
     $("qText").value=""; $("qPrev").hidden=true; multi=[]; $("qMulti").hidden=true; $("quickBox").hidden=!!(x&&x.id); renderFavs(); renderPlPick();
-    syncBits(); $("scrim").hidden=false; setTimeout(()=>$("evTitle").focus(),60);
+    const brief=isMama()&&!(x&&x.id); $("evForm").classList.toggle("brief",brief);
+    syncBits(); $("scrim").hidden=false; setTimeout(()=>(brief&&!x?$("qText"):$("evTitle")).focus(),60);
   }
   function syncPrivate(){ const on=$("evPrivate").checked; $("evForm").classList.toggle("private",on);
     $("evSubmit").textContent=(editing?"保存する":"追加する")+(on?"（自分だけ）":""); }
   $("evPrivate").addEventListener("change",syncPrivate);
   function closeSheet(){ $("scrim").hidden=true; editing=null; window.__wishLink=null; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+  $("evMore").addEventListener("click",()=>$("evForm").classList.remove("brief"));
   $("fab").addEventListener("click",()=>openSheet("ev"));
   $("evClose").addEventListener("click",closeSheet);
   $("scrim").addEventListener("click",e=>{if(e.target===$("scrim"))closeSheet()});
@@ -3097,7 +3116,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     $("evSubmit").disabled=true;
     try{
       if(editing){await db.collection(coll).doc(editing.id).update(data);status("保存しました")}
-      else{data.createdAt=new Date().toISOString();if(coll==="todos")data.done=false;await db.collection(coll).add(data);status(formMode==="ev"?"予定を追加しました":"Todoを追加しました")}
+      else{data.createdAt=new Date().toISOString();if(coll==="todos")data.done=false;await db.collection(coll).add(data);status(formMode==="ev"?"予定を追加しました":"やることを追加しました")}
       calSel=jump; homeSel=(dayDiff(todayKey,jump)>=0&&dayDiff(todayKey,jump)<7)?jump:homeSel; const jd=k2d(jump); view=new Date(jd.getFullYear(),jd.getMonth(),1);
       closeSheet(); renderAll();
     }catch(e){status("保存できませんでした。もう一度押してください。",true)}
@@ -3384,7 +3403,8 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   });
   function renderMemHome(){
     // cover: today's photo turns the top of the home screen into a magazine cover
-    const tp=photoOf(todayKey), hero=$("hero");
+    let tp=photoOf(todayKey); const hero=$("hero");
+    if(!tp&&isMama()){ const ps=photos.filter(p=>p.path&&p.date<=todayKey).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,14); if(ps.length) tp=photoOf(ps[Math.floor(k2d(todayKey)/864e5)%ps.length].date); }   // 今日の写真がない日は、最近の思い出から日がわりで
     hero.classList.toggle("cover",!!(tp&&tp.src)); $("hCov").style.backgroundImage=tp&&tp.src?cssUrl(tp.src):"";
     $("hCap").textContent=tp&&tp.caption?"“"+tp.caption+"”":"";
     // one year ago today, else the same day last month
@@ -3625,9 +3645,9 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     syncBits();
     const pv=$("qPrev"); const parts=[]; if(q.date) parts.push(md(q.date)+"（"+DOW[k2d(q.date).getDay()]+"）"); if(q.time) parts.push(q.time+(q.end?"〜"+q.end:"")); if(q.repeat) parts.push("毎週");
     if(q.who) parts.push(q.who.map(x=>x==="family"?"家族":WHO[x].n).join("・")); if(q.title) parts.push("「"+q.title+"」");
-    pv.textContent=parts.length?"→ "+parts.join(" ")+(q.todo?"（Todo）":""):""; pv.hidden=!parts.length;
+    pv.textContent=parts.length?"→ "+parts.join(" ")+(q.todo?"（やること）":""):""; pv.hidden=!parts.length;
   }
-  /* mixed one-liner: 「牛乳と卵、金曜までに保育園の書類」 → 買い物×2 + Todo, sorted automatically */
+  /* mixed one-liner: 「牛乳と卵、金曜までに保育園の書類」 → 買い物×2 + やること, sorted automatically */
   const VERBY=/(を|に|へ|で|する|します|して|[るうくすつぬむぶぐ])$/;
   function isShopy(seg){
     const t=String(seg||"").normalize("NFKC").trim(); if(!t||t.length>20) return false;
@@ -3656,7 +3676,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     }).filter(x=>x.name);
   }
   let multi=[];
-  const DEST={shop:"🛒 買い物",todo:"✓ Todo",ev:"📅 予定"};
+  const DEST={shop:"🛒 買い物",todo:"✓ やること",ev:"📅 予定"};
   function renderMulti(){
     const box=$("qMulti"); box.replaceChildren();
     const on=multi.length>1||(multi.length===1&&multi[0].dest==="shop");
@@ -3681,7 +3701,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
         else if(it.dest==="todo"){ const q=it.q||{}; await db.collection("todos").add({_private:$("evPrivate").checked,title:it.name,due:q.date||"",span:"",who:q.who||[],cat:q.cat||"",memo:"",done:false,createdAt:now}); n.todo++; }
         else { const q=it.q||{}; await db.collection("events").add({_private:$("evPrivate").checked,title:it.name,date:q.date||todayKey,remind:"",endDate:"",time:q.time||"",end:q.end||"",repeat:q.repeat||"",until:"",who:q.who||["family"],cat:q.cat||"",memo:"",createdAt:now}); n.ev++; }
       }
-      const msg=[n.shop?"買い物"+n.shop:"",n.todo?"Todo"+n.todo:"",n.ev?"予定"+n.ev:""].filter(Boolean).join("・");
+      const msg=[n.shop?"買い物"+n.shop:"",n.todo?"やること"+n.todo:"",n.ev?"予定"+n.ev:""].filter(Boolean).join("・");
       status(msg?msg+"件を追加しました":"もう入っていました"); multi=[]; closeSheet(); renderAll();
     }catch(e){ status("一部追加できませんでした。",true); }
   }
@@ -3706,14 +3726,16 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   }
 
   /* ---------- home sections: choose what to show ---------- */
-  const HOME_OFF_MAMA=["monthSec","wxSec","memSec","ogTodaySec"];   // ママのホームは「予定・ごみの日・Todo・病院・プリント・買い物」から
-  const HOME_SECS=[["monthSec","今月のカレンダー"],["dlSec","今日・今週のTodo"],["wxSec","天気"],["memSec","思い出"],["ogTodaySec","今日のおでかけ候補"]];
+  const isMama=()=>document.documentElement.classList.contains("isMama");
+  const papaOnly=t=>isMama()&&(t.who||[]).length===1&&t.who[0]==="papa";   // ママの画面では、パパだけの用事は別にたたむ
+  const HOME_OFF_MAMA=["monthSec","wxSec","memSec","ogTodaySec"];   // ママのホームは「予定・ごみの日・やること・病院・プリント・買い物」から
+  const HOME_SECS=[["monthSec","今月のカレンダー"],["dlSec","今日・今週のやること"],["wxSec","天気"],["memSec","思い出"],["ogTodaySec","今日のおでかけ候補"]];
   let homeOff=(()=>{try{return JSON.parse(localStorage.getItem("koyomi-homeoff")||"[]")}catch(e){return []}})();
   function applyHome(){ HOME_SECS.forEach(([id])=>{ const n=$(id); if(n) n.classList.toggle("off",homeOff.includes(id)); }); }
   (function(){ const box=$("homePick"); HOME_SECS.forEach(([id,l])=>{ const r=el("label","hpk"); const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=!homeOff.includes(id);
     cb.addEventListener("change",()=>{ homeOff=cb.checked?homeOff.filter(x=>x!==id):homeOff.concat(id); try{localStorage.setItem("koyomi-homeoff",JSON.stringify(homeOff))}catch(e){} applyHome(); });
     cb.dataset.sec=id; r.append(el("span","",l),cb); box.append(r); }); applyHome(); })();
-  function homeDefaults(){ const mama=window.__koyomiMe&&window.__koyomiMe()==="mama"; document.body.classList.toggle("isMama",!!mama);
+  function homeDefaults(){ const mama=window.__koyomiMe&&window.__koyomiMe()==="mama"; document.documentElement.classList.toggle("isMama",!!mama);
     let chosen=null; try{chosen=JSON.parse(localStorage.getItem("koyomi-homeoff")||"null")}catch(e){}
     homeOff=Array.isArray(chosen)?chosen:mama?HOME_OFF_MAMA.slice():[];
     $("homePick").querySelectorAll("input").forEach(c=>c.checked=!homeOff.includes(c.dataset.sec)); applyHome(); }
@@ -3769,12 +3791,12 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   const inWeek=(t,s0)=>{const e0=addDays(s0,6);return (t.due&&t.due>=s0&&t.due<=e0)||(!t.due&&t.week===s0)};
   const weekly=(t,s0)=>(t.span==="week"&&t.due===addDays(s0,6))||(!t.due&&t.week===s0);
   function weekNoteRows(s0,box,limit){
-    const list=todos.filter(t=>inWeek(t,s0)).sort((a,b)=>(a.done-b.done)||((a.due||"9")).localeCompare(b.due||"9"));
+    const list=todos.filter(t=>!papaOnly(t)&&inWeek(t,s0)).sort((a,b)=>(a.done-b.done)||((a.due||"9")).localeCompare(b.due||"9"));
     list.slice(0,limit||99).forEach(t=>{ const r=el("div","wbli"+(t.done?" done":"")); const x=labelWith("tx",t,t.title); if(t.due&&!weekly(t,s0)) x.append(el("span","sb"," "+md(t.due)+"まで")); r.append(chk(t),x); x.addEventListener("click",()=>openSheet("todo",t)); box.append(r); });
     return list.length;
   }
   function quickAdd(box,s0,ph){
-    const f=el("form","wbadd"); const i=document.createElement("input"); i.type="text"; i.placeholder=ph||"＋ 今週のTodoを書く"; i.setAttribute("aria-label","今週のTodo"); i.maxLength=80;
+    const f=el("form","wbadd"); const i=document.createElement("input"); i.type="text"; i.placeholder=ph||"＋ 今週のやることを書く"; i.setAttribute("aria-label","今週のやること"); i.maxLength=80;
     const b=el("button","","追加"); b.type="submit"; f.append(i,b);
     f.addEventListener("submit",async ev=>{ev.preventDefault();const v=i.value.trim();if(!v||!db)return;i.value="";try{await db.collection("todos").add({title:v,due:addDays(s0,6),span:"week",who:[],memo:"",done:false,createdAt:new Date().toISOString()})}catch(e){status("追加できませんでした。",true)}});
     box.append(f);
@@ -3799,12 +3821,13 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     renderWeekBoard();
     const s0=weekStart(todayKey), e0=addDays(s0,6);
     // overdue items from earlier this week also go in the list (on the board they are only a faded chip) so it matches the badge
-    const open=todos.filter(t=>!t.done&&(!inWeek(t,s0)||(t.due&&t.due<todayKey))).sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999"));
+    const open=todos.filter(t=>!t.done&&!papaOnly(t)&&(!inWeek(t,s0)||(t.due&&t.due<todayKey))).sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999"));
     const far=addDays(todayKey,60);
     const G=[["すぎているもの",t=>t.due&&t.due<todayKey],["来週から",t=>t.due&&t.due>e0&&t.due<=far],["来週以降の今週分",t=>!t.due&&t.week&&t.week!==s0],["期限なし",t=>!t.due&&!t.week]];
     const box=$("todoGroups"); box.replaceChildren();
     G.forEach(([n,f])=>{const it=open.filter(f);if(!it.length)return;box.append(el("div","tgh",n==="来週以降の今週分"?"前に書いた「今週中に」":n));const ul=el("ul","items");it.forEach(t=>ul.append(todoRow(t)));box.append(ul)});
     const fl=open.filter(t=>t.due&&t.due>far); if(fl.length){ const d=el("details","tfar"); d.append(el("summary","","📮 先のお知らせ（2か月以上先）"+fl.length+"件 — 時期が近づくと上に出ます")); const ul=el("ul","items"); fl.forEach(t=>ul.append(todoRow(t))); d.append(ul); box.append(d); }
+    { const pp=todos.filter(t=>!t.done&&papaOnly(t)); if(pp.length){ const d=el("details","papabox"); d.append(el("summary","","パパのやること "+pp.length+"件")); const ul=el("ul","items"); pp.forEach(t=>ul.append(todoRow(t))); d.append(ul); box.append(d); } }
     $("todoEmpty").hidden=open.length>0;
     const done=todos.filter(t=>t.done&&!inWeek(t,s0)); $("todoDoneBox").hidden=!done.length; $("todoDoneN").textContent=done.length;
     const du=$("todoDone"); du.replaceChildren(); done.forEach(t=>du.append(todoRow(t)));
@@ -3820,7 +3843,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   $("toWish").addEventListener("click",()=>selectTab("wish"));
   $("todoForm").addEventListener("submit",async ev=>{ev.preventDefault();const v=$("todoInput").value.trim();if(!v||!db)return;
     const dl=todoDeadline();
-    try{await db.collection("todos").add(Object.assign({title:v,due:"",span:"",who:[],memo:"",done:false,createdAt:new Date().toISOString()},dl));$("todoInput").value="";status("Todoを追加しました")}catch(e){status("追加できませんでした。",true)}});
+    try{await db.collection("todos").add(Object.assign({title:v,due:"",span:"",who:[],memo:"",done:false,createdAt:new Date().toISOString()},dl));$("todoInput").value="";status("やることを追加しました")}catch(e){status("追加できませんでした。",true)}});
 
   /* ---------- shop ---------- */
   // aisles, so the list reads in the order you walk the shop
@@ -3918,6 +3941,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   $("shopForm").addEventListener("submit",async ev=>{ev.preventDefault();const v=$("shopInput").value.trim();if(!v)return;$("shopInput").value="";
     for(const part of v.split(/[、,，]/).map(x=>x.trim()).filter(Boolean)) await addShop(part); addStore=""; renderWhereAdd(); });
   $("shopClear").addEventListener("click",async()=>{ const d=shop.filter(s=>s.done); bumpFreq(d.map(s=>s.name)); try{for(const s of d)await db.collection("shopping").doc(s.id).delete();status("おつかれさま！買ったものを片づけました")}catch(e){status("一部消せませんでした。",true)}});
+  $("shopMore").addEventListener("click",()=>$("shopWhereAdd").classList.toggle("open"));
   $("shopGo").addEventListener("click",async()=>{ const b=$("shopGo"); b.disabled=true; try{ await window.__koyomiApi("shop_go",{count:shop.filter(s=>!s.done).length}); status("家族に知らせました。いってらっしゃい！"); }catch(e){ status(e&&e.status===429?"さっき知らせたばかりです":"知らせられませんでした。",true); } setTimeout(()=>b.disabled=false,4000); });
   $("shopShare").addEventListener("click",async()=>{
     const left=shop.filter(s=>!s.done); if(!left.length){ status("買うものはありません"); return; }
@@ -3982,7 +4006,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   $("kpDel").addEventListener("click",async()=>{ if(!kpEditing) return; if(!confirm("「"+(kpEditing.title||"")+"」を消しますか？写真も消えます。")) return;
     try{ const ph=kpEditing.photos||[]; await db.collection("keeps").doc(kpEditing.id).delete(); if(ph.length) window.__koyomiApi("keep_remove",{paths:ph}).catch(()=>{}); $("kpScrim").hidden=true; status("消しました"); }catch(e){ status("消せませんでした。",true); } });
 
-  /* ---------- 📄 園のプリント：note(type:print, shared)。提出日はTodo、行事の日は予定として一緒に保存（前日20:30のお知らせに乗る） ---------- */
+  /* ---------- 📄 園のプリント：note(type:print, shared)。提出日はやること、行事の日は予定として一緒に保存（前日20:30のお知らせに乗る） ---------- */
   let prints=[], prEditing=null, prPhotos=[], prOrig=[];
   const PR_MAX=4, prTodo=x=>x.todoId&&todos.find(t=>t.id===x.todoId);
   const prWait=x=>{ const t=prTodo(x); return !!(x.due&&t&&!t.done); };
@@ -4027,7 +4051,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       $("prScrim").hidden=true; status("保存しました"); }
     catch(e){ status("保存できませんでした。電波のよいところでもう一度。",true); }
     finally{ b.disabled=false; b.textContent="保存する"; } });
-  $("prDel").addEventListener("click",async()=>{ const x=prEditing; if(!x||!confirm("「"+(x.title||"")+"」を消しますか？写真と、一緒に入れた予定・Todoも消えます。")) return;
+  $("prDel").addEventListener("click",async()=>{ const x=prEditing; if(!x||!confirm("「"+(x.title||"")+"」を消しますか？写真と、一緒に入れた予定・やることも消えます。")) return;
     try{ await prLink("todos",x.todoId,false); await prLink("events",x.evId,false); await db.collection("notes").doc(x.id).delete(); if((x.photos||[]).length) window.__koyomiApi("keep_remove",{paths:x.photos}).catch(()=>{}); $("prScrim").hidden=true; status("消しました"); }catch(e){ status("消せませんでした。",true); } });
   $("qkPlace").addEventListener("click",()=>selectTab("place")); $("goPlace").addEventListener("click",()=>selectTab("place"));
   $("qkPrint").addEventListener("click",()=>selectTab("print")); $("goPrint").addEventListener("click",()=>selectTab("print"));
@@ -4508,7 +4532,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     if((P.signals||[]).length||P.note){ const d=el("details","plsig"); d.append(el("summary","","🔄 切り替えの合図")); if(P.note) d.append(el("p","",P.note)); const ul=el("ul"); (P.signals||[]).forEach(x=>ul.append(el("li","",x))); d.append(ul); if(P.assumptions) d.append(el("p","nt","前提："+P.assumptions)); box.append(d); }
   }
 
-  /* ---------- やること（GTD：⭐今日・📅今週・📥受信箱・💭いつか）。due/span/box で表すので家族のTodo画面とも矛盾しない ---------- */
+  /* ---------- やること（GTD：⭐今日・📅今週・📥受信箱・💭いつか）。due/span/box で表すので家族のやること画面とも矛盾しない ---------- */
   const GT=[["today","⭐","今日"],["week","📅","今週"],["inbox","📥","受信箱"],["someday","💭","いつか"]];
   let gtBox=(()=>{ try{ return localStorage.getItem("koyomi-gt")||"today"; }catch(e){ return "today"; } })(), gtOpen=null;
   const myTodos=()=>todos.filter(t=>t._private||(t.who||[]).includes(meNow()));
@@ -5695,7 +5719,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       const pl=el("button","btn ghost","予定にする");pl.type="button";
       pl.addEventListener("click",()=>{openSheet("ev",{title:o.title,cat:"outing",note:(o.place?o.place+"　":"")+(o.url||"")}); if(o.start&&o.start>=todayKey) $("evDate").value=o.start; });
       const wi=el("button","btn ghost","やりたい");wi.type="button";
-      wi.addEventListener("click",async()=>{ if(!db) return; wi.disabled=true; try{ await db.collection("wishes").add({title:o.title,note:[o.when,o.place].filter(Boolean).join("・"),done:false,createdAt:new Date().toISOString()}); wi.textContent="追加しました"; status("Wishに追加しました"); }catch(e){ wi.disabled=false; status("追加できませんでした。",true); } });
+      wi.addEventListener("click",async()=>{ if(!db) return; wi.disabled=true; try{ await db.collection("wishes").add({title:o.title,note:[o.when,o.place].filter(Boolean).join("・"),done:false,createdAt:new Date().toISOString()}); wi.textContent="追加しました"; status("やりたいことに追加しました"); }catch(e){ wi.disabled=false; status("追加できませんでした。",true); } });
       ac.append(pl,wi); bd.append(ac); c.append(bd); box.append(c);
     });
     $("ogSub").textContent=list.length+"件";
@@ -5707,6 +5731,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   const TABS=["home","cal","todo","shop","wish","more","me","keep","place","print"];
   let lastTab="home";
   function selectTab(k){
+    if(k==="me"&&isMama()) k="home";   // ノートはパパだけ
     const sub=["more","place","print"].includes(k); if(!sub) lastTab=k; $("fab").hidden=sub;
     if(k==="place") renderEmg();
     TABS.forEach(t=>{const tb=$("tab-"+t); if(tb) tb.setAttribute("aria-selected",t===k?"true":"false");$("pane-"+t).hidden=t!==k});
@@ -5847,7 +5872,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     if(Notification.permission==="denied"){ btn.hidden=true; note.textContent="通知がブロックされています。スマホの設定でこのアプリの通知を許可してください。"; return; }
     const sub=await currentSub();
     btn.hidden=false; btn.textContent=sub?"テスト通知を送る":"通知をオンにする";
-    note.textContent=sub?"通知はオンです。家族が予定・Todo・買い物を追加すると、このスマホに届きます。":"オンにすると、家族が予定などを追加・変更したときに通知が届きます。";
+    note.textContent=sub?"通知はオンです。家族が予定・やること・買い物を追加すると、このスマホに届きます。":"オンにすると、家族が予定などを追加・変更したときに通知が届きます。";
   }
   $("pushBtn").addEventListener("click",async()=>{
     const btn=$("pushBtn"); btn.disabled=true;
@@ -5869,6 +5894,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   const lockTitle=x=>x._private?Object.assign({},x,{title:LOCK+String(x.title||"").replace(/^🔒/,"")}):x;
   let started=false;
   async function start(){
+    homeDefaults(); if(isMama()&&!$("pane-me").hidden) selectTab("home");
     if(!started){
       started=true;
       db.collection("events").onSnapshot(s=>{events=rows(s).map(lockTitle);renderHome();renderCal();renderWish();renderMe()});
@@ -5886,7 +5912,6 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       db.collection("outings").onSnapshot(s=>{outings=rows(s);renderOutings();renderHome();renderCal()});
       db.doc("info/outings").onSnapshot(s=>{ogMeta=s.exists?s.data():null;renderOutings()});
       db.doc("info/weather").onSnapshot(s=>{weather=s.exists?s.data():null;renderHome();renderCal();try{renderTdTop();renderTdNight()}catch(e){}});
-      homeDefaults();
       if(me==="papa") papaNavOn();
       if(/[?&]space=me\b/.test(location.search)) selectTab("me");
       else if(!/[?&](space|tab)=/.test(location.search)&&me==="papa"){ selectTab("me"); setMeTab("today"); }   // パパは開いたら自分の「今日」から
