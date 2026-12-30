@@ -13,6 +13,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(/[?&]space=news\b/.test(location.search)){document.documentElement.classList.add("app-news");document.title="けさのニュース";document.querySelector('link[rel="manifest"]').href="news.webmanifest";document.addEventListener("DOMContentLoaded",function(){var a=document.querySelector('link[rel="apple-touch-icon"]');if(a)a.href="apple-touch-icon-news.png";var m=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(m)m.content="ニュース";});}</script>
+<script>if(/[?&]space=shop\b/.test(location.search)){document.documentElement.classList.add("app-shop");document.title="買い物";document.querySelector('link[rel="manifest"]').href="shop.webmanifest";}</script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
@@ -1830,6 +1831,13 @@ html.isMama{--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
 .sttabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:0 16px} .sttabs::-webkit-scrollbar{display:none} .sttabs .fchip{flex:none;min-height:38px}
 .stlist{display:flex;flex-wrap:wrap;gap:8px} .stb2{border:1px solid var(--line);background:var(--paper);color:var(--fg);border-radius:12px;min-height:44px;padding:7px 13px;text-align:left;font:inherit;cursor:pointer} .stb2 b{font-size:15px;font-weight:600} .stb2 small{display:block;font-size:12px;color:var(--muted)} .stb2.on{background:var(--c-blue);border-color:var(--accent);color:var(--accent)} .stb2.del{border-style:dashed;color:var(--danger)}
 .isMama .sttabs .fchip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* 🛍 お店で見る「買い物」だけの画面（ホーム画面の専用アイコンから） */
+.app-shop :is(.nav,.fab,#pane-shop .gear,#shopShare,#shopGo){display:none!important}
+.app-shop #pane-shop>.sec{display:flex;flex-direction:column;gap:14px} .app-shop #pane-shop>.sec>*{margin-top:0;margin-bottom:0}
+.app-shop #shopFilter{order:1} .app-shop #shopAisles{order:2} .app-shop #shopEmpty{order:2} .app-shop #shopClearW{order:3} .app-shop #pane-shop>.sec>.card:first-child{order:4} .app-shop #shopStaples{order:5}
+.app-shop #shopAisles .item{min-height:54px} .app-shop #shopAisles .chk{width:34px;height:34px;flex:none} .app-shop #shopAisles .tx{font-size:18px} .app-shop #shopAisles .stb{display:none}
+.shopnew{border:1px dashed var(--accent);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.6} .shopnew a{color:var(--accent);font-weight:700} .app-shop .shopnew{display:none}
 </style>
 </head>
 <body>
@@ -2011,7 +2019,8 @@ html.isMama{--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
     <div class="stfilter" id="shopFilter" aria-label="お店でしぼる"></div>
     <div id="shopAisles"></div>
     <p class="empty card" id="shopEmpty">買うものはありません。</p>
-    <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn ghost sm" id="shopClear" type="button" hidden>買ったものを消す</button></div>
+    <p class="shopnew" id="shopNew">お店ですぐ見たいときは、ホーム画面に「買い物」だけのアイコンを置けます。<a href="shop.html">置き方を見る ›</a></p>
+    <div id="shopClearW" style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn ghost sm" id="shopClear" type="button" hidden>買ったものを消す</button></div>
   </div>
 </section>
 
@@ -5808,6 +5817,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   const TABS=["home","cal","todo","shop","wish","more","me","keep","place","print"];
   let lastTab="home";
   function selectTab(k){
+    if(document.documentElement.classList.contains("app-shop")) k="shop";
     if(k==="me"&&isMama()) k="home";   // ノートはパパだけ
     const sub=["more","place","print"].includes(k); if(!sub) lastTab=k; $("fab").hidden=sub;
     if(k==="place") renderEmg();
@@ -5843,9 +5853,17 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   const infoOf=k=>{const r=[...recs.values()].find(x=>x.kind==="info"&&x.payload&&x.payload.key===k);return {exists:!!r,data:()=>r?r.payload:undefined}};
   function emit(){ for(const c in L) L[c].forEach(fn=>fn(snapOf(c))); for(const k in DL) DL[k].forEach(fn=>fn(infoOf(k))); }
   const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+  /* 買い物リストだけは、この端末に控えを置く（お店で電波が弱くても見える・チェックできる）。チェックはつながったら送る */
+  const tickQ=()=>{ try{ return JSON.parse(LS.get("koyomi-shopticks")||"{}")||{}; }catch(e){ return {}; } };
+  const shopKeep=r=>!r.owner&&(r.kind==="shop"||(r.kind==="note"&&["note-staples","note-shopstore"].includes(r.id)));
+  function shopCacheSave(){ LS.set("koyomi-shopcache",JSON.stringify([...recs.values()].filter(shopKeep))); }
+  function shopCacheLoad(){ if(recs.size) return; let a=[]; try{ a=JSON.parse(LS.get("koyomi-shopcache")||"[]"); }catch(e){} if(!Array.isArray(a)||!a.length) return; const q=tickQ();
+    a.forEach(r=>{ srv.set(r.id,r); recs.set(r.id,r.id in q?Object.assign({},r,{payload:Object.assign({},r.payload,{done:q[r.id]})}):r); }); emit(); }
+  function tickSend(){ const q=tickQ(), ids=Object.keys(q); if(!ids.length) return; LS.del("koyomi-shopticks");
+    ids.forEach(id=>{ const r=recs.get(id); if(r&&r.kind==="shop"&&!!r.payload.done!==!!q[id]) save("shop",id,r.version,Object.assign({},r.payload,{done:q[id]})).catch(()=>{}); }); }
   window.__koyomiRefresh=()=>refresh(); window.__koyomiMe=()=>me;
   let ownPw=null;
-  async function refresh(){ const j=await api("snapshot"); recs.clear(); srv.clear(); (j.items||[]).forEach(r=>{ srv.set(r.id,r); recs.set(r.id,r); }); pend.forEach((p,id)=>{ if(p.del) recs.delete(id); else recs.set(id,p.rec); }); if(j.member){me=j.member;LS.set("koyomi-member",me)} if(typeof j.own_pw==="boolean"&&j.own_pw!==ownPw){ ownPw=j.own_pw; pwUI(); } emit(); }
+  async function refresh(){ const j=await api("snapshot"); recs.clear(); srv.clear(); (j.items||[]).forEach(r=>{ srv.set(r.id,r); recs.set(r.id,r); }); pend.forEach((p,id)=>{ if(p.del) recs.delete(id); else recs.set(id,p.rec); }); if(j.member){me=j.member;LS.set("koyomi-member",me)} if(typeof j.own_pw==="boolean"&&j.own_pw!==ownPw){ ownPw=j.own_pw; pwUI(); } emit(); shopCacheSave(); tickSend(); }
   function pwUI(){ const box=$("pwBox"); if(!box) return; const papa=me==="papa"; box.hidden=!papa; if(!papa) return;
     $("pwState").textContent=ownPw?"🔒 設定ずみ":"まだ決めていません";
     $("pwCur").placeholder=ownPw?"いまのパパのパスワード":"いまの合言葉（家族の合言葉）";
@@ -5880,6 +5898,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
         if(j.record){ if(j.record.deleted_at) srv.delete(id); else srv.set(id,j.record); }
         if(--p.n===0){ pend.delete(id); if(j.record){ if(j.record.deleted_at) recs.delete(id); else recs.set(id,j.record); } emit(); }
       }catch(e){
+        if(kind==="shop"&&!deleted&&!e.status&&srv.has(id)){ const q=tickQ(); q[id]=!!payload.done; LS.set("koyomi-shopticks",JSON.stringify(q)); if(--p.n===0) pend.delete(id); return; }   // 電波なし：チェックは控えておいて後で送る
         if(--p.n===0){ pend.delete(id); const b=srv.get(id); if(b) recs.set(id,b); else recs.delete(id); emit(); }
         if(e.status===409){ await refresh().catch(()=>{}); status("家族が先に変更していたので、最新の内容に更新しました。",true); }
         throw e;
@@ -5914,7 +5933,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
 
   /* login */
   function showLogin(on){ $("login").hidden=!on; }
-  function signOutLocal(){ token=null; LS.del("koyomi-token"); showLogin(true); }
+  function signOutLocal(){ token=null; LS.del("koyomi-token"); LS.del("koyomi-shopcache"); LS.del("koyomi-shopticks"); showLogin(true); }
   let lgMember="papa";
   const setLg=m=>{lgMember=m; const h=$("lgHint"); if(h) h.hidden=m!=="papa";$("lgPapa").setAttribute("aria-pressed",m==="papa"?"true":"false");$("lgMama").setAttribute("aria-pressed",m==="mama"?"true":"false")};
   $("lgPapa").addEventListener("click",()=>setLg("papa")); $("lgMama").addEventListener("click",()=>setLg("mama"));
@@ -5990,6 +6009,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       db.doc("info/outings").onSnapshot(s=>{ogMeta=s.exists?s.data():null;renderOutings()});
       db.doc("info/weather").onSnapshot(s=>{weather=s.exists?s.data():null;renderHome();renderCal();try{renderTdTop();renderTdNight()}catch(e){}});
       if(me==="papa") papaNavOn();
+      if(/[?&]space=shop\b/.test(location.search)) selectTab("shop");
       if(/[?&]space=me\b/.test(location.search)) selectTab("me");
       else if(!/[?&](space|tab)=/.test(location.search)&&me==="papa"){ selectTab("me"); setMeTab("today"); }   // パパは開いたら自分の「今日」から
       if(/[?&]space=news\b/.test(location.search)){ selectTab("me"); setMeTab("news"); }
@@ -6001,7 +6021,8 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
         if(token) refresh().catch(()=>{}); });
       window.addEventListener("pageshow",e=>{ if(e.persisted){ if(ymd(new Date())!==todayKey) location.reload(); else if(token) refresh().catch(()=>{}); } });
     }
-    try{ await refresh(); }catch(e){ if(e.status!==401) status("読み込めませんでした。電波のよい場所で開き直してください。",true); }
+    shopCacheLoad();
+    try{ await refresh(); }catch(e){ if(e.status!==401) status(recs.size?"電波が弱いので、前に開いたときの買い物リストを出しています":"読み込めませんでした。電波のよい場所で開き直してください。",true); }
     pushUI();
   }
   if(token){ showLogin(false); start(); } else showLogin(true);

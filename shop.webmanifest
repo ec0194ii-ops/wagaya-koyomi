@@ -1,0 +1,24 @@
+{
+  "name": "買い物",
+  "short_name": "買い物",
+  "description": "わが家の買い物リスト",
+  "lang": "ja",
+  "id": "./?space=shop",
+  "start_url": "./?space=shop",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf9f5",
+  "theme_color": "#fbf9f5",
+  "icons": [
+    {
+      "src": "icon-shop-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-shop-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

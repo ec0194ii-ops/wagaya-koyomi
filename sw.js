@@ -1,6 +1,6 @@
 // わが家のこよみ service worker: push notifications + offline shell.
-const SHELL = 'koyomi-shell-v125';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './apple-touch-icon.png'];
+const SHELL = 'koyomi-shell-v126';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './apple-touch-icon.png', './shop.html', './shop.webmanifest'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -14,13 +14,15 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   const nav = req.mode === 'navigate';
+  const u = new URL(req.url), home = nav && /\/(index\.html)?$/.test(u.pathname);   // other pages (shop.html, reset.html…) must not replace the saved app
+  const quick = home && u.searchParams.get('space') === 'shop';                      // in the shop: show the saved app soon
   e.respondWith((async () => {
-    const cached = async () => (await caches.match(req, { ignoreSearch: nav })) || (nav ? ((await caches.match('./index.html')) || (await caches.match('./'))) : null);
+    const cached = async () => (home && (await caches.match('./index.html'))) || (await caches.match(req, { ignoreSearch: nav })) || (nav ? ((await caches.match('./index.html')) || (await caches.match('./'))) : null);
     const net = fetch(req, { cache: 'no-cache' }).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(SHELL).then(c => c.put(nav ? './index.html' : req, copy)); }
+      if (res.ok) { const copy = res.clone(); caches.open(SHELL).then(c => c.put(home ? './index.html' : req, copy)); }
       return res;
     });
-    const timeout = new Promise(r => setTimeout(r, nav ? 3500 : 6000, null));
+    const timeout = new Promise(r => setTimeout(r, quick ? 1500 : nav ? 3500 : 6000, null));
     try {
       const first = await Promise.race([net, timeout]);
       if (first) return first;
