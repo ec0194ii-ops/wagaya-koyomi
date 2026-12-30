@@ -1826,6 +1826,10 @@ html.isMama{--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
 .isMama :is(#pane-place,#pane-print,#pane-todo,#pane-shop) .card{border-radius:14px;box-shadow:none;background:color-mix(in srgb,#fff 55%,var(--paper))}
 @media (prefers-color-scheme:dark){ .isMama :is(#pane-place,#pane-print,#pane-todo,#pane-shop) .card{background:var(--paper)} }
 .isMama .fab{border-radius:50%!important} .isMama #homeSuggest .suggest{border:0!important;border-top:1px solid var(--line)!important} .isMama .btn{font-weight:600} .isMama .gobtn>span:first-child{display:none}
+
+.sttabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:0 16px} .sttabs::-webkit-scrollbar{display:none} .sttabs .fchip{flex:none;min-height:38px}
+.stlist{display:flex;flex-wrap:wrap;gap:8px} .stb2{border:1px solid var(--line);background:var(--paper);color:var(--fg);border-radius:12px;min-height:44px;padding:7px 13px;text-align:left;font:inherit;cursor:pointer} .stb2 b{font-size:15px;font-weight:600} .stb2 small{display:block;font-size:12px;color:var(--muted)} .stb2.on{background:var(--c-blue);border-color:var(--accent);color:var(--accent)} .stb2.del{border-style:dashed;color:var(--danger)}
+.isMama .sttabs .fchip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -2000,8 +2004,9 @@ html.isMama{--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
       <button type="button" id="shopMore">お店を選ぶ（おまかせでOK）</button>
       <div class="where" id="shopWhereAdd" aria-label="買う場所"></div>
       <div class="whint" id="shopWhint"></div>
-      <div class="freq" id="shopFreq" aria-label="よく買うもの"></div>
     </div>
+    <div class="sec" id="shopStaples" hidden><div class="sech"><h2>いつもの</h2><button type="button" class="lnk" id="stEdit">整理</button></div>
+      <div class="sttabs" id="stTabs" role="group" aria-label="売り場でさがす"></div><div class="stlist" id="stList"></div></div>
     <button type="button" class="gobtn" id="shopGo"><span aria-hidden="true">🛒</span><span><b>いまから買い物に行く</b><small>家族に「ほしいものは今のうちに」と通知します</small></span></button>
     <div class="stfilter" id="shopFilter" aria-label="お店でしぼる"></div>
     <div id="shopAisles"></div>
@@ -3715,7 +3720,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     const q=quickParse(t); if(q&&(q.date||q.time||q.todo||q.repeat)) return false;
     if(/(提出|予約|電話|連絡|申込|申し込|払|返却|返す|準備|書類|手続|届け|持って|掃除|洗濯|修理)/.test(t)) return false;
     const {name}=splitQty(t); if(!name||VERBY.test(name)) return false;
-    if(learned(name)||(freqRec&&freqRec.counts&&freqRec.counts[name])) return true;
+    if(learned(name)||stItems().some(x=>x.n===name)) return true;
     return aisleOf(name)!=="other"&&!/^(園|保育園|幼稚園)/.test(name) || DRUG.test(name);
   }
   function multiParse(raw){
@@ -3933,7 +3938,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     const m=Object.assign({},(storeRec&&storeRec.map)||{}); delete m[name]; m[name]=store;
     const keys=Object.keys(m); if(keys.length>300) keys.slice(0,keys.length-300).forEach(k=>delete m[k]);
     storeRec=Object.assign({},storeRec||{key:"shopstore"},{map:m});
-    const ref=db.collection("notes").doc("note-shopstore"); (storeRec.id?ref.update({map:m}):ref.set({key:"shopstore",map:m})).catch(()=>{}); }
+    const ref=db.collection("notes").doc("note-shopstore"); ref.set({key:"shopstore",list:Object.entries(m).slice(-190).map(([n,v])=>({n,s:v}))}).catch(()=>{}); }
   function renderWhereAdd(){
     const box=$("shopWhereAdd"); box.replaceChildren(); box.append(el("span","fl","買う場所："));
     const v=splitQty($("shopInput").value).name, g=v?guessStore(v):"";
@@ -3944,10 +3949,23 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   }
   $("shopInput").addEventListener("input",renderWhereAdd);
   let shopFilter="all";
-  let freqRec=null;   // shared "よく買うもの" counts live in one small note record
-  function bumpFreq(names){ if(!db||!names.length) return; const cur=Object.assign({},(freqRec&&freqRec.counts)||{}); names.forEach(n=>{ cur[n]=Math.min(999,(cur[n]||0)+1); });
-    const top=Object.entries(cur).sort((a,b)=>b[1]-a[1]).slice(0,40); const counts=Object.fromEntries(top);
-    const ref=db.collection("notes").doc("note-shopfreq"); (freqRec?ref.update({counts}):ref.set({key:"shopfreq",counts})).catch(()=>{}); }
+  /* いつもの：家族で共有する1枚の記録。items:[{n 品名, c 売り場, k 買った回数, l 最後に買った日, g だいたい何日おき}] */
+  let staples=null, stCat="soon", stEdit=false;
+  const stItems=()=>(staples&&Array.isArray(staples.items)?staples.items:[]), stSave=items=>db.collection("notes").doc("note-staples").set({type:"staples",items:items.slice(0,190)});
+  const stRatio=x=>x.l&&x.g>=5?dayDiff(x.l,todayKey)/x.g:0, stSoon=x=>{ const r=stRatio(x); return r>=.9&&r<=4; };
+  function bumpStaples(names){ if(!db||!names.length) return; const L=stItems().map(x=>Object.assign({},x));
+    names.forEach(n=>{ const x=L.find(y=>y.n===n); if(!x){ L.push({n,c:aisleOf(n),k:1,l:todayKey,g:0}); return; }
+      const d=x.l?dayDiff(x.l,todayKey):0; if(d>=2) x.g=x.g?Math.round(x.g*.7+Math.min(d,x.g*3)*.3):d; x.k=Math.min(999,(x.k||0)+1); x.l=todayKey; });
+    L.sort((a,b)=>(b.k||0)-(a.k||0)); stSave(L).catch(()=>{}); }
+  function renderStaples(have){ const box=$("shopStaples"), all=stItems().filter(x=>x.k>=2); box.hidden=!all.length; if(!all.length) return;
+    const soon=all.filter(x=>x.k>=3&&stSoon(x)&&!have.has(x.n)).sort((a,b)=>b.k-a.k).slice(0,6), lab=Object.fromEntries(AISLES.map(a=>[a[0],a[1].replace(/^[^\p{L}]+/u,"")])); lab.other="そのほか";
+    const cats=[["soon","そろそろ"],["top","よく買う"]].concat([...AISLES.map(a=>a[0]),"other"].filter(c=>all.some(x=>x.c===c)).map(c=>[c,lab[c]]));
+    const tb=$("stTabs"), sl=tb.scrollLeft; tb.replaceChildren(...cats.map(([k,t])=>{ const b=el("button","fchip"+(stCat===k?" on":""),t); b.type="button"; b.setAttribute("aria-pressed",stCat===k?"true":"false"); b.addEventListener("click",()=>{ stCat=k; renderShop(); }); return b; })); tb.scrollLeft=sl;
+    const list=stCat==="soon"?soon:stCat==="top"?all.slice(0,16):all.filter(x=>x.c===stCat);
+    $("stList").replaceChildren(...list.map(x=>{ const on=have.has(x.n), b=el("button","stb2"+(on?" on":"")+(stEdit?" del":"")); b.type="button"; b.append(el("b","",(stEdit?"× ":on?"✓ ":"＋ ")+x.n)); if(stCat==="soon") b.append(el("small","",dayDiff(x.l,todayKey)+"日前に買った"));
+      b.setAttribute("aria-label",stEdit?x.n+"を「いつもの」から外す":on?x.n+"はリストに入っています":x.n+"をリストに入れる");
+      b.addEventListener("click",()=>{ if(stEdit){ stSave(stItems().filter(y=>y.n!==x.n)).catch(()=>status("外せませんでした。",true)); return; } if(!on){ addShop(x.n); return; } const it=shop.find(q=>!q.done&&q.name===x.n); if(it) db.collection("shopping").doc(it.id).delete().catch(()=>{}); }); return b; }));
+    if(!list.length) $("stList").append(el("p","upn",stCat==="soon"?"そろそろ切れそうなものはありません":"まだありません")); $("stEdit").textContent=stEdit?"できた":"整理"; }
   const noteTried=new Set();
   function renderShop(){
     if(db&&things.length) shop.filter(s=>!s.done&&!s.note&&!noteTried.has(s.id)).forEach(s=>{ noteTried.add(s.id); const n=usualNote(usualFor(s.name)); if(n) db.collection("shopping").doc(s.id).update({note:n}).catch(()=>{}); });
@@ -3977,10 +3995,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     if(done.length){ const c=el("div","card aisle bought"); c.append(el("h4","","✓ カゴに入れた（"+done.length+"）")); const ul=el("ul","items"); done.forEach(s=>ul.append(shopRow(s))); c.append(ul); box.append(c); }
     $("shopEmpty").hidden=shop.length>0; $("shopClear").hidden=!done.length;
     // frequent items, one tap to add again
-    const fr=$("shopFreq"); fr.replaceChildren(); const have=new Set(left.map(s=>s.name));
-    const counts=(freqRec&&freqRec.counts)||{}; const top=Object.entries(counts).filter(([n])=>!have.has(n)).sort((a,b)=>b[1]-a[1]).slice(0,10);
-    if(top.length){ fr.append(el("span","fl","よく買う：")); top.forEach(([n])=>{ const b=el("button","fchip","＋"+n); b.type="button"; b.addEventListener("click",()=>addShop(n)); fr.append(b); }); }
-    fr.hidden=!top.length;
+    renderStaples(new Set(left.map(s=>s.name)));
     $("shopGo").querySelector("small").textContent=left.length?"家族に通知します・いま"+left.length+"品":"家族に「ほしいものは今のうちに」と通知します";
     renderWhereAdd();
   }
@@ -4000,7 +4015,8 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     try{ await db.collection("shopping").add(Object.assign({name,qty,aisle:aisleOf(name),store,done:false,createdAt:new Date().toISOString()},usualNote(u)?{note:usualNote(u)}:{})); }catch(e){ status("追加できませんでした。",true); } }
   $("shopForm").addEventListener("submit",async ev=>{ev.preventDefault();const v=$("shopInput").value.trim();if(!v)return;$("shopInput").value="";
     for(const part of v.split(/[、,，]/).map(x=>x.trim()).filter(Boolean)) await addShop(part); addStore=""; renderWhereAdd(); });
-  $("shopClear").addEventListener("click",async()=>{ const d=shop.filter(s=>s.done); bumpFreq(d.map(s=>s.name)); try{for(const s of d)await db.collection("shopping").doc(s.id).delete();status("おつかれさま！買ったものを片づけました")}catch(e){status("一部消せませんでした。",true)}});
+  $("shopClear").addEventListener("click",async()=>{ const d=shop.filter(s=>s.done); bumpStaples(d.map(s=>s.name)); try{for(const s of d)await db.collection("shopping").doc(s.id).delete();status("おつかれさま！買ったものを片づけました")}catch(e){status("一部消せませんでした。",true)}});
+  $("stEdit").addEventListener("click",()=>{ stEdit=!stEdit; renderShop(); });
   $("shopMore").addEventListener("click",()=>$("shopWhereAdd").classList.toggle("open"));
   $("shopGo").addEventListener("click",async()=>{ const b=$("shopGo"); b.disabled=true; try{ await window.__koyomiApi("shop_go",{count:shop.filter(s=>!s.done).length}); status("家族に知らせました。いってらっしゃい！"); }catch(e){ status(e&&e.status===429?"さっき知らせたばかりです":"知らせられませんでした。",true); } setTimeout(()=>b.disabled=false,4000); });
   $("shopShare").addEventListener("click",async()=>{
@@ -5964,7 +5980,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       db.collection("recipes").onSnapshot(s=>{recipes=rows(s);renderMe()});
       db.collection("routines").onSnapshot(s=>{routines=rows(s);renderMe()});
       db.collection("keeps").onSnapshot(s=>{keeps=rows(s);renderKeeps();renderMemHome()});
-      db.collection("notes").onSnapshot(s=>{const all=rows(s); prints=all.filter(x=>x.type==="print"&&!x._private); renderPrints(); values=all.find(x=>x.type==="values"&&x._private&&Array.isArray(x.axes))||null; money=all.find(x=>x.type==="money"&&x._private)||null; dbests=all.filter(x=>x.type==="diarybest"&&x._private&&x.key); medias=all.filter(x=>x.type==="media"&&x._private&&x.title).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.createdAt||"").localeCompare(String(a.createdAt||""))); exps=all.filter(x=>x.type==="experiment"&&x._private).sort((a,b)=>String(b.start).localeCompare(String(a.start))); daymemos=all.filter(x=>x.type==="daymemo"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); reviews=all.filter(x=>x.type==="review"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); memos=all.filter(x=>x.type==="memo"&&x._private); health=all.filter(x=>x.type==="health"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")); hlLogs={}; all.forEach(x=>{ if(x.type==="healthlog"&&x._private&&x.res) hlLogs[x.res]=x; }); diaries=all.filter(x=>x.type==="diary"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); checklists=all.filter(x=>x.type==="checklist"&&x._private&&Array.isArray(x.steps)); news=all.filter(x=>x.type==="news"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); meals=all.filter(x=>x.type==="meal"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); mealCfg=all.find(x=>x.type==="mealcfg"&&x._private)||null; recaps=all.filter(x=>x.type==="newsrecap"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); hlReps=all.filter(x=>x.type==="healthreport"&&x._private&&Array.isArray(x.lines)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.id).localeCompare(String(a.id))); renderMe(); freqRec=all.find(x=>x.key==="shopfreq")||null; storeRec=all.find(x=>x.key==="shopstore")||null; renderShop();});
+      db.collection("notes").onSnapshot(s=>{const all=rows(s); prints=all.filter(x=>x.type==="print"&&!x._private); renderPrints(); values=all.find(x=>x.type==="values"&&x._private&&Array.isArray(x.axes))||null; money=all.find(x=>x.type==="money"&&x._private)||null; dbests=all.filter(x=>x.type==="diarybest"&&x._private&&x.key); medias=all.filter(x=>x.type==="media"&&x._private&&x.title).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.createdAt||"").localeCompare(String(a.createdAt||""))); exps=all.filter(x=>x.type==="experiment"&&x._private).sort((a,b)=>String(b.start).localeCompare(String(a.start))); daymemos=all.filter(x=>x.type==="daymemo"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); reviews=all.filter(x=>x.type==="review"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); memos=all.filter(x=>x.type==="memo"&&x._private); health=all.filter(x=>x.type==="health"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")); hlLogs={}; all.forEach(x=>{ if(x.type==="healthlog"&&x._private&&x.res) hlLogs[x.res]=x; }); diaries=all.filter(x=>x.type==="diary"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); checklists=all.filter(x=>x.type==="checklist"&&x._private&&Array.isArray(x.steps)); news=all.filter(x=>x.type==="news"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); meals=all.filter(x=>x.type==="meal"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); mealCfg=all.find(x=>x.type==="mealcfg"&&x._private)||null; recaps=all.filter(x=>x.type==="newsrecap"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); hlReps=all.filter(x=>x.type==="healthreport"&&x._private&&Array.isArray(x.lines)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.id).localeCompare(String(a.id))); renderMe(); staples=all.find(x=>x.type==="staples"&&!x._private)||null; storeRec=all.find(x=>x.key==="shopstore")||null; if(storeRec) storeRec=Object.assign({},storeRec,{map:Object.fromEntries((storeRec.list||[]).map(x=>[x.n,x.s]))}); renderShop();});
       db.collection("shopping").onSnapshot(s=>{const all=rows(s); wants=all.filter(x=>x._private&&x.list==="wants"); shop=all.filter(x=>!(x._private&&x.list==="wants"));renderShop();renderHome();renderPrints();renderWants()});
       db.collection("wishes").onSnapshot(s=>{wishes=rows(s);renderWish()});
       db.collection("garbage").onSnapshot(s=>{garbage=rows(s);renderHome();renderCal();renderPlaces();try{renderTdTop();renderTdNight()}catch(e){}});
