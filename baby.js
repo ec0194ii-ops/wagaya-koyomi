@@ -149,6 +149,7 @@ if(!token)gate('家族だけのページです。先にこよみでログイン�
 else{
   try{const c=JSON.parse(LG(CK)||'null');if(c)show(c)}catch{}
   const go=()=>refresh().catch(e=>e.status===401?gate('ログインが切れました。こよみを開いて、もう一度ログインしてください。'):loaded?say('電波が弱いので、前に開いたときの内容を出しています。'):gate('読み込めませんでした。電波のよいところで開き直してください。'));
+  window.__babyRefresh=refresh;
   go();setInterval(()=>document.visibilityState==='visible'&&go(),30000);
   document.addEventListener('visibilitychange',()=>document.visibilityState==='visible'&&go());
 }

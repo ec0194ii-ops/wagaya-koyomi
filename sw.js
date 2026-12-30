@@ -1,6 +1,6 @@
 // わが家のこよみ service worker: push notifications + offline shell.
-const SHELL = 'koyomi-shell-v130';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './apple-touch-icon.png', './shop.html', './shop.webmanifest', './baby.html', './baby.js', './baby-icons.js'];
+const SHELL = 'koyomi-shell-v131';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './apple-touch-icon.png', './shop.html', './shop.webmanifest', './baby.html', './baby.js', './baby-icons.js', './pull.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
