@@ -1804,6 +1804,28 @@ body{font-family:var(--f-body)}
 .upg{font-size:13px;color:var(--muted)} .upn{font-size:14px;color:var(--muted);margin:0}
 .dayfold{margin-top:18px} .dayfold>summary{min-height:48px;display:flex;align-items:center;font-size:14px;font-weight:700;color:var(--accent);cursor:pointer}
 #homeNext .upd{padding:10px 0}
+
+/* ===================== 🕊 ママの画面：雑誌ふう（写真が主役・細い線・明朝の見出し・枠を減らす） ===================== */
+html.isMama{--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif}
+@media (prefers-color-scheme:light){ html.isMama.isMama:not([data-theme="dark"]){--bg:#fbf9f5;--paper:#fbf9f5;--sunk:#f1ede4;--fg:#3b3a35;--muted:#716d62;--line:#e5e0d5;--accent:#5f7159;--glass:rgba(251,249,245,.96)} html.isMama.isMama .sheet{--paper:#fffdfa} }
+.isMama :is(.hero .brand b,.hero .datebig .d,.hero .meta *,.sech h2,.mhead h2,.mhead h2 *,.up h2,.shh h3,.emg h3,.place h4,.prc h4){font-family:var(--mincho)!important;font-weight:500!important;letter-spacing:.07em}
+.isMama .hero .brand b{letter-spacing:.14em} .isMama .hero .fam{display:none} .isMama .hero.cover .gear{background:transparent;border:0;box-shadow:none;color:#fff}
+.isMama .hero.cover{min-height:min(42vh,350px);border-radius:0} .isMama .hero.cover .hcov::after{background:linear-gradient(180deg,rgba(40,35,25,.28),rgba(40,35,25,0) 42%,rgba(40,35,25,.5))}
+.isMama .hero.cover .datebig{margin-top:auto} .isMama .hero.cover .hello{margin-top:6px;font-size:14px} .isMama .hero .datebig .d{font-size:66px;letter-spacing:-.02em;line-height:1}
+.isMama :is(.sech h2,.up h2){font-size:19px}
+.qk .e{display:grid;place-items:center} .qk .e svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.isMama .qk{margin-top:24px;gap:0} .isMama .qk button{border:0;background:none} .isMama .qk .e{width:60px;height:60px;border-radius:50%;background:var(--sunk);color:var(--accent);margin-bottom:6px} .isMama .qk b{font-size:14px;font-weight:600;letter-spacing:.05em}
+.isMama #pane-home .card{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:12px 2px!important}
+.isMama #pane-home .adi{background:none!important;border:0!important;box-shadow:none!important;padding:6px 0!important} .isMama #pane-home .adi :is(.ci,.lab){display:none} .isMama #pane-home .adi .tt{font-size:16px;font-weight:600}
+.isMama #pane-home .pill{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--muted)}
+.isMama .upi{background:none;border-left:0;border-radius:0;box-shadow:none;padding:6px 0} .isMama .upi::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)} .isMama .upi .t b{font-weight:600}
+.isMama #homeNextList{border-top:1px solid var(--line)} .isMama #homeNextList .upi{margin:0!important;padding:13px 2px;border-bottom:1px solid var(--line)}
+.isMama .upd .dc b{font-family:var(--mincho);font-weight:500;font-size:25px}
+.isMama .mgrid{border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important} .isMama .mgrid.nmview .day .dn{font-weight:500}
+.isMama #homeSuggest .suggest{background:none;border-top:1px solid var(--line);border-radius:0;padding-inline:2px}
+.isMama :is(#pane-place,#pane-print,#pane-todo,#pane-shop) .card{border-radius:14px;box-shadow:none;background:color-mix(in srgb,#fff 55%,var(--paper))}
+@media (prefers-color-scheme:dark){ .isMama :is(#pane-place,#pane-print,#pane-todo,#pane-shop) .card{background:var(--paper)} }
+.isMama .fab{border-radius:50%!important} .isMama #homeSuggest .suggest{border:0!important;border-top:1px solid var(--line)!important} .isMama .btn{font-weight:600} .isMama .gobtn>span:first-child{display:none}
 </style>
 </head>
 <body>
@@ -1831,9 +1853,9 @@ body{font-family:var(--f-body)}
   </header>
 
   <div class="qk" id="qk" aria-label="よく使うもの">
-    <button type="button" id="qkPlace"><span class="e" aria-hidden="true">🏥</span><b>病院</b><small>急なときも</small></button>
-    <button type="button" id="qkPrint"><span class="e" aria-hidden="true">📄</span><b>プリント</b><small id="qkPrintN">撮ってためる</small></button>
-    <button type="button" id="qkShop"><span class="e" aria-hidden="true">🛒</span><b>買い物</b><small id="qkShopN"></small></button>
+    <button type="button" id="qkPlace"><span class="e" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.300-7-9.600A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.400C19 15.700 12 20 12 20z"/><path d="M12 11v4M10 13h4"/></svg></span><b>病院</b><small>急なときも</small></button>
+    <button type="button" id="qkPrint"><span class="e" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.500h7l4 4v13H7z"/><path d="M14 3.500v4h4M9.500 12h6M9.500 15.500h6"/></svg></span><b>プリント</b><small id="qkPrintN">撮ってためる</small></button>
+    <button type="button" id="qkShop"><span class="e" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 9h13l-1.200 10.500H6.700z"/><path d="M9 9V7.500a3 3 0 0 1 6 0V9"/></svg></span><b>買い物</b><small id="qkShopN"></small></button>
   </div>
   <div class="sec" id="monthSec">
     <div class="sech"><div><div class="eyebrow">This month</div><h2 id="moTitle"></h2></div></div>
@@ -2252,7 +2274,7 @@ body{font-family:var(--f-body)}
 
 <!-- ================= 病院・よく行くところ ================= -->
 <section id="pane-place" role="tabpanel" aria-label="病院・よく行くところ" hidden>
-  <div class="mhead"><button type="button" class="tbtn" id="plBack">‹ もどる</button><h2>病院・急なとき</h2><button type="button" class="tbtn" id="placeAdd">＋ 追加</button></div>
+  <div class="mhead"><button type="button" class="tbtn" id="plBack">‹ もどる</button><h2>病院</h2><button type="button" class="tbtn" id="placeAdd">＋ 追加</button></div>
   <div class="card emg" id="emg" style="margin-top:12px"></div>
   <div class="sec"><div class="sech"><h2>かかりつけ・よく行くところ</h2></div>
     <div id="placeList" style="display:flex;flex-direction:column;gap:10px"></div>
@@ -2944,19 +2966,19 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   function upDay(k,force){ const evs=eventsOn(k), tds=todosOn(k).filter(t=>!t.done&&!papaOnly(t)); if(!force&&!evs.length&&!tds.length) return null;
     const d=k2d(k), dw=d.getDay(), r=el("div","upd"+(dw===0||HOL[k]?" sun":dw===6?" sat":"")), dc=el("div","dc"), li=el("div","li");
     dc.append(el("b","",d.getDate()), el("span","",(d.getMonth()+1)+"月・"+DOW[dw])); if(k===todayKey||k===tmrKey) dc.append(el("em","",k===todayKey?"今日":"明日"));
-    evs.forEach(e=>{ const kk=colorOf(e.who), b=el("button","upi"+(e.repeat==="weekly"?" rep":"")); b.type="button"; b.style.setProperty("--c","var(--"+kk+")"); const t=el("span","t"); t.append(el("b","",e.title));
+    evs.forEach(e=>{ const kk=colorOf(e.who), b=el("button","upi"+(e.repeat==="weekly"?" rep":"")); b.type="button"; b.style.setProperty("--c","var(--"+kk+")"); const t=el("span","t"); t.append(el("b","",calName(e.title)));
       const info=[isSpan(e)?md(e.date)+"〜"+md(e.endDate):e.time?timeText(e):"", e.repeat==="weekly"?"毎週":"", e.memo?String(e.memo).split("\n")[0]:""].filter(Boolean).join("・"); if(info) t.append(el("small","",info));
       const w=el("span","whos"); whoList(e.who).forEach(x=>w.append(badge(x,true))); b.append(t,w); b.addEventListener("click",()=>openSheet("ev",e)); li.append(b); });
-    tds.forEach(t=>{ const b=el("button","upi td"); b.type="button"; const x=el("span","t"); x.append(el("b","",t.title), el("small","","やることの締め切り")); b.append(x); b.addEventListener("click",()=>openSheet("todo",t)); li.append(b); });
+    tds.forEach(t=>{ const b=el("button","upi td"); b.type="button"; const x=el("span","t"); x.append(el("b","",calName(t.title)), el("small","","やることの締め切り")); b.append(x); b.addEventListener("click",()=>openSheet("todo",t)); li.append(b); });
     if(!evs.length&&!tds.length) li.append(el("p","upn","予定はありません"));
-    const g=garbageFor(k); if(g.length) li.append(el("div","upg","🗑 "+g.map(x=>x.kind).join("・")+"の日"));
+    const g=garbageFor(k); if(g.length) li.append(el("div","upg",""+g.map(x=>x.kind).join("・")+"の日"));
     r.append(dc,li); return r; }
   function renderUp(){ const box=$("upList"), photo=calLayer==="photo"; $("upSec").hidden=photo; $("dayFold").classList.toggle("ph",photo); if(photo) $("dayFold").open=true; $("dayFoldT").textContent=md(calSel)+"の写真・天気・時間割";
     box.replaceChildren(upDay(calSel,true)); if(photo) return; let n=1, skip=new Set(eventsOn(calSel).filter(isSpan).map(e=>e.id));
     for(let i=1;i<=90&&n<9;i++){ const k=addDays(calSel,i); const evs=eventsOn(k), fresh=evs.some(e=>e.repeat!=="weekly"&&!(isSpan(e)&&skip.has(e.id)))||todosOn(k).some(t=>!t.done&&!papaOnly(t)); evs.filter(isSpan).forEach(e=>skip.add(e.id)); if(!fresh) continue; const r=upDay(k); if(r){ box.append(r); n++; } } }
   /* ホーム：毎週の予定を除いた「次の予定」を3つ */
   function renderHomeNext(){ const box=$("homeNext"); if(!box) return; const L=[]; for(let i=1;i<=60&&L.length<3;i++){ const k=addDays(todayKey,i); eventsOn(k).filter(e=>e.repeat!=="weekly"&&(!isSpan(e)||e.date===k)).forEach(e=>{ if(L.length<3) L.push([k,e]); }); }
-    box.hidden=!L.length; const c=$("homeNextList"); c.replaceChildren(); L.forEach(([k,e])=>{ const b=el("button","upi"); b.type="button"; b.style.setProperty("--c","var(--"+colorOf(e.who)+")"); b.style.marginTop="7px"; const t=el("span","t"); t.append(el("small","",fmtDay(k)+(e.time?" "+e.time:"")+"・"+(dayDiff(todayKey,k)===1?"明日":"あと"+dayDiff(todayKey,k)+"日")), el("b","",e.title)); b.append(t); b.addEventListener("click",()=>goCal(k)); c.append(b); }); }
+    box.hidden=!L.length; const c=$("homeNextList"); c.replaceChildren(); L.forEach(([k,e])=>{ const b=el("button","upi"); b.type="button"; b.style.setProperty("--c","var(--"+colorOf(e.who)+")"); b.style.marginTop="7px"; const t=el("span","t"); t.append(el("small","",fmtDay(k)+(e.time?" "+e.time:"")+"・"+(dayDiff(todayKey,k)===1?"明日":"あと"+dayDiff(todayKey,k)+"日")), el("b","",calName(e.title))); b.append(t); b.addEventListener("click",()=>goCal(k)); c.append(b); }); }
   function selectDay(k){
     const oldW=weekStart(calSel); const n=k>calSel?1:-1; calSel=k; renderCal();
     if(weekStart(k)!==oldW) slide($("grid"),n);
@@ -5689,8 +5711,8 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     const special=d.getDay()===0||!!HOL[k]||/-(12-(29|30|31)|01-0[123])$/.test(k), open=h<8||h>=(special?9:18);
     box.replaceChildren(el("h3","","急に具合が悪くなったら"), el("p","","意識がない・息が苦しそうなど、急ぐときは迷わず119へ。"));
     const row=(name,on,txt,tel,desc,btn)=>{ const r=el("div","emr"), hd=el("div","h"); hd.append(el("b","",name), el("span",on?"on":"off2",txt)); const a=el("a","btn",btn); a.href="tel:"+tel.replace(/-/g,""); r.append(hd, el("p","",desc), a); box.append(r); };
-    row("子どもの相談 #8000",open,open?"いま受付中":"いまは時間外","077-524-7856","15歳以下。平日・土曜は18時〜翌8時、日曜・祝日・年末年始（12/29〜1/3）は9時〜翌8時。","📞 077-524-7856 にかける");
-    row("救急車を呼ぶか迷ったら #7119",true,"24時間","077-528-1317","救急車を呼んだほうがいいか、病院へ行くか迷ったとき。","📞 077-528-1317 にかける");
+    row("子どもの相談 #8000",open,open?"いま受付中":"いまは時間外","077-524-7856","15歳以下。平日・土曜は18時〜翌8時、日曜・祝日・年末年始（12/29〜1/3）は9時〜翌8時。","077-524-7856 にかける");
+    row("救急車を呼ぶか迷ったら #7119",true,"24時間","077-528-1317","救急車を呼んだほうがいいか、病院へ行くか迷ったとき。","077-528-1317 にかける");
     const u=el("p","","滋賀県のページで2026年12月に確認"); u.style.marginTop="10px"; u.style.fontSize="12px"; box.append(u); }
   function renderPlaces(){
     renderEmg();
@@ -5703,7 +5725,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       const ed=el("button","edit","直す"); ed.type="button"; ed.addEventListener("click",()=>openPlace(p)); ph.append(ed);
       const dl=el("dl"); const add=(t,v,c)=>{if(v)dl.append(el("dt","",t),el("dd",c||"",v))}; add("電話",p.phone,"tel"); add("受付",p.hours); add("休み",p.closed); add("メモ",p.memo);
       const acts=el("div","acts");
-      if(p.phone){const tl=el("a","btn sm","📞 電話する");tl.href="tel:"+p.phone.replace(/[^\d+]/g,"");acts.append(tl);const cb=el("button","btn ghost sm","番号をコピー");cb.type="button";cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(p.phone);cb.textContent="コピーしました"}catch(e){const t=dl.querySelector(".tel");if(t){const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r)}cb.textContent="番号を選択しました"}setTimeout(()=>cb.textContent="番号をコピー",2000)});acts.append(cb)}
+      if(p.phone){const tl=el("a","btn sm","電話する");tl.href="tel:"+p.phone.replace(/[^\d+]/g,"");acts.append(tl);const cb=el("button","btn ghost sm","番号をコピー");cb.type="button";cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(p.phone);cb.textContent="コピーしました"}catch(e){const t=dl.querySelector(".tel");if(t){const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r)}cb.textContent="番号を選択しました"}setTimeout(()=>cb.textContent="番号をコピー",2000)});acts.append(cb)}
       if(p.url&&/^https:\/\//.test(p.url)){const l=el("a","btn sm",p.urlLabel||"予約サイトを開く");l.href=p.url;l.target="_blank";l.rel="noopener";acts.append(l)}
       a.append(ph,dl); if(acts.children.length)a.append(acts); box.append(a)});
     $("placeEmpty").hidden=places.length>0;
