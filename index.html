@@ -1791,6 +1791,11 @@ body{font-family:var(--f-body)}
 .mgrid.nmview .cc.sp{display:block;height:19px;line-height:15px;margin:0;border-radius:0;white-space:nowrap;overflow:visible;position:relative;background:color-mix(in srgb,var(--c) 38%,var(--paper))}
 .mgrid.nmview .cc{pointer-events:none} .mgrid.nmview .cc.sp.lb{z-index:1} .mgrid.nmview .cc.sp.lb b{font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis}
 .mgrid.nmview .cc.sp.st{margin-left:2px;border-radius:5px 0 0 5px} .mgrid.nmview .cc.sp.en{margin-right:2px;border-top-right-radius:5px;border-bottom-right-radius:5px} .mgrid.nmview .cc.sp.st.en{border-radius:5px}
+/* 月のマス目：色を濃く・名前は短くして最後まで読めるように */
+.mgrid.nmview .p-papa{--c:#4f93cf} .mgrid.nmview .p-mama{--c:#df7488} .mgrid.nmview .p-yuzu{--c:#dda52b} .mgrid.nmview .p-family{--c:#8b74cf}
+.mgrid.nmview .cc{font-size:11.5px;line-height:1.28;padding:2px 1px 2px 2px;margin:0 1px;-webkit-line-clamp:3;letter-spacing:-.02em;font-weight:700}
+.mgrid.nmview .cc[class*="p-"]{background:color-mix(in srgb,var(--c) 36%,var(--paper))} .mgrid.nmview .cc.sp[class*="p-"]{background:color-mix(in srgb,var(--c) 50%,var(--paper));padding-left:3px;letter-spacing:0} .mgrid.nmview .cc.sp.lb b{font-weight:700;letter-spacing:-.03em;text-overflow:clip}
+.mgrid.nmview .cc.kari[class*="p-"]{background:color-mix(in srgb,var(--c) 14%,var(--paper));box-shadow:none;border:1.5px dashed var(--c);border-inline-width:0;padding-top:.5px} .mgrid.nmview .cc.kari.st,.mgrid.nmview .cc.kari:not(.sp){border-left-width:1.5px} .mgrid.nmview .cc.kari.en,.mgrid.nmview .cc.kari:not(.sp){border-right-width:1.5px}
 .mgrid.nmview .wkd{display:flex;gap:3px;justify-content:center;height:6px;margin-top:1px} .mgrid.nmview .wkd i{width:6px;height:6px;border-radius:50%}
 .mgrid.nmview .more{font-size:11px;text-align:center;color:var(--muted)}
 .mgrid.nmview .hname{font-size:10.5px;color:var(--hot);text-align:center;line-height:1.2;margin:0!important;order:0}
@@ -1871,7 +1876,7 @@ html.isMama{--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
     <button type="button" id="qkPrint"><span class="e" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.500h7l4 4v13H7z"/><path d="M14 3.500v4h4M9.500 12h6M9.500 15.500h6"/></svg></span><b>プリント</b><small id="qkPrintN">撮ってためる</small></button>
     <button type="button" id="qkShop"><span class="e" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 9h13l-1.200 10.500H6.700z"/><path d="M9 9V7.500a3 3 0 0 1 6 0V9"/></svg></span><b>買い物</b><small id="qkShopN"></small></button>
   </div>
-  <a class="babyentry" id="babyEntry" href="baby.html" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M10 9.200h.01M14 9.200h.01M10.500 11.300q1.500 1 3 0M12 4q-.300-1.800 1.500-2M5 21q0-6 7-6t7 6z"/></svg><span><b id="babyT">出産準備リスト</b><small>やること・買い物・病院・楽しみ</small></span><span aria-hidden="true">›</span></a>
+  <a class="babyentry" id="babyEntry" href="baby.html" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M10 9.200h.01M14 9.200h.01M10.500 11.300q1.500 1 3 0M12 4q-.300-1.800 1.500-2M5 21q0-6 7-6t7 6z"/></svg><span><b id="babyT">出産準備リスト</b><small>やること・買い物・病院・楽しみ・入園</small></span><span aria-hidden="true">›</span></a>
   <div class="sec" id="monthSec">
     <div class="sech"><div><div class="eyebrow">This month</div><h2 id="moTitle"></h2></div></div>
     <div class="card mocard">
@@ -1926,7 +1931,7 @@ html.isMama{--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
   </div>
   <div id="calWeekNote"></div>
   <div class="legend" id="calLegend">
-    <span><span class="pp sm p-papa">パ</span><span class="pp sm p-mama">マ</span><span class="pp sm p-yuzu">ゆ</span><span class="pp sm p-family">家</span>&nbsp; 色＝だれの予定　● 毎週の予定</span>
+    <span><span class="pp sm p-papa">パ</span><span class="pp sm p-mama">マ</span><span class="pp sm p-yuzu">ゆ</span><span class="pp sm p-family">家</span>&nbsp; 色＝だれの予定　● 毎週　点線＝仮</span>
   </div>
   <div class="up" id="upSec"><h2>これからの予定</h2><div id="upList"></div></div>
   <details class="dayfold" id="dayFold"><summary id="dayFoldT">この日の写真・天気・時間割</summary>
@@ -2325,7 +2330,7 @@ html.isMama{--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
 <section id="pane-more" role="tabpanel" aria-labelledby="tab-more" hidden>
   <div class="mhead"><button type="button" class="tbtn" id="moreBack">‹ もどる</button><h2>その他・設定</h2></div>
   <div class="sec" style="margin-top:12px">
-    <div class="card golist"><button type="button" class="btn ghost" id="goPlace">🏥 病院・よく行くところ ›</button><button type="button" class="btn ghost" id="goPrint">📄 園のプリント ›</button><a class="btn ghost" id="goBaby" href="baby.html" style="text-decoration:none" hidden>👶 出産準備リスト ›</a></div>
+    <div class="card golist"><button type="button" class="btn ghost" id="goPlace">🏥 病院・よく行くところ ›</button><button type="button" class="btn ghost" id="goPrint">📄 園のプリント ›</button><a class="btn ghost" id="goBaby" href="baby.html" style="text-decoration:none" hidden>👶 出産・入園の準備リスト ›</a></div>
   </div>
   <div class="sec">
     <div class="sech"><h2>ホームに出すもの</h2><span class="sub">このスマホだけ</span></div>
@@ -2966,12 +2971,12 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     b.setAttribute("aria-label",fmtDay(k)+(HOL[k]?"、"+HOL[k]:"")+(evs.length?`、予定${evs.length}件`:"")+(tds.length?`、締切${tds.length}件`:""));
     const dh=el("span","dh"); dh.append(el("span","dn",d.getDate())); b.append(dh);
     const chips=[], wkd=new Set();
-    evs.forEach(e=>{ const kk=colorOf(e.who), t=calName(e.title);
-      if(isSpan(e)){ const st=k===e.date, en=k===e.endDate, lb=st||col===0, c=el("span","cc sp p-"+kk+(st?" st":"")+(en?" en":"")+(lb?" lb":""));
-        if(lb){ const x=el("b","",t); x.style.width="calc("+(Math.min(7-col,dayDiff(k,e.endDate)+1)*100)+"% - 6px)"; c.append(x); } chips.push(c); }
+    evs.forEach(e=>{ const kk=colorOf(e.who), t=calShort(e.title), kr=/[（(]仮[）)]/.test(e.title||"")?" kari":"";
+      if(isSpan(e)){ const st=k===e.date, en=k===e.endDate, lb=st||col===0, c=el("span","cc sp p-"+kk+kr+(st?" st":"")+(en?" en":"")+(lb?" lb":""));
+        if(lb){ const x=el("b","",t); x.style.width="calc("+(Math.min(7-col,dayDiff(k,e.endDate)+1)*100)+"% - 4px)"; c.append(x); } chips.push(c); }
       else if(e.repeat==="weekly") wkd.add(kk);
-      else chips.push(el("span","cc p-"+kk,t)); });
-    tds.filter(t=>!t.done&&!papaOnly(t)).forEach(t=>chips.push(el("span","cc todo"+(t.due<todayKey?" late":""),calName(t.title))));
+      else chips.push(el("span","cc p-"+kk+kr,t)); });
+    tds.filter(t=>!t.done&&!papaOnly(t)).forEach(t=>chips.push(el("span","cc todo"+(t.due<todayKey?" late":""),calShort(t.title))));
     const max=3; chips.slice(0,max).forEach(c=>b.append(c)); if(chips.length>max) b.append(el("span","more","ほか"+(chips.length-max)));
     if(wkd.size){ const w2=el("span","wkd"); wkd.forEach(x=>{ const i=el("i"); i.style.background="var(--"+x+")"; w2.append(i); }); b.append(w2); }
     if(HOL[k]) b.append(el("span","hname",HOL[k]));
@@ -2979,6 +2984,8 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     return b;
   }
   const calName=t=>String(t||"").replace(/^[^\p{L}\p{N}（(]+/u,"").replace(/^[（(]仮[）)]/,"")||String(t||"");   // マス目では絵文字を省いて名前を読ませる
+  /* マス目用の短い名前：（ ）の中を省き、「◯月に届く：銀だら」は「📦銀だら」に。くわしい名前は下の一覧で */
+  function calShort(t){ let s=calName(t).replace(/[（(][^）)]*[）)]/g,"").trim(); const m=s.match(/^\d+月.*?届く[：:]\s*(.+)$/); if(m) s="📦"+m[1]; s=s.replace(/^zoom\s+/i,"").replace(/の誕生日$/,"誕生日"); return s||calName(t); }
   /* 「これからの予定」：選んだ日を先頭に、予定がある日だけを大きな字で並べる */
   function upDay(k,force){ const evs=eventsOn(k), tds=todosOn(k).filter(t=>!t.done&&!papaOnly(t)); if(!force&&!evs.length&&!tds.length) return null;
     const d=k2d(k), dw=d.getDay(), r=el("div","upd"+(dw===0||HOL[k]?" sun":dw===6?" sat":"")), dc=el("div","dc"), li=el("div","li");

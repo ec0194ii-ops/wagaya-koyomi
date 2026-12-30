@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>出産準備リスト</title><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="こよみ">
+<title>出産・入園の準備リスト</title><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="こよみ">
 <meta name="theme-color" content="#f7e6ac" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#4a3d17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -25,7 +25,7 @@ header label{display:grid;font-size:14px;max-width:220px;margin:4px 0 8px}
 #tabs{position:fixed;inset:auto 0 0;z-index:3;background:var(--bg);border-top:1px solid var(--line);padding:6px 0 calc(8px + env(safe-area-inset-bottom))}
 #tabs .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}#tabs button{border:0;padding:4px;line-height:1.3;font-weight:700;min-height:52px}#tabs small{display:block;font-size:13px;font-weight:500}
 </style>
-<header><div class="w"><a class="back" href="./">‹ こよみ</a><div id="hd"><div><h1>出産準備リスト</h1><p id="cd"></p><p id="cd2"></p></div><div id="baby"></div></div>
+<header><div class="w"><a class="back" href="./">‹ こよみ</a><div id="hd"><div><h1>出産・入園の準備リスト</h1><p id="cd"></p><p id="cd2"></p></div><div id="baby"></div></div>
 <details id="dd"><summary>予定日と、時期の目安</summary><label for="due">出産予定日<input type="date" id="due"></label><ul id="dates"></ul><label for="born">生まれたら、誕生日を入れる<input type="date" id="born"></label></details></div></header>
 <nav id="tabs" hidden aria-label="切り替え"><div class="w" role="tablist"><button role="tab" id="tab-todo" data-tab="todo" aria-controls="todo">やること<small id="n-todo"></small></button><button role="tab" id="tab-buy" data-tab="buy" aria-controls="buy">買い物<small id="n-buy"></small></button><button role="tab" id="tab-hosp" data-tab="hosp" aria-controls="hosp">病院<small id="n-hosp"></small></button><button role="tab" id="tab-fun" data-tab="fun" aria-controls="fun">楽しみ<small id="n-fun"></small></button></div></nav>
 

@@ -45,8 +45,8 @@ const add=id=>`<form class="add" data-p="${id}"><input id="t-${id}" aria-label="
 function setup(c){
 P=c.todo.P;BAG=c.bag||BAG;S=c.shop?.S||[];Q=c.ask?.Q||[];WK=c.fun?.WK||[];JOY=c.fun?.joy||[];SPECIAL=c.fun?.special;
 INF.push(...Q.map(x=>[x[0],x[0]]));
-const t0=new Date(),td0=`${t0.getFullYear()}-${String(t0.getMonth()+1).padStart(2,'0')}-${String(t0.getDate()).padStart(2,'0')}`,now=(P.find(p=>p.to>=td0)||P[0]).id;
-$('phases').innerHTML=P.map(p=>`<details class="ph" ${p.id===now?'open':''}><summary>${p.h}<span class="s" id="c-${p.id}"></span></summary><ul class="ls" id="l-${p.id}"></ul>${add(p.id)}</details>`).join('');
+const t0=new Date(),td0=`${t0.getFullYear()}-${String(t0.getMonth()+1).padStart(2,'0')}-${String(t0.getDate()).padStart(2,'0')}`,now=(P.find(p=>!p.open&&p.to>=td0)||P[0]).id;
+$('phases').innerHTML=P.map(p=>`<details class="ph" ${p.id===now||p.open&&p.to>=td0?'open':''}><summary>${p.h}<span class="s" id="c-${p.id}"></span></summary><ul class="ls" id="l-${p.id}"></ul>${add(p.id)}</details>`).join('');
 $('bagBox').innerHTML=`<ul class="ls" id="l-bag"></ul>${add('bag')}`;
 $('funBox').innerHTML=`<ul class="ls" id="l-fun"></ul>${add('fun')}`;$('baby').innerHTML=BABY();
 $('qs').innerHTML=Q.map(([id,t,d])=>`<div class="qa" id="r-${id}"><label for="${id}">${t}</label>${d?`<p class="s">${d}</p>`:''}<textarea id="${id}" rows="1" placeholder="答えをメモ"></textarea></div>`).join('');
