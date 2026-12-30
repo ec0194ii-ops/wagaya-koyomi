@@ -1750,6 +1750,20 @@ body{font-family:var(--f-body)}
 .mpempty{margin:0;padding:14px 16px;border:1px dashed var(--line);border-radius:14px;font-size:14px;color:var(--muted)}
 .mpone{display:block;width:100%;text-align:left;border:0;border-radius:14px;background:var(--accent);color:var(--accent-ink);padding:14px 16px;cursor:pointer}
 .mpone small{display:block;font-size:12px;opacity:.85} .mpone b{display:block;font-size:16px;margin-top:3px;line-height:1.45}
+
+/* ===================== 🏥 病院・急なとき ／ 📄 園のプリント（2026-12） ===================== */
+.qk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.qk button{border:1px solid var(--line);background:var(--paper);color:var(--fg);border-radius:14px;padding:12px 6px;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.qk .e{font-size:24px;line-height:1.2} .qk b{font-size:14px;font-weight:700} .qk small{font-size:12px;color:var(--muted)} .qk small.hot{color:var(--danger);font-weight:700}
+.emg{border-left:4px solid var(--danger)} .emg h3{margin:0 0 4px;font-size:16px} .emg p{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
+.emr{border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px} .emr .h{display:flex;align-items:center;gap:8px;flex-wrap:wrap} .emr .h b{font-size:15px}
+.emr .on,.emr .off2{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--sunk);color:var(--muted)} .emr .on{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.emr a{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;text-decoration:none}
+.prc{display:flex;gap:12px;align-items:flex-start} .prc .th{flex:none;width:76px;height:96px;border:1px solid var(--line);border-radius:10px;background:var(--sunk) center/cover no-repeat;font-size:26px;cursor:pointer}
+.prc .tx{flex:1;min-width:0} .prc h4{margin:0;font-size:16px;overflow-wrap:anywhere} .prc p{margin:4px 0 0;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-line} .prc .hot{color:var(--danger);font-weight:700}
+.prc .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px} .prc .acts button{min-height:40px}
+.golist{display:grid;gap:8px} .golist .btn{width:100%;min-height:46px}
+.isMama #meEntry,.isMama #pane-home>.note{display:none}
 </style>
 </head>
 <body>
@@ -1775,6 +1789,11 @@ body{font-family:var(--f-body)}
     <p class="hcap" id="hCap"></p>
   </header>
 
+  <div class="qk" id="qk" aria-label="よく使うもの">
+    <button type="button" id="qkPlace"><span class="e" aria-hidden="true">🏥</span><b>病院</b><small>急なときも</small></button>
+    <button type="button" id="qkPrint"><span class="e" aria-hidden="true">📄</span><b>プリント</b><small id="qkPrintN">撮ってためる</small></button>
+    <button type="button" id="qkShop"><span class="e" aria-hidden="true">🛒</span><b>買い物</b><small id="qkShopN"></small></button>
+  </div>
   <div class="sec" id="monthSec">
     <div class="sech"><div><div class="eyebrow">This month</div><h2 id="moTitle"></h2></div></div>
     <div class="card mocard">
@@ -2189,14 +2208,43 @@ body{font-family:var(--f-body)}
   </form>
 </div>
 
+<!-- ================= 病院・よく行くところ ================= -->
+<section id="pane-place" role="tabpanel" aria-label="病院・よく行くところ" hidden>
+  <div class="mhead"><button type="button" class="tbtn" id="plBack">‹ もどる</button><h2>病院・急なとき</h2><button type="button" class="tbtn" id="placeAdd">＋ 追加</button></div>
+  <div class="card emg" id="emg" style="margin-top:12px"></div>
+  <div class="sec"><div class="sech"><h2>かかりつけ・よく行くところ</h2></div>
+    <div id="placeList" style="display:flex;flex-direction:column;gap:10px"></div>
+    <p class="empty card" id="placeEmpty">右上の「＋ 追加」から、かかりつけの病院・歯医者・園・習い事などを入れておくと、電話や予約サイトにすぐ行けます。</p>
+  </div>
+</section>
+
+<!-- ================= 園のプリント ================= -->
+<section id="pane-print" role="tabpanel" aria-label="園のプリント" hidden>
+  <div class="mhead"><button type="button" class="tbtn" id="prBack">‹ もどる</button><h2>園のプリント</h2><button type="button" class="tbtn" id="prAdd">＋ 追加</button></div>
+  <p class="keepnote">写真を撮って、提出日や持ち物を入れておくと、前の日の夜にお知らせします。</p>
+  <div id="prList" style="display:flex;flex-direction:column;gap:10px"></div>
+  <p class="empty card" id="prEmpty">いま見ておくプリントはありません。</p>
+  <details class="card" id="prOldBox" style="margin-top:14px" hidden><summary>終わったプリント（<span class="num" id="prOldN">0</span>）</summary><div id="prOld" style="display:flex;flex-direction:column;gap:14px;margin-top:12px"></div></details>
+</section>
+<div class="scrim" id="prScrim" hidden>
+  <form class="sheet" id="prForm" role="dialog" aria-modal="true" aria-labelledby="prTitleH" autocomplete="off">
+    <div class="grab"></div>
+    <div class="shh"><h3 id="prTitleH">プリントを追加</h3><button type="button" class="lnk" id="prClose" style="font-size:14px">閉じる</button></div>
+    <div class="kpphotos" id="prPhotos"></div><input type="file" accept="image/*" id="prFile" multiple hidden>
+    <label class="f">何のプリント？<input type="text" id="prName" maxlength="60" placeholder="例：遠足のおしらせ" required></label>
+    <div class="row"><label class="f">提出する日<input type="date" id="prDue"></label><label class="f">行事の日<input type="date" id="prDate"></label></div>
+    <label class="f">持ち物<input type="text" id="prBring" maxlength="120" placeholder="例：お弁当、水筒、レジャーシート"></label>
+    <label class="f">メモ<textarea id="prMemo" rows="2" maxlength="500" placeholder="例：9時集合、雨なら延期"></textarea></label>
+    <p class="phnote">提出する日は家族のTodoに、行事の日はカレンダーに入ります。分かるところだけで大丈夫です。</p>
+    <div style="display:flex;justify-content:space-between;gap:8px"><button type="button" class="btn ghost sm" id="prDel" hidden>消す</button><button type="submit" class="btn" id="prSave" style="margin-left:auto">保存する</button></div>
+  </form>
+</div>
+
 <!-- ================= MORE ================= -->
 <section id="pane-more" role="tabpanel" aria-labelledby="tab-more" hidden>
   <div class="mhead"><button type="button" class="tbtn" id="moreBack">‹ もどる</button><h2>その他・設定</h2></div>
   <div class="sec" style="margin-top:12px">
-
-    <div class="sech"><h2>よく行くところ</h2><button type="button" class="tbtn" id="placeAdd">＋ 追加</button></div>
-    <div id="placeList" style="display:flex;flex-direction:column;gap:10px"></div>
-    <p class="empty" id="placeEmpty">かかりつけの病院・歯医者・園・習い事などを登録しておくと、電話や予約サイトにすぐ行けます。</p>
+    <div class="card golist"><button type="button" class="btn ghost" id="goPlace">🏥 病院・よく行くところ ›</button><button type="button" class="btn ghost" id="goPrint">📄 園のプリント ›</button></div>
   </div>
   <div class="sec">
     <div class="sech"><h2>ホームに出すもの</h2><span class="sub">このスマホだけ</span></div>
@@ -2793,7 +2841,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       Object.entries(j.urls||{}).forEach(([p,u])=>phUrl.set(p,{url:u,exp})); }
     catch(e){}
     paths.forEach(p=>phPending.delete(p));
-    renderHome(); renderCal(); renderKeeps(); if(!$("pv").hidden) showViewer(); if(!$("kpScrim").hidden) renderKpPhotos(); if(kuMode==="recipe") renderKu(); if(!$("kuScrim").hidden&&["recipe","memo"].includes($("kuForm").dataset.kind)) renderRcPhotos(); if(!$("mrScrim").hidden&&mrCur) openMemoRead(mrCur);
+    renderHome(); renderCal(); renderKeeps(); if(!$("pv").hidden) showViewer(); if(!$("kpScrim").hidden) renderKpPhotos(); if(kuMode==="recipe") renderKu(); if(!$("kuScrim").hidden&&["recipe","memo"].includes($("kuForm").dataset.kind)) renderRcPhotos(); if(!$("mrScrim").hidden&&mrCur) openMemoRead(mrCur); renderPrints(); if(!$("prScrim").hidden) renderPrPhotos();
     if(phPending.size) fetchPhotoUrls();
   }
   const photoOf=k=>{ const p=photos.find(x=>x.date===k&&x.path); return p?Object.assign({},p,{src:urlFor(p.path)}):null; };
@@ -3658,12 +3706,17 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   }
 
   /* ---------- home sections: choose what to show ---------- */
+  const HOME_OFF_MAMA=["monthSec","wxSec","memSec","ogTodaySec"];   // ママのホームは「予定・ごみの日・Todo・病院・プリント・買い物」から
   const HOME_SECS=[["monthSec","今月のカレンダー"],["dlSec","今日・今週のTodo"],["wxSec","天気"],["memSec","思い出"],["ogTodaySec","今日のおでかけ候補"]];
   let homeOff=(()=>{try{return JSON.parse(localStorage.getItem("koyomi-homeoff")||"[]")}catch(e){return []}})();
   function applyHome(){ HOME_SECS.forEach(([id])=>{ const n=$(id); if(n) n.classList.toggle("off",homeOff.includes(id)); }); }
   (function(){ const box=$("homePick"); HOME_SECS.forEach(([id,l])=>{ const r=el("label","hpk"); const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=!homeOff.includes(id);
     cb.addEventListener("change",()=>{ homeOff=cb.checked?homeOff.filter(x=>x!==id):homeOff.concat(id); try{localStorage.setItem("koyomi-homeoff",JSON.stringify(homeOff))}catch(e){} applyHome(); });
-    r.append(el("span","",l),cb); box.append(r); }); applyHome(); })();
+    cb.dataset.sec=id; r.append(el("span","",l),cb); box.append(r); }); applyHome(); })();
+  function homeDefaults(){ const mama=window.__koyomiMe&&window.__koyomiMe()==="mama"; document.body.classList.toggle("isMama",!!mama);
+    let chosen=null; try{chosen=JSON.parse(localStorage.getItem("koyomi-homeoff")||"null")}catch(e){}
+    homeOff=Array.isArray(chosen)?chosen:mama?HOME_OFF_MAMA.slice():[];
+    $("homePick").querySelectorAll("input").forEach(c=>c.checked=!homeOff.includes(c.dataset.sec)); applyHome(); }
 
   /* ---------- home-screen widget (Scriptable) ---------- */
   let wgCode="";
@@ -3928,6 +3981,58 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     finally{ btn.disabled=false; btn.textContent=kpEditing?"保存する":"残す"; } });
   $("kpDel").addEventListener("click",async()=>{ if(!kpEditing) return; if(!confirm("「"+(kpEditing.title||"")+"」を消しますか？写真も消えます。")) return;
     try{ const ph=kpEditing.photos||[]; await db.collection("keeps").doc(kpEditing.id).delete(); if(ph.length) window.__koyomiApi("keep_remove",{paths:ph}).catch(()=>{}); $("kpScrim").hidden=true; status("消しました"); }catch(e){ status("消せませんでした。",true); } });
+
+  /* ---------- 📄 園のプリント：note(type:print, shared)。提出日はTodo、行事の日は予定として一緒に保存（前日20:30のお知らせに乗る） ---------- */
+  let prints=[], prEditing=null, prPhotos=[], prOrig=[];
+  const PR_MAX=4, prTodo=x=>x.todoId&&todos.find(t=>t.id===x.todoId);
+  const prWait=x=>{ const t=prTodo(x); return !!(x.due&&t&&!t.done); };
+  const prLive=x=>prWait(x)||(x.date&&x.date>=todayKey)||(!x.due&&!x.date&&String(x.createdAt||"").slice(0,10)>=addDays(todayKey,-30));
+  const prKey=x=>[prWait(x)?x.due:"", x.date>=todayKey?x.date:""].filter(Boolean).sort()[0]||"9999";
+  function prCard(x){ const c=el("article","card prc"), ph=(x.photos||[])[0], th=el("button","th",ph?"":"📄"); th.type="button"; th.setAttribute("aria-label","プリントを大きく見る"); const u=ph&&urlFor(ph); if(u) th.style.backgroundImage=cssUrl(u);
+    th.addEventListener("click",()=>{ if(!ph){ openPrint(x); return; } const u2=urlFor(ph); if(u2){ $("mrBig").querySelector("img").src=u2; $("mrBig").hidden=false; } });
+    const tx=el("div","tx"); tx.append(el("h4","",x.title||"")); const wait=prWait(x), t=prTodo(x);
+    if(x.due) tx.append(el("p",wait&&x.due<=tmrKey?"hot":"",(t&&t.done?"✓ 提出ずみ（":"提出 ")+fmtDay(x.due)+(t&&t.done?"）":wait&&x.due<todayKey?"（すぎています）":"")));
+    if(x.date) tx.append(el("p","","行事 "+fmtDay(x.date))); if(x.bring) tx.append(el("p","","🎒 "+x.bring)); if(x.memo) tx.append(el("p","",x.memo));
+    const ac=el("div","acts"); if(wait){ const b=el("button","btn sm","提出した"); b.type="button"; b.addEventListener("click",async()=>{ b.disabled=true; try{ await db.collection("todos").doc(x.todoId).update({done:true}); status("提出ずみにしました"); }catch(e){ b.disabled=false; status("保存できませんでした。",true); } }); ac.append(b); }
+    (x.photos||[]).slice(1).forEach((pp,i)=>{ const b=el("button","btn ghost sm",(i+2)+"枚目"); b.type="button"; b.addEventListener("click",()=>{ const q=urlFor(pp); if(q){ $("mrBig").querySelector("img").src=q; $("mrBig").hidden=false; } }); urlFor(pp); ac.append(b); });
+    const ed=el("button","btn ghost sm","直す"); ed.type="button"; ed.addEventListener("click",()=>openPrint(x)); ac.append(ed); tx.append(ac); c.append(th,tx); return c; }
+  function renderPrints(){ const live=prints.filter(prLive).sort((a,b)=>prKey(a).localeCompare(prKey(b))), old=prints.filter(x=>!prLive(x)).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+    $("prList").replaceChildren(...live.map(prCard)); $("prEmpty").hidden=live.length>0; $("prOldBox").hidden=!old.length; $("prOldN").textContent=old.length; $("prOld").replaceChildren(...old.slice(0,60).map(prCard));
+    const w=prints.filter(prWait), n=$("qkPrintN"); n.textContent=w.length?"提出 "+w.length+"件":live.length?live.length+"件":"撮ってためる"; n.className=w.some(x=>x.due<=tmrKey)?"hot":"";
+    const s=shop.filter(x=>!x.done).length; $("qkShopN").textContent=s?s+"品":"リスト"; }
+  function renderPrPhotos(){ const box=$("prPhotos"); box.replaceChildren();
+    prPhotos.forEach((p,i)=>{ const d=el("span","ph"), u=p.url||urlFor(p.path); if(u) d.style.backgroundImage=cssUrl(u); const b=el("button","","×"); b.type="button"; b.setAttribute("aria-label",(i+1)+"枚目を外す"); b.addEventListener("click",()=>{ prPhotos.splice(i,1); renderPrPhotos(); }); d.append(b); box.append(d); });
+    if(prPhotos.length<PR_MAX){ const a=el("button","add","📷 写真"); a.type="button"; a.addEventListener("click",()=>{ $("prFile").value=""; $("prFile").click(); }); box.append(a); } }
+  function openPrint(x){ prEditing=x||null; prOrig=(x&&x.photos||[]).slice(); prPhotos=prOrig.map(path=>({path})); $("prTitleH").textContent=x?"プリントを直す":"プリントを追加"; $("prDel").hidden=!x;
+    $("prName").value=x&&x.title||""; $("prDue").value=x&&x.due||""; $("prDate").value=x&&x.date||""; $("prBring").value=x&&x.bring||""; $("prMemo").value=x&&x.memo||""; renderPrPhotos(); $("prScrim").hidden=false; }
+  $("prAdd").addEventListener("click",()=>openPrint(null));
+  $("prClose").addEventListener("click",()=>{ $("prScrim").hidden=true; });
+  $("prScrim").addEventListener("click",e=>{ if(e.target===$("prScrim")) $("prScrim").hidden=true; });
+  $("prFile").addEventListener("change",async()=>{ const files=[...($("prFile").files||[])].slice(0,PR_MAX-prPhotos.length);
+    for(const f of files){ try{ const r=await shrinkPhoto(f); prPhotos.push({blob:r.blob,w:r.w,h:r.h,url:URL.createObjectURL(r.blob)}); }catch(e){ status("使えない写真がありました",true); } } renderPrPhotos(); });
+  async function prLink(col,id,want,make){ const list=col==="todos"?todos:events, cur=list.find(x=>x.id===id);
+    if(!want){ if(cur) await db.collection(col).doc(id).delete(); return; }
+    if(cur) await db.collection(col).doc(id).update(make); else await db.collection(col).doc(id).set(Object.assign(col==="todos"?{who:["family"],done:false,cat:"paper",span:""}:{who:["yuzu"],cat:"school",time:"",end:"",endDate:"",repeat:"",until:"",remind:""},{createdAt:new Date().toISOString()},make)); }
+  $("prForm").addEventListener("submit",async ev=>{ ev.preventDefault(); if(!db) return; const title=$("prName").value.trim(); if(!title) return; const b=$("prSave"), old=prEditing; b.disabled=true;
+    try{ let n=0; for(const p of prPhotos){ if(p.path) continue; n++; b.textContent="写真をのせています… "+n; const j=await window.__koyomiApi("keep_upload",{image:await toB64(p.blob),w:p.w,h:p.h}); p.path=j.path; }
+      const due=$("prDue").value, date=$("prDate").value, bring=$("prBring").value.trim(), memo=$("prMemo").value.trim(), has=(l,id)=>!!id&&l.some(x=>x.id===id);
+      // a removed record's id can't be reused, so a missing link gets a new one
+      const tOld=old&&old.todoId||"", eOld=old&&old.evId||"", todoId=due?(has(todos,tOld)?tOld:"prtd-"+newId()):"", evId=date?(has(events,eOld)?eOld:"prev-"+newId()):"";
+      const data={type:"print",title,due,date,bring,memo,photos:prPhotos.map(p=>p.path),todoId,evId,createdAt:old&&old.createdAt||new Date().toISOString()};
+      const info=[bring&&"持ち物："+bring,memo].filter(Boolean).join("\n");
+      await prLink("todos",todoId||tOld,!!due,{title:"📄 "+title+" を提出",due,memo:date?memo:info});
+      await prLink("events",evId||eOld,!!date,{title:"🎒 "+title,date,memo:info});
+      if(old) await db.collection("notes").doc(old.id).update(data); else { const id="print-"+newId(); await db.collection("notes").doc(id).set(data); }
+      const gone=prOrig.filter(x=>!data.photos.includes(x)); if(gone.length) window.__koyomiApi("keep_remove",{paths:gone}).catch(()=>{});
+      $("prScrim").hidden=true; status("保存しました"); }
+    catch(e){ status("保存できませんでした。電波のよいところでもう一度。",true); }
+    finally{ b.disabled=false; b.textContent="保存する"; } });
+  $("prDel").addEventListener("click",async()=>{ const x=prEditing; if(!x||!confirm("「"+(x.title||"")+"」を消しますか？写真と、一緒に入れた予定・Todoも消えます。")) return;
+    try{ await prLink("todos",x.todoId,false); await prLink("events",x.evId,false); await db.collection("notes").doc(x.id).delete(); if((x.photos||[]).length) window.__koyomiApi("keep_remove",{paths:x.photos}).catch(()=>{}); $("prScrim").hidden=true; status("消しました"); }catch(e){ status("消せませんでした。",true); } });
+  $("qkPlace").addEventListener("click",()=>selectTab("place")); $("goPlace").addEventListener("click",()=>selectTab("place"));
+  $("qkPrint").addEventListener("click",()=>selectTab("print")); $("goPrint").addEventListener("click",()=>selectTab("print"));
+  $("qkShop").addEventListener("click",()=>selectTab("shop"));
+  ["plBack","prBack"].forEach(i=>$(i).addEventListener("click",()=>selectTab(lastTab||"home")));
 
   /* ---------- パパのノート: personal space (server keeps it to the owner) ---------- */
   const meName=()=>{ const m=window.__koyomiMe?window.__koyomiMe():"papa"; return m==="mama"?"ママ":"パパ"; };
@@ -5516,12 +5621,22 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     const a2=el("button","","ほかの案"); a2.type="button"; a2.addEventListener("click",()=>{ sugOffset[k]=(sugOffset[k]||0)+1; renderSuggest(box,k); });
     ac.append(a1,a2); tx.append(ac); c.append(tx); box.append(c);
   }
+  /* 滋賀県の電話相談。iPhoneは「#」の入った番号を自動でかけられないので、ボタンは同じ窓口の市外局番の番号にかける */
+  function renderEmg(){ const box=$("emg"), d=new Date(), h=d.getHours(), k=ymd(d);
+    const special=d.getDay()===0||!!HOL[k]||/-(12-(29|30|31)|01-0[123])$/.test(k), open=h<8||h>=(special?9:18);
+    box.replaceChildren(el("h3","","急に具合が悪くなったら"), el("p","","意識がない・息が苦しそうなど、急ぐときは迷わず119へ。"));
+    const row=(name,on,txt,tel,desc,btn)=>{ const r=el("div","emr"), hd=el("div","h"); hd.append(el("b","",name), el("span",on?"on":"off2",txt)); const a=el("a","btn",btn); a.href="tel:"+tel.replace(/-/g,""); r.append(hd, el("p","",desc), a); box.append(r); };
+    row("子どもの相談 #8000",open,open?"いま受付中":"いまは時間外","077-524-7856","15歳以下。平日・土曜は18時〜翌8時、日曜・祝日・年末年始（12/29〜1/3）は9時〜翌8時。","📞 077-524-7856 にかける");
+    row("救急車を呼ぶか迷ったら #7119",true,"24時間","077-528-1317","救急車を呼んだほうがいいか、病院へ行くか迷ったとき。","📞 077-528-1317 にかける");
+    const u=el("p","","滋賀県のページで2026年12月に確認"); u.style.marginTop="10px"; u.style.fontSize="12px"; box.append(u); }
   function renderPlaces(){
+    renderEmg();
     const box=$("placeList"); box.replaceChildren(); const dow=now.getDay();
     places.slice().sort((a,b)=>(a.order??99)-(b.order??99)).forEach(p=>{
       const a=el("article","card place"), ph=el("div","ph");
       if(p.kind) ph.append(el("span","kind",p.kind)); const h=el("h4","",p.name||""); const st=sampleTag(p.sample); if(st)h.append(st); ph.append(h);
-      if(Array.isArray(p.closedDays)&&(p.closedDays.length||p.closedHol)){const off=p.closedDays.includes(dow)||(!!HOL[todayKey]&&(p.closedHol!==false));ph.append(el("span","oc "+(off?"off":"on"),off?"今日はお休み":"今日はやっています"))}
+      if(Array.isArray(p.closedDays)&&(p.closedDays.length||p.closedHol)){const off=p.closedDays.includes(dow)||(!!HOL[todayKey]&&(p.closedHol!==false)), ny=/-(12-(29|30|31)|01-0[123])$/.test(todayKey);ph.append(el("span","oc "+(off||ny?"off":"on"),off?"今日はお休み":ny?"年末年始は要確認":"今日はやっています"))}
+      const wn={papa:"パパ",mama:"ママ",yuzu:"ゆづ"}[p.who]; if(wn) ph.append(el("span","kind",wn));
       const ed=el("button","edit","直す"); ed.type="button"; ed.addEventListener("click",()=>openPlace(p)); ph.append(ed);
       const dl=el("dl"); const add=(t,v,c)=>{if(v)dl.append(el("dt","",t),el("dd",c||"",v))}; add("電話",p.phone,"tel"); add("受付",p.hours); add("休み",p.closed); add("メモ",p.memo);
       const acts=el("div","acts");
@@ -5589,10 +5704,11 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   }
 
   /* ---------- tabs ---------- */
-  const TABS=["home","cal","todo","shop","wish","more","me","keep"];
+  const TABS=["home","cal","todo","shop","wish","more","me","keep","place","print"];
   let lastTab="home";
   function selectTab(k){
-    if(k!=="more") lastTab=k; $("fab").hidden=(k==="more");
+    const sub=["more","place","print"].includes(k); if(!sub) lastTab=k; $("fab").hidden=sub;
+    if(k==="place") renderEmg();
     TABS.forEach(t=>{const tb=$("tab-"+t); if(tb) tb.setAttribute("aria-selected",t===k?"true":"false");$("pane-"+t).hidden=t!==k});
     try{localStorage.setItem("wagaya-tab2",k)}catch(e){} window.scrollTo(0,0);
     if(k==="cal") renderCal();
@@ -5605,7 +5721,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   $("dlAll").addEventListener("click",()=>{ selectTab("todo"); setList("todo"); });
   function renderAll(){ renderHome(); renderCal(); renderTodos(); }
   renderHome(); renderCal(); renderTodos(); renderShop(); renderWish(); renderPlaces(); renderOutings();
-  try{const t=localStorage.getItem("wagaya-tab2");if(TABS.includes(t))selectTab(t)}catch(e){}
+  try{const t=localStorage.getItem("wagaya-tab2");if(TABS.includes(t)&&!["place","print"].includes(t))selectTab(t)}catch(e){}
 
   /* ================= server sync (Supabase via koyomi-api) ================= */
   const API="https://psxhtyfllmhfkadzltxi.supabase.co/functions/v1/koyomi-api";
@@ -5756,13 +5872,13 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     if(!started){
       started=true;
       db.collection("events").onSnapshot(s=>{events=rows(s).map(lockTitle);renderHome();renderCal();renderWish();renderMe()});
-      db.collection("todos").onSnapshot(s=>{todos=rows(s).map(lockTitle);renderAll();renderMe()});
+      db.collection("todos").onSnapshot(s=>{todos=rows(s).map(lockTitle);renderAll();renderPrints();renderMe()});
       db.collection("things").onSnapshot(s=>{things=rows(s);renderMe();renderShop()});
       db.collection("recipes").onSnapshot(s=>{recipes=rows(s);renderMe()});
       db.collection("routines").onSnapshot(s=>{routines=rows(s);renderMe()});
       db.collection("keeps").onSnapshot(s=>{keeps=rows(s);renderKeeps();renderMemHome()});
-      db.collection("notes").onSnapshot(s=>{const all=rows(s); values=all.find(x=>x.type==="values"&&x._private&&Array.isArray(x.axes))||null; money=all.find(x=>x.type==="money"&&x._private)||null; dbests=all.filter(x=>x.type==="diarybest"&&x._private&&x.key); medias=all.filter(x=>x.type==="media"&&x._private&&x.title).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.createdAt||"").localeCompare(String(a.createdAt||""))); exps=all.filter(x=>x.type==="experiment"&&x._private).sort((a,b)=>String(b.start).localeCompare(String(a.start))); daymemos=all.filter(x=>x.type==="daymemo"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); reviews=all.filter(x=>x.type==="review"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); memos=all.filter(x=>x.type==="memo"&&x._private); health=all.filter(x=>x.type==="health"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")); hlLogs={}; all.forEach(x=>{ if(x.type==="healthlog"&&x._private&&x.res) hlLogs[x.res]=x; }); diaries=all.filter(x=>x.type==="diary"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); checklists=all.filter(x=>x.type==="checklist"&&x._private&&Array.isArray(x.steps)); news=all.filter(x=>x.type==="news"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); meals=all.filter(x=>x.type==="meal"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); mealCfg=all.find(x=>x.type==="mealcfg"&&x._private)||null; recaps=all.filter(x=>x.type==="newsrecap"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); hlReps=all.filter(x=>x.type==="healthreport"&&x._private&&Array.isArray(x.lines)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.id).localeCompare(String(a.id))); renderMe(); freqRec=all.find(x=>x.key==="shopfreq")||null; storeRec=all.find(x=>x.key==="shopstore")||null; renderShop();});
-      db.collection("shopping").onSnapshot(s=>{const all=rows(s); wants=all.filter(x=>x._private&&x.list==="wants"); shop=all.filter(x=>!(x._private&&x.list==="wants"));renderShop();renderHome();renderWants()});
+      db.collection("notes").onSnapshot(s=>{const all=rows(s); prints=all.filter(x=>x.type==="print"&&!x._private); renderPrints(); values=all.find(x=>x.type==="values"&&x._private&&Array.isArray(x.axes))||null; money=all.find(x=>x.type==="money"&&x._private)||null; dbests=all.filter(x=>x.type==="diarybest"&&x._private&&x.key); medias=all.filter(x=>x.type==="media"&&x._private&&x.title).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.createdAt||"").localeCompare(String(a.createdAt||""))); exps=all.filter(x=>x.type==="experiment"&&x._private).sort((a,b)=>String(b.start).localeCompare(String(a.start))); daymemos=all.filter(x=>x.type==="daymemo"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); reviews=all.filter(x=>x.type==="review"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); memos=all.filter(x=>x.type==="memo"&&x._private); health=all.filter(x=>x.type==="health"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")); hlLogs={}; all.forEach(x=>{ if(x.type==="healthlog"&&x._private&&x.res) hlLogs[x.res]=x; }); diaries=all.filter(x=>x.type==="diary"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); checklists=all.filter(x=>x.type==="checklist"&&x._private&&Array.isArray(x.steps)); news=all.filter(x=>x.type==="news"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); meals=all.filter(x=>x.type==="meal"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); mealCfg=all.find(x=>x.type==="mealcfg"&&x._private)||null; recaps=all.filter(x=>x.type==="newsrecap"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); hlReps=all.filter(x=>x.type==="healthreport"&&x._private&&Array.isArray(x.lines)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.id).localeCompare(String(a.id))); renderMe(); freqRec=all.find(x=>x.key==="shopfreq")||null; storeRec=all.find(x=>x.key==="shopstore")||null; renderShop();});
+      db.collection("shopping").onSnapshot(s=>{const all=rows(s); wants=all.filter(x=>x._private&&x.list==="wants"); shop=all.filter(x=>!(x._private&&x.list==="wants"));renderShop();renderHome();renderPrints();renderWants()});
       db.collection("wishes").onSnapshot(s=>{wishes=rows(s);renderWish()});
       db.collection("garbage").onSnapshot(s=>{garbage=rows(s);renderHome();renderCal();renderPlaces();try{renderTdTop();renderTdNight()}catch(e){}});
       db.collection("places").onSnapshot(s=>{places=rows(s);renderPlaces()});
@@ -5770,6 +5886,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       db.collection("outings").onSnapshot(s=>{outings=rows(s);renderOutings();renderHome();renderCal()});
       db.doc("info/outings").onSnapshot(s=>{ogMeta=s.exists?s.data():null;renderOutings()});
       db.doc("info/weather").onSnapshot(s=>{weather=s.exists?s.data():null;renderHome();renderCal();try{renderTdTop();renderTdNight()}catch(e){}});
+      homeDefaults();
       if(me==="papa") papaNavOn();
       if(/[?&]space=me\b/.test(location.search)) selectTab("me");
       else if(!/[?&](space|tab)=/.test(location.search)&&me==="papa"){ selectTab("me"); setMeTab("today"); }   // パパは開いたら自分の「今日」から
