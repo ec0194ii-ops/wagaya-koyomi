@@ -1,5 +1,5 @@
 // わが家のこよみ service worker: push notifications + offline shell.
-const SHELL = 'koyomi-shell-v126';
+const SHELL = 'koyomi-shell-v127';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './apple-touch-icon.png', './shop.html', './shop.webmanifest'];
 
 self.addEventListener('install', e => {

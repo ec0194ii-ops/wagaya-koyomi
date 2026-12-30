@@ -2485,7 +2485,7 @@ html.isMama{--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
   </div>
 </div>
 
-<input type="file" accept="image/*" id="memFile" hidden>
+<input type="file" accept="image/*" id="memFile" hidden multiple>
 <input type="file" accept="image/*" id="memMore" multiple hidden>
 <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-label="この日の写真">
   <div class="pvtop"><span id="pvN"></span><button type="button" id="pvDel">この写真を消す</button><button type="button" id="pvEdit" hidden>編集</button><button type="button" id="pvClose" aria-label="閉じる">×</button></div>
@@ -2987,7 +2987,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     if(!evs.length&&!tds.length) li.append(el("p","upn","予定はありません"));
     const g=garbageFor(k); if(g.length) li.append(el("div","upg",""+g.map(x=>x.kind).join("・")+"の日"));
     r.append(dc,li); return r; }
-  function renderUp(){ const box=$("upList"), photo=calLayer==="photo"; $("upSec").hidden=photo; $("dayFold").classList.toggle("ph",photo); if(photo) $("dayFold").open=true; $("dayFoldT").textContent=md(calSel)+"の写真・天気・時間割";
+  function renderUp(){ const box=$("upList"), photo=calLayer==="photo"; $("upSec").hidden=photo; $("dayFold").classList.toggle("ph",photo); if(photo) $("dayFold").open=true; $("dayFoldT").textContent=md(calSel)+"に写真をのせる・天気・時間割";
     box.replaceChildren(upDay(calSel,true)); if(photo) return; let n=1, skip=new Set(eventsOn(calSel).filter(isSpan).map(e=>e.id));
     for(let i=1;i<=90&&n<9;i++){ const k=addDays(calSel,i); const evs=eventsOn(k), fresh=evs.some(e=>e.repeat!=="weekly"&&!(isSpan(e)&&skip.has(e.id)))||todosOn(k).some(t=>!t.done&&!papaOnly(t)); evs.filter(isSpan).forEach(e=>skip.add(e.id)); if(!fresh) continue; const r=upDay(k); if(r){ box.append(r); n++; } } }
   /* ホーム：毎週の予定を除いた「次の予定」を3つ */
@@ -3404,8 +3404,8 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   }
   function pickMem(k){ memDate=k; $("memFile").value=""; $("memFile").click(); }
   function pickMore(k){ memDate=k; $("memMore").value=""; $("memMore").click(); }
-  $("memMore").addEventListener("change",async()=>{
-    const files=[...($("memMore").files||[])]; const k=memDate; if(!files.length||!k) return;
+  $("memMore").addEventListener("change",()=>addShots([...($("memMore").files||[])],memDate));
+  async function addShots(files,k){ if(!files.length||!k) return;
     const room=MAX_DAY-dayShots(photoOf(k)).length; const pick=files.slice(0,Math.max(0,room));
     if(files.length>pick.length) status("1日"+MAX_DAY+"枚までなので、"+pick.length+"枚だけのせます");
     let ok=0;
@@ -3415,7 +3415,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       catch(e){ if(e&&e.status===409) break; }
     }
     status(ok?ok+"枚のせました":"のせられませんでした。電波のよいところでもう一度。",!ok); await window.__koyomiRefresh();
-  });
+  }
   // full-screen viewer for a day's photos: swipe or ‹ › to move, delete one at a time
   let pvDay=null, pvI=0, pvKeep=null;
   function openViewer(k,i){ pvKeep=null; pvDay=k; pvI=i||0; showViewer(); $("pv").hidden=false; }
@@ -3448,7 +3448,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     for(const q of [0.82,0.72,0.6]){ const b=await new Promise(r=>c.toBlob(r,"image/jpeg",q)); if(b&&b.size<=950000) return {blob:b,w:c.width,h:c.height}; }
     throw new Error("too_big");
   }
-  $("memFile").addEventListener("change",async()=>{
+  $("memFile").addEventListener("change",async()=>{ { const many=[...($("memFile").files||[])]; if(many.length>1){ addShots(many,memDate); return; } }
     const f=$("memFile").files&&$("memFile").files[0]; if(!f||!memDate) return;
     try{ const r=await shrinkPhoto(f); memBlob=r.blob; memSize=[r.w,r.h]; }catch(e){ status("この写真は使えませんでした。別の写真でお試しください。",true); return; }
     openMemSheet(memDate,false);
@@ -3478,7 +3478,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   function renderMemHome(){
     // cover: today's photo turns the top of the home screen into a magazine cover
     let tp=photoOf(todayKey); const hero=$("hero");
-    if(!tp&&isMama()){ const ps=photos.filter(p=>p.path&&p.date<=todayKey).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,14); if(ps.length) tp=photoOf(ps[Math.floor(k2d(todayKey)/864e5)%ps.length].date); }   // 今日の写真がない日は、最近の思い出から日がわりで
+    if(!tp&&isMama()){ const ps=photos.filter(p=>p.path&&p.date<=todayKey).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,14); const sh=ps.flatMap(p=>dayShots(p).map((x,i)=>({date:p.date,path:x.path,caption:i?"":p.caption}))); if(sh.length){ const c=sh[Math.floor(k2d(todayKey)/864e5)%sh.length]; tp=Object.assign({},c,{src:urlFor(c.path)}); } }   // 今日の写真がない日は、最近の思い出から日がわりで
     hero.classList.toggle("cover",!!(tp&&tp.src)); $("hCov").style.backgroundImage=tp&&tp.src?cssUrl(tp.src):"";
     $("hCap").textContent=tp&&tp.caption?"“"+tp.caption+"”":"";
     // one year ago today, else the same day last month
