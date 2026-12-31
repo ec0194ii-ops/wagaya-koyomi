@@ -1859,10 +1859,10 @@ html.isMama{--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
 body:has(#pane-shop:not([hidden])) .fab{display:none!important}
 #shopForm input{min-height:50px;font-size:17px} .sghint{min-height:20px;margin:4px 2px 0;font-size:13px;color:var(--muted)}
 .sghint:empty{min-height:0;margin-top:8px} .sgrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:2px -16px 14px;padding:2px 16px} .sgrow::-webkit-scrollbar{display:none} .sgrow.wrap{flex-wrap:wrap;overflow:visible}
-.sgrow button{flex:none;min-height:42px;border:1px solid var(--line);background:var(--paper);color:var(--fg);border-radius:999px;padding:0 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer} .sgrow button::before{content:"＋";color:var(--muted);margin-right:3px}
+.sgrow button{flex:none;min-height:42px;border:1px solid var(--line);background:var(--paper);color:var(--fg);border-radius:999px;padding:0 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer} .sgrow .ic{margin-right:5px}
 .shtabs{margin-bottom:8px} .shtabs .fchip{font-size:14px;font-weight:600;min-height:40px;padding:0 13px} .shtabs .fchip.on{background:var(--fg);border-color:var(--fg);color:var(--paper)}
 .sst{margin:0 0 16px} .sst>h3{margin:0;padding:6px 2px;font-size:16px;border-bottom:1.5px solid var(--fg);display:flex;align-items:center;gap:6px} .sst>h3 small{font-size:13px;color:var(--muted);font-weight:600} .sst.bought{opacity:.7}
-.sgp{display:grid;grid-template-columns:56px minmax(0,1fr);border-bottom:1px solid var(--line)} .sgp.one{grid-template-columns:minmax(0,1fr)} .sgp>h4{margin:0;padding:7px 2px 0;font-size:11.5px;line-height:1.25;font-weight:600;color:var(--muted);text-align:center} .sgp>h4 span{display:block;font-size:18px;line-height:1.3} .over{background:color-mix(in srgb,var(--accent) 14%,var(--paper));box-shadow:0 0 0 2px var(--accent);border-radius:10px}
+.sgp{display:grid;grid-template-columns:56px minmax(0,1fr);border-bottom:1px solid var(--line)} .sgp.one{grid-template-columns:minmax(0,1fr)} .sgp>h4{margin:0;padding:13px 2px 0;font-size:11.5px;line-height:1.25;font-weight:600;color:var(--muted);text-align:center} .sgp .ic{display:inline-block;width:26px;margin-right:7px;text-align:center;font-size:19px;line-height:1;vertical-align:-2px} .ic.dim{opacity:.35;filter:grayscale(1)} .item.done .ic{opacity:.45} .over{background:color-mix(in srgb,var(--accent) 14%,var(--paper));box-shadow:0 0 0 2px var(--accent);border-radius:10px}
 .sgp .item{padding:0;gap:2px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)} .sgp .item:first-child{border-top:0} .sgp .item .chk{width:27px;height:27px;margin:7px 8px 7px 4px} .sgp .item .tx{border:0;background:none;color:inherit;font:inherit;font-size:16.5px;text-align:left;min-height:42px;padding:6px 0;cursor:pointer} .sgp .item.done .tx{color:var(--muted)}
 .sgp .qty{margin-left:6px;font-size:14px;color:var(--accent);font-weight:700} .sgp .sgrab{flex:none;width:44px;height:42px;border:0;background:none;color:var(--muted);touch-action:none;cursor:grab;display:grid;place-items:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} .sgp .sgrab svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .sgp.bought{opacity:.7} .item.fresh{animation:siF 1.6s ease-out} @keyframes siF{0%{background:color-mix(in srgb,var(--accent) 26%,transparent)}100%{background:transparent}} .item.lift{opacity:.3}
@@ -4047,7 +4047,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     used.filter(k=>shopTab==="all"||shopTab===k).forEach(st=>{ const inS=left.filter(x=>storeOf(x)===st), box2=el("section","sst"), cs=SCATS.map(c=>c[0]).filter(c=>inS.some(x=>aisleOf(x.name)===c));
       if(shopTab==="all"){ const h=el("h3","",storeTx(st)); h.append(el("small","",inS.length)); box2.append(h); }
       const one=st!=="super"; (one?[""]:cs).forEach(c=>{ const g=el("div","sgp"+(one?" one":"")); g.dataset.store=st; if(c) g.dataset.cat=c;
-        if(!one){ const h=el("h4"); h.append(el("span","",aisIcon(c)),AISHORT[c]); g.append(h); }
+        if(!one){ const h=el("h4"); h.append(AISHORT[c]); g.append(h); }
         const ul=el("ul","items"); (one?inS.slice().sort((a,b)=>SCATS.findIndex(q=>q[0]===aisleOf(a.name))-SCATS.findIndex(q=>q[0]===aisleOf(b.name))||at(a,b)):inS.filter(x=>aisleOf(x.name)===c).sort(at)).forEach(x=>ul.append(shopRow(x))); g.append(ul); box2.append(g); });
       box.append(box2); });
     const done=shop.filter(s=>s.done);
@@ -4061,7 +4061,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   function shopRow(s){
     const li=el("li","item"+(s.done?" done":"")); const c=el("button","chk"+(s.done?" on":""),s.done?"✓":""); c.type="button"; c.setAttribute("aria-label",(s.done?"カゴから戻す：":"カゴに入れた：")+s.name);
     c.addEventListener("click",async()=>{c.disabled=true;try{await db.collection("shopping").doc(s.id).update({done:!s.done})}catch(e){status("更新できませんでした。",true)}c.disabled=false});
-    const tx=el("button","tx",s.name); tx.type="button"; tx.setAttribute("aria-label",s.name+"を直す・売り場を変える"); if(s.qty) tx.append(el("span","qty","×"+s.qty)); if(s.note) tx.append(el("span","sb",s.note)); tx.addEventListener("click",()=>openSi(s));
+    const tx=el("button","tx"); tx.append(iconEl(s.name),el("span","nm",s.name)); tx.type="button"; tx.setAttribute("aria-label",s.name+"を直す・売り場を変える"); if(s.qty) tx.append(el("span","qty","×"+s.qty)); if(s.note) tx.append(el("span","sb",s.note)); tx.addEventListener("click",()=>openSi(s));
     li.append(c,tx); if(s.name===siFresh&&!s.done) li.classList.add("fresh");
     if(!s.done){ const h=el("button","sgrab"); h.type="button"; h.tabIndex=-1; h.setAttribute("aria-hidden","true"); h.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></svg>'; h.addEventListener("pointerdown",ev=>grabSi(ev,s,li,h)); li.append(h); }
     return li;
@@ -4073,7 +4073,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     let L=stItems().filter(x=>!have.has(x.n));
     if(q){ const hit=x=>{ const n=kana(x.n); return n===q?0:n.startsWith(q)?1:n.includes(q)?2:9; }; L=L.filter(x=>hit(x)<9).sort((a,b)=>hit(a)-hit(b)||(b.k||0)-(a.k||0)).slice(0,8); }
     else L=L.filter(x=>x.k>=2).sort((a,b)=>(stSoon(b)&&b.k>=3)-(stSoon(a)&&a.k>=3)||(b.k||0)-(a.k||0)).slice(0,14);
-    box.classList.toggle("wrap",!!q); box.replaceChildren(...L.map(x=>{ const b=el("button","",x.n); b.type="button"; b.setAttribute("aria-label",x.n+"を入れる");
+    box.classList.toggle("wrap",!!q); box.replaceChildren(...L.map(x=>{ const b=el("button"); b.append(iconEl(x.n),x.n); b.type="button"; b.setAttribute("aria-label",x.n+"を入れる");
       b.addEventListener("pointerdown",e=>{ if(document.activeElement===$("shopInput")) e.preventDefault(); });   // キーボードを閉じずに続けて入れられる
       b.addEventListener("click",()=>{ $("shopInput").value=v.includes("、")||/[,，]/.test(v)?v.replace(/[^、,，]*$/,""):""; addShop(x.n); renderSug(); }); return b; }));
     box.hidden=!L.length; { const n=splitQty(last).name, st=q?guessStore(n):"other"; $("shopHint").textContent=st==="other"?"":"→ "+STORE[st][2]+(st==="super"?"・"+catText(aisleOf(n)):"")+" に入ります"; } }
@@ -4089,6 +4089,19 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     const roll=setInterval(()=>{ if(py<90) scrollBy(0,-9); },16);
     const fin=ok=>{ clearInterval(roll); h.removeEventListener("pointermove",place); h.removeEventListener("pointerup",up); h.removeEventListener("pointercancel",no); g.remove(); tray.hidden=true; li.classList.remove("lift"); if(over) over.classList.remove("over"); siDrag=false; const t=ok&&over?over.dataset:null; renderShop(); if(t&&t.store) moveSi(x,t.store,t.cat); }, up=()=>fin(true), no=()=>fin(false);
     h.addEventListener("pointermove",place); h.addEventListener("pointerup",up); h.addEventListener("pointercancel",no); place(ev); }
+  /* 品名につける小さな絵。上から順に見て、最初に合ったもの。無ければ売り場の絵をうすく */
+  const ITEM_ICONS=[["🧴",/シャンプー|リンス|コンディショナー|ボディソープ|ハンドソープ|キュレル|保湿|日焼け止め|クレンジング|化粧水|乳液|クリーム(?!シチュー|チーズ|パン)|柔軟剤|洗剤|ハイター|カビキラー|ブルーレット|漂白/],["🧃",/ジュース|りんご酢/],["🥛",/牛乳|豆乳|ミルク(?!ティー)|飲むヨーグルト|ちちあす/],["🍦",/アイス(?!コーヒー|ティー)|シャーベット/],["🍨",/ヨーグルト/],["🧀",/チーズ/],["🧈",/バター|マーガリン/],["🥚",/たまご|卵|玉子/],
+    ["🍛",/カレー/],["🍲",/シチュー|鍋|スープ|だし|の素|味噌|みそ/],["🌶️",/キムチ|唐辛子|ラー油|豆板醤/],["🧂",/塩(?!パン)|砂糖|こしょう|胡椒|スパイス/],["🍅",/トマト|ケチャップ/],["🍶",/醤油|しょうゆ|みりん|料理酒|日本酒|酢|ポン酢|めんつゆ/],["🫒",/オリーブ|油/],["🍯",/はちみつ|ジャム/],["🥣",/ソース|マヨネーズ|ドレッシング|フレーク|シリアル|グラノーラ|オートミール/],
+    ["🍙",/おにぎり|のり$|海苔/],["🍚",/米|ごはん|ご飯/],["🍞",/パン(?!ダ|粉|ツ|プ)/],["🍝",/パスタ|スパゲ|マカロニ/],["🍜",/うどん|そば|ラーメン|麺|そうめん/],["🌾",/小麦粉|片栗粉|パン粉|薄力粉|粉$/],["🍕",/ピザ/],["🥟",/餃子|ぎょうざ|シュウマイ/],["🍟",/ポテト|コロッケ|フライ/],["🍡",/もち|餅|団子/],
+    ["🍗",/鶏|とり|チキン|ささみ|から揚げ|唐揚げ/],["🥓",/ベーコン|ハム/],["🌭",/ソーセージ|ウインナー/],["🥩",/肉|ステーキ|ミンチ|ハンバーグ/],["🍤",/えび|エビ|海老/],["🦀",/かに|カニ/],["🦑",/いか$|イカ|たこ|タコ/],["🐟",/魚|鮭|さけ|さば|サバ|まぐろ|ツナ|ぶり|たら|あじ|いわし|しらす|刺身/],["🍢",/ちくわ|かまぼこ|おでん/],["🫘",/納豆|豆腐|厚揚げ|油揚げ/],
+    ["🥒",/きゅうり|キュウリ|オクラ|ズッキーニ/],["🥦",/ブロッコリー/],["🥕",/にんじん|人参/],["🧅",/玉ねぎ|玉葱|ねぎ|ネギ|長ネギ/],["🥔",/じゃがいも|里芋|長芋/],["🍠",/さつまいも|焼き芋/],["🍆",/なす|ナス/],["🫑",/ピーマン|パプリカ/],["🌽",/コーン|とうもろこし/],["🫛",/枝豆|いんげん/],["🍄",/きのこ|しめじ|えのき|しいたけ|まいたけ|エリンギ/],["🧄",/にんにく/],["🎃",/かぼちゃ/],["🥬",/白菜|キャベツ|レタス|ほうれん草|小松菜|水菜|大根|もやし|菜|サラダ|野菜/],
+    ["🍌",/バナナ/],["🍎",/りんご|リンゴ/],["🍊",/みかん|オレンジ|柿/],["🍓",/いちご|イチゴ/],["🫐",/ブルーベリー/],["🍇",/ぶどう|マスカット/],["🍋",/レモン/],["🥝",/キウイ/],["🍑",/桃/],["🍉",/すいか|スイカ/],["🍍",/パイナップル/],["🥑",/アボカド/],
+    ["☕",/コーヒー|カフェ/],["🍵",/茶|ティー/],["🍺",/ビール/],["🍷",/ワイン/],["🫧",/炭酸|食洗機/],["💧",/^水$|天然水|ミネラルウォーター/],["🍫",/チョコ/],["🍮",/プリン|ゼリー/],["🍰",/ケーキ/],["🍪",/クッキー|ビスケット|お菓子|おやつ|せんべい|スナック/],["🍬",/飴|グミ|ガム|ラムネ/],
+    ["🧻",/トイレットペーパー|ティッシュ|キッチンペーパー|ウェット|おしりふき/],["🎞️",/ラップ|ホイル|ラミネート/],["🪥",/歯ブラシ|歯磨き|歯みがき/],["🧼",/石けん|石鹸|せっけん/],["🧽",/スポンジ/],["🗑️",/ゴミ袋|ごみ袋|ポリ袋|排水溝/],["💊",/薬|サプリ|ビタミン|湿布/],["😷",/マスク/],["🩹",/絆創膏/],["🔋",/電池/],["💡",/電球/],["🪒",/カミソリ/],["👶",/おむつ|オムツ|哺乳|離乳/],
+    ["🧥",/かっぱ|カッパ|レインコート|上着|コート/],["🌂",/傘/],["🪝",/ハンガー|フック/],["🎄",/クリスマス|ツリー/],["🤳",/セルカ|自撮り/],["🔌",/充電|ケーブル|コンセント/],["👟",/靴|スニーカー|上履き/],["🧦",/靴下/],["👕",/服|シャツ|パジャマ|肌着/],["📦",/収納|ケース|ボックス|入れ$/],["🏷️",/シール|ラベル/],["✏️",/ペン$|えんぴつ|鉛筆|クレヨン|ノート/],["💐",/花/],["🎁",/プレゼント|お土産|ラッピング/],["📖",/絵本|本$/],["🧸",/おもちゃ|ぬいぐるみ/]];
+  const PRE_ICONS=[["🪥",/歯/],["🍳",/フライパン|鍋つかみ/],["🩲",/パンツ/],["📄",/ラミネート/],["🧻",/ラップ|ホイル/],["🧃",/トマトジュース/],["🧼",/靴用|靴洗/],["🧦",/靴下/],["🥔",/ポテトサラダ/],["🍿",/ポテチ|ポテトチップ|ポップコーン/],["🧻",/花粉ティッシュ/],["🥛",/飲むヨーグルト/],["🍜",/焼きそば/],["🧴",/ゆづシャンプー|ゆづボディソープ/]];
+  const itemIcon=n=>{ const t=String(n||"").normalize("NFKC"); const h=PRE_ICONS.concat(ITEM_ICONS).find(x=>x[1].test(t)); return h?h[0]:""; };
+  function iconEl(n){ const i=itemIcon(n), e=el("span","ic"+(i?"":" dim"),i||(aisleOf(n)==="other"?"🏷️":aisIcon(aisleOf(n)))); e.setAttribute("aria-hidden","true"); return e; }
   function openSi(x){ siCur=x; $("siName").value=x.name; $("siQty").value=x.qty||""; siTo={st:storeOf(x),c:aisleOf(x.name)}; paintSi(); $("siScrim").hidden=false; }
   let siTo=null;
   function paintSi(){ const mk=(id,L,key)=>$(id).replaceChildren(...L.map(([k,t])=>{ const on=siTo[key]===k, b=el("button",on?"on":"",t); b.type="button"; b.setAttribute("aria-pressed",on?"true":"false"); b.addEventListener("click",()=>{ siTo[key]=k; paintSi(); }); return b; }));
