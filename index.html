@@ -790,18 +790,6 @@ a.btn{text-decoration:none;display:inline-block}
 
 /* lists: this week board + wish notebook */
 .lseg{margin-top:12px}
-.weekboard{padding:12px 12px 10px}
-.wbdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.wbd{min-height:64px;border-radius:12px;background:var(--sunk);padding:4px 3px;display:flex;flex-direction:column;gap:3px;min-width:0}
-.wbd.today{box-shadow:inset 0 0 0 1.5px var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--paper))}
-.wbd.past{opacity:.55}
-.wbd .h{font-size:10.5px;font-weight:700;color:var(--muted);text-align:center}
-.wbd .h b{display:block;font-family:var(--f-num);font-size:13px;color:var(--fg)}
-.wbd.sun .h,.wbd.sun .h b{color:var(--hot)}.wbd.sat .h,.wbd.sat .h b{color:var(--cold)}
-.wbt{font-size:10px;line-height:1.25;background:var(--paper);border-radius:6px;padding:2px 3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-all;border:0;text-align:left;color:var(--fg)}
-.wbt.done{text-decoration:line-through;color:var(--muted)}
-.wbnote{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
-.wbnote h4{margin:0 0 4px;font-size:12px;color:var(--muted);font-weight:700}
 .wbli{display:flex;align-items:center;gap:10px;padding:6px 0}
 .wbli .tx{flex:1;min-width:0;font-size:14px}
 .wbli.done .tx{text-decoration:line-through;color:var(--muted)}
@@ -1856,7 +1844,7 @@ html.isMama{--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
 .app-shop #stEdit,.app-shop #shopStaples{display:none}
 .app-shop #shopAisles .item{min-height:48px} .app-shop #shopAisles .chk{width:32px;height:32px;flex:none} .app-shop #shopAisles .tx{font-size:18px} .app-shop #shopAisles .stb{display:none}
 .shopnew{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin:6px 0 12px;font-size:14px} .shopnew>*{min-height:44px;display:inline-flex;align-items:center;color:var(--muted);text-decoration:none} .app-shop .shopnew{display:none}
-body:has(#pane-shop:not([hidden])) .fab{display:none!important}
+body:has(:is(#pane-shop,#pane-todo):not([hidden])) .fab{display:none!important}
 #shopForm input{min-height:50px;font-size:17px} .sghint{min-height:20px;margin:4px 2px 0;font-size:13px;color:var(--muted)}
 .sghint:empty{min-height:0;margin-top:8px} .sgrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:2px -16px 14px;padding:2px 16px} .sgrow::-webkit-scrollbar{display:none} .sgrow.wrap{flex-wrap:wrap;overflow:visible}
 .sgrow button{flex:none;min-height:42px;border:1px solid var(--line);background:var(--paper);color:var(--fg);border-radius:999px;padding:0 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer} .sgrow .ic{margin-right:5px}
@@ -1870,6 +1858,19 @@ body:has(#pane-shop:not([hidden])) .fab{display:none!important}
 .sitray{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:8px 12px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px} .sitray p{grid-column:1/-1;margin:4px 0 0;font-size:13px;font-weight:600;color:var(--muted)} .sitray[hidden]{display:none} .sitray span{min-height:44px;display:flex;align-items:center;padding:0 8px;border:1px solid var(--line);border-radius:12px;font-size:13.5px;font-weight:600} .sitray .now{color:var(--muted);border-style:dashed} .sitray .over{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .sirow{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px} .sil{margin:16px 0 8px;font-size:13px;color:var(--muted)} .sicats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px} .sicats button{min-height:44px;border:1px solid var(--line);background:var(--paper);color:var(--fg);border-radius:12px;font:inherit;font-size:13.5px;font-weight:600;text-align:left;padding:0 8px} .sicats button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)} .sibtn{display:flex;justify-content:space-between;margin-top:18px}
 @media (prefers-reduced-motion:reduce){.item.fresh{animation:none}}
+/* settings: one labelled button, top right of every screen */
+.gear{width:auto;min-width:0;height:44px;padding:0 4px 0 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;background:none;box-shadow:none;color:var(--fg);font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
+.mhead h2{font-size:24px} .tdbar{display:flex;align-items:center;justify-content:space-between;padding-top:18px;font-size:14px;color:var(--muted)} .tdbar[hidden]{display:none} #tdTop{padding-top:0}
+.setfold>summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:600;cursor:pointer;list-style:none;border-bottom:1px solid var(--line)} .setfold>summary::-webkit-details-marker{display:none} .setfold>summary::after{content:"›";color:var(--muted);transition:transform .15s} .setfold[open]>summary::after{transform:rotate(90deg)} .setfold>.card{margin-top:12px}
+/* todo: one input line, then the list */
+#todoForm{margin-top:12px} #todoInput{min-height:50px;font-size:16px} #todoOpts{margin-top:8px} #todoOpts[hidden]{display:none} #todoDue{margin-top:8px}
+#todoWhen{gap:6px;flex-wrap:nowrap} #todoWhen label{flex:1 0 auto;justify-content:center;min-height:44px;padding:0 8px;font-size:14px}
+.tdg{margin-top:24px} .tdg h3{margin:0;padding:0 0 6px;font-size:14px;font-weight:600;color:var(--muted)} .tdg.now h3{font-size:18px;font-weight:700;color:var(--fg)} .tdg .num,.tdfold .num{font-size:14px;font-weight:400;color:var(--muted);margin-left:4px}
+#pane-todo .item{padding:0;gap:0;min-height:48px;border-top:1px solid var(--line)} #pane-todo .item .chk{width:24px;height:24px;margin:0 12px 0 2px;position:relative} #pane-todo .item .chk::after{content:"";position:absolute;inset:-12px}
+#pane-todo .item .tx{border:0;background:none;color:inherit;font:inherit;font-size:16px;text-align:left;min-height:48px;padding:8px 0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;line-height:1.45} #pane-todo .item.done .tx{color:var(--muted)}
+#pane-todo .item .sb{font-size:14px;line-height:1.4;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #pane-todo .item .dd{flex:none;margin-left:10px;font-size:14px;color:var(--muted)} #pane-todo .item .dd.late{color:var(--danger)} #pane-todo .lk{flex:none;margin-left:8px;font-size:12px;opacity:.45}
+.tdmore{width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:600;text-align:left;padding:0 2px 0 38px;cursor:pointer}
+.tdfold{margin-top:24px} .tdfold>summary{min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer} .tdfold+.tdfold,#todoDoneBox{margin-top:0} #todoEmpty{margin-top:24px} .phbtn[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1884,7 +1885,7 @@ body:has(#pane-shop:not([hidden])) .fab{display:none!important}
       <div class="brand"><b>わが家のこよみ</b></div>
       <div class="fam" aria-label="家族">
         <span class="pp p-papa" title="パパ">パ</span><span class="pp p-mama" title="ママ">マ</span><span class="pp p-yuzu" title="ゆづ">ゆ</span>
-      </div><button type="button" class="gear" data-more aria-label="その他・設定"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      </div><button type="button" class="gear" data-more><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>設定</button>
     </div>
     <div class="datebig">
       <span class="d num" id="hD"></span>
@@ -1948,6 +1949,7 @@ body:has(#pane-shop:not([hidden])) .fab{display:none!important}
     <button class="tbtn" id="goToday" type="button">今日</button>
     <button class="ibtn" id="prevM" type="button" aria-label="前の月">‹</button>
     <button class="ibtn" id="nextM" type="button" aria-label="次へ">›</button>
+    <button type="button" class="gear" data-more><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>設定</button>
   </div>
   <div class="layrow"><div class="layer" role="group" aria-label="カレンダーに出すもの"><button type="button" id="lyPlan" aria-pressed="true">予定</button><button type="button" id="lyPhoto" aria-pressed="false">思い出</button></div><button type="button" class="lyplay" id="lyMovie" hidden>▶ この月をムービーで</button></div>
   <div class="sec calwrap" id="calMonth">
@@ -1985,32 +1987,20 @@ body:has(#pane-shop:not([hidden])) .fab{display:none!important}
 
 <!-- ================= TODO ================= -->
 <section id="pane-todo" role="tabpanel" aria-labelledby="tab-todo" hidden>
-  <div class="mhead"><h2>やること</h2><button type="button" class="gear" data-more aria-label="その他・設定"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+  <div class="mhead"><h2>やること</h2><button type="button" class="gear" data-more><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>設定</button></div>
   <div id="pgTodo">
-    <div class="sec" style="margin-top:14px">
-      <div class="card">
-        <form id="todoForm" autocomplete="off" style="display:grid;grid-template-columns:1fr auto;gap:8px">
-          <input style="grid-column:1/-1" type="text" id="todoInput" placeholder="やること（例：申込用紙を提出）" aria-label="やること" required>
-          <div class="whenpick" id="todoWhen" role="radiogroup" aria-label="期限" style="grid-column:1/-1"></div>
-          <input type="date" id="todoDue" aria-label="期限の日にち" hidden>
-          <button class="btn" type="submit" style="grid-column:2">追加</button>
-        </form>
-      </div>
-    </div>
-    <div class="sec">
-      <div class="sech"><div><div class="eyebrow">This week</div><h2>今週のやること</h2></div><span class="sub" id="twRange"></span></div>
-      <div class="card weekboard" id="weekBoard"></div>
-    </div>
-    <div class="sec">
-      <div class="card"><div id="todoGroups"></div><p class="empty" id="todoEmpty">やることはありません。</p></div>
-      <details class="card" id="todoDoneBox" hidden><summary>終わったもの（<span class="num" id="todoDoneN">0</span>）</summary><ul class="items" id="todoDone"></ul></details>
-    </div>
+    <form id="todoForm" autocomplete="off">
+      <div class="addrow"><input type="text" id="todoInput" placeholder="やることを書く" aria-label="やること" enterkeyhint="done" maxlength="120" required><button class="btn" type="submit">追加</button></div>
+      <div id="todoOpts" hidden><div class="whenpick" id="todoWhen" role="radiogroup" aria-label="いつまで"></div><input type="date" id="todoDue" aria-label="期限の日にち" hidden></div>
+    </form>
+    <p class="empty" id="todoEmpty">やることはありません。</p><div id="todoGroups"></div>
+    <details class="tdfold" id="todoDoneBox" hidden><summary>終わったもの <span class="num" id="todoDoneN">0</span></summary><ul class="items" id="todoDone"></ul></details>
   </div>
 </section>
 
 <!-- ================= WISH ================= -->
 <section id="pane-wish" role="tabpanel" aria-labelledby="tab-wish" hidden>
-  <div class="mhead"><h2>やりたいこと</h2><button type="button" class="gear" data-more aria-label="その他・設定"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+  <div class="mhead"><h2>やりたいこと</h2><button type="button" class="gear" data-more><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>設定</button></div>
   <div id="pgWish">
     <div class="sec" style="margin-top:14px">
       <p class="wlead">「今年こんなことしたいね」を家族でためておくノートです。予定があいている日に、カレンダーがそっと提案します。</p>
@@ -2036,7 +2026,7 @@ body:has(#pane-shop:not([hidden])) .fab{display:none!important}
 
 <!-- ================= SHOP ================= -->
 <section id="pane-shop" role="tabpanel" aria-labelledby="tab-shop" hidden>
-  <div class="mhead"><h2>買い物</h2><button class="tbtn" id="shopShare" type="button">LINEで送る</button><button type="button" class="gear" data-more aria-label="その他・設定"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+  <div class="mhead"><h2>買い物</h2><button class="tbtn" id="shopShare" type="button">LINEで送る</button><button type="button" class="gear" data-more><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>設定</button></div>
   <div class="sec" id="shopSec" style="margin-top:12px">
     <form class="addrow" id="shopForm" autocomplete="off">
       <input type="text" id="shopInput" placeholder="買うものを書く" aria-label="買うもの" enterkeyhint="done" required>
@@ -2058,7 +2048,7 @@ body:has(#pane-shop:not([hidden])) .fab{display:none!important}
 <section id="pane-me" role="tabpanel" hidden>
   <div class="nwhead"><span class="ic">📰</span><h2>けさのニュース</h2><a href="./?space=me" class="nwback">📓 ノートへ</a></div>
   <div class="spsw" role="group" aria-label="家族とノートの切り替え"><button type="button" id="meBack">👨‍👩‍👧 家族</button><button type="button" aria-pressed="true" id="meSwMe">📓 パパ</button></div>
-  <div class="mhead"><h2 id="meTitle">パパのノート</h2></div>
+  <div class="mhead"><h2 id="meTitle">パパのノート</h2><button type="button" class="gear" data-more><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>設定</button></div>
   <p class="menote">🔒 ここはパパだけのページです。ママのスマホには出ません。</p>
   <div class="metabs" id="meTabs" role="group" aria-label="ノートの切り替え">
     <button type="button" data-t="dash" aria-pressed="false"><span class="mti">🗺</span>全体図</button>
@@ -2120,6 +2110,7 @@ body:has(#pane-shop:not([hidden])) .fab{display:none!important}
     <button type="button" class="dbmoneybtn" id="dbMoneyBtn"><span>💰 お金</span><small id="dbMoneySub">🔒 タップで表示</small></button>
     <div class="card" id="dbMoney" hidden></div>
   </div>
+  <div class="tdbar" data-mtab="today"><span id="tdDow"></span><button type="button" class="gear" data-more><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>設定</button></div>
   <div class="tdtop" id="tdTop" data-mtab="today"></div>
   <div class="tdseg" id="tdSeg" data-mtab="today" role="group" aria-label="時間帯"><button type="button" data-tp="m">朝</button><button type="button" data-tp="d">日中</button><button type="button" data-tp="n">夜</button></div>
   <div class="medash" id="meDash" data-mtab="today"></div>
@@ -2248,9 +2239,9 @@ body:has(#pane-shop:not([hidden])) .fab{display:none!important}
 
 <div class="mrbig" id="mrBig" hidden><img alt="書類の写真"><button type="button" class="tbtn" id="mrBigX">閉じる</button></div>
 <div class="scrim" id="mrScrim" hidden>
-  <div class="sheet" id="mrSheet" role="dialog" aria-modal="true" aria-labelledby="mrTitle">
+  <div class="sheet" id="mrSheet" role="dialog" aria-modal="true" aria-labelledby="mrHead">
     <div class="grab"></div>
-    <div class="shh"><h3 id="mrTitle"></h3><button type="button" class="lnk" id="mrClose" style="font-size:14px">閉じる</button></div>
+    <div class="shh"><h3 id="mrHead"></h3><button type="button" class="lnk" id="mrClose" style="font-size:14px">閉じる</button></div>
     <div id="mrBody" class="mrbody"></div>
     <div class="mract"><button type="button" class="btn sm ghost" id="mrEdit">✏️ 編集</button></div>
   </div>
@@ -2350,16 +2341,35 @@ body:has(#pane-shop:not([hidden])) .fab{display:none!important}
 
 <!-- ================= MORE ================= -->
 <section id="pane-more" role="tabpanel" aria-labelledby="tab-more" hidden>
-  <div class="mhead"><button type="button" class="tbtn" id="moreBack">‹ もどる</button><h2>その他・設定</h2></div>
-  <div class="sec" style="margin-top:12px">
-    <div class="card golist"><button type="button" class="btn ghost" id="goPlace">🏥 病院・よく行くところ ›</button><button type="button" class="btn ghost" id="goPrint">📄 園のプリント ›</button><a class="btn ghost" id="goBaby" href="baby.html" style="text-decoration:none" hidden>👶 出産・入園の準備リスト ›</a></div>
+  <div class="mhead"><button type="button" class="tbtn" id="moreBack">‹ もどる</button><h2>設定</h2></div>
+  <div class="sec">
+    <div class="sech"><h2>通知とログイン</h2><span class="sub" id="whoami"></span></div>
+    <div class="card set">
+      <div class="row2"><span>このスマホへの通知</span><button class="btn sm" type="button" id="pushBtn">通知をオンにする</button></div>
+      <small id="pushNote"></small>
+      <div id="pwBox" hidden style="border-top:1px solid var(--line);padding-top:10px">
+        <div class="row2"><span id="pwLabel">パパだけのパスワード</span><span class="sub" id="pwState"></span></div>
+        <details class="setfold"><summary>パスワードを決める・変える</summary><small id="pwNote">決めると、「パパ」でログインするときはこのパスワードが必要になります。家族の合言葉ではパパとして入れなくなるので、パパのノートと🔒の予定を守れます。</small>
+        <form id="pwForm" autocomplete="off" style="display:grid;gap:8px;margin-top:8px">
+          <input type="password" autocapitalize="off" autocorrect="off" spellcheck="false" id="pwCur" placeholder="いまの合言葉" autocomplete="current-password" aria-label="いまの合言葉・パスワード" required>
+          <input type="password" autocapitalize="off" autocorrect="off" spellcheck="false" id="pwNew" placeholder="新しいパスワード（6文字以上）" autocomplete="new-password" minlength="6" aria-label="新しいパスワード" required>
+          <input type="password" autocapitalize="off" autocorrect="off" spellcheck="false" id="pwNew2" placeholder="もう一度" autocomplete="new-password" minlength="6" aria-label="新しいパスワード（確認）" required>
+          <button type="button" class="pwshow" data-for="pwCur,pwNew,pwNew2">あ 日本語で入力する（文字を表示）</button>
+          <button class="btn sm" type="submit" id="pwSave" style="justify-self:end">パスワードを決める</button>
+        </form></details>
+      </div>
+      <div class="row2" style="border-top:1px solid var(--line);padding-top:10px"><span>ログアウト</span><button class="btn ghost sm" type="button" id="logoutBtn">このスマホからログアウト</button></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sech"><h2>ひらく</h2></div>
+    <div class="card golist"><button type="button" class="btn ghost" id="goPlace">🏥 病院・よく行くところ ›</button><button type="button" class="btn ghost" id="goPrint">📄 園のプリント ›</button><a class="btn ghost" id="goBaby" href="baby.html" style="text-decoration:none" hidden>👶 出産・入園の準備リスト ›</a><button type="button" class="btn ghost" id="toWish">⭐ やりたいこと ›</button></div>
   </div>
   <div class="sec">
     <div class="sech"><h2>ホームに出すもの</h2><span class="sub">このスマホだけ</span></div>
     <div class="card set" id="homePick"></div>
   </div>
-  <div class="sec">
-    <div class="sech"><h2>ホーム画面のウィジェット</h2><span class="sub">月・週・今日のタイムライン</span></div>
+  <details class="sec setfold"><summary>ホーム画面のウィジェット</summary>
     <div class="card set">
       <ol class="steps">
         <li>無料アプリ <a href="https://apps.apple.com/jp/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable</a> を入れる</li>
@@ -2373,9 +2383,8 @@ body:has(#pane-shop:not([hidden])) .fab{display:none!important}
       <div class="row2" style="margin-top:8px"><span>ウィジェット用のコード</span><button class="btn sm" type="button" id="wgBtn">コードをコピー</button></div>
       <small class="phnote" id="wgNote">コードには家族専用のリンクが入っています。家族以外には渡さないでください。コピーし直すと、このスマホで前にコピーしたコードは使えなくなります。</small>
     </div>
-  </div>
-  <div class="sec">
-    <div class="sech"><h2>カレンダーアプリに表示</h2></div>
+  </details>
+  <details class="sec setfold"><summary>カレンダーアプリに表示</summary>
     <div class="card set">
       <p class="phnote" style="margin:0 0 10px">iPhoneのカレンダー（ロック画面・ウィジェット）に家族の予定を出せます。1時間ごとに自動で更新されます。</p>
       <div class="row2"><span>iPhoneのカレンダーに追加</span><button class="btn sm" type="button" id="icsBtn">リンクを作る</button></div>
@@ -2385,33 +2394,10 @@ body:has(#pane-shop:not([hidden])) .fab{display:none!important}
         <small class="phnote">このリンクを知っている人は予定を見られます。家族以外に送らないでください。作り直すと、このスマホで前に作ったリンクは使えなくなります。</small>
       </div>
     </div>
-  </div>
+  </details>
   <div class="sec">
     <div class="sech"><h2>ゴミの日</h2></div>
     <div class="card"><ul class="rules" id="garbRules"></ul><p class="empty" id="garbEmpty">ゴミ出しカレンダーの写真をClaudeに送ると登録されます。</p></div>
-  </div>
-  <div class="sec">
-    <div class="sech"><h2>やりたいこと</h2></div>
-    <div class="card"><button type="button" class="btn ghost" id="toWish" style="width:100%">やりたいことを開く ›</button></div>
-  </div>
-  <div class="sec">
-    <div class="sech"><h2>このスマホの設定</h2><span class="sub" id="whoami"></span></div>
-    <div class="card set">
-      <div class="row2"><span>家族が予定を追加・変更したときの通知</span><button class="btn sm" type="button" id="pushBtn">通知をオンにする</button></div>
-      <small id="pushNote"></small>
-      <div id="pwBox" hidden style="border-top:1px solid var(--line);padding-top:10px">
-        <div class="row2"><span id="pwLabel">パパだけのパスワード</span><span class="sub" id="pwState"></span></div>
-        <small id="pwNote">決めると、「パパ」でログインするときはこのパスワードが必要になります。家族の合言葉ではパパとして入れなくなるので、パパのノートと🔒の予定を守れます。</small>
-        <form id="pwForm" autocomplete="off" style="display:grid;gap:8px;margin-top:8px">
-          <input type="password" autocapitalize="off" autocorrect="off" spellcheck="false" id="pwCur" placeholder="いまの合言葉" autocomplete="current-password" aria-label="いまの合言葉・パスワード" required>
-          <input type="password" autocapitalize="off" autocorrect="off" spellcheck="false" id="pwNew" placeholder="新しいパスワード（6文字以上）" autocomplete="new-password" minlength="6" aria-label="新しいパスワード" required>
-          <input type="password" autocapitalize="off" autocorrect="off" spellcheck="false" id="pwNew2" placeholder="もう一度" autocomplete="new-password" minlength="6" aria-label="新しいパスワード（確認）" required>
-          <button type="button" class="pwshow" data-for="pwCur,pwNew,pwNew2">あ 日本語で入力する（文字を表示）</button>
-          <button class="btn sm" type="submit" id="pwSave" style="justify-self:end">パスワードを決める</button>
-        </form>
-      </div>
-      <div class="row2" style="border-top:1px solid var(--line);padding-top:10px"><span>ログアウト</span><button class="btn ghost sm" type="button" id="logoutBtn">このスマホからログアウト</button></div>
-    </div>
   </div>
 </section>
 
@@ -2468,7 +2454,7 @@ body:has(#pane-shop:not([hidden])) .fab{display:none!important}
       <label class="f fold" id="remindWrap" hidden>通知<select id="evRemind"><option value="">30分前（おすすめ）</option><option value="10">10分前</option><option value="60">1時間前</option><option value="120">2時間前</option><option value="none">通知しない</option></select></label>
       <div class="row fold"><label class="f">くりかえし<select id="evRepeat"><option value="">しない</option><option value="weekly">毎週おなじ曜日</option></select></label><label class="f" id="untilWrap" hidden>いつまで<input type="date" id="evUntil"></label></div>
     </div>
-    <div id="todoOnly" hidden><label class="f">締め切り<input type="date" id="tdDue"></label></div>
+    <div id="todoOnly" hidden><label class="f">締め切り<input type="date" id="evDue"></label></div>
     <button type="button" id="evMore">＋ くわしく入れる（だれの・持ち物・くりかえし）</button>
     <div class="fold" style="font-size:12px;color:var(--muted);font-weight:700">だれの？</div>
     <div class="whopick fold">
@@ -3209,7 +3195,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   function openSheet(kind,x,prefill){
     lastFocus=document.activeElement;
     $("evForm").reset(); editing=x&&x.id?{kind,id:x.id}:null; setFormMode(kind||"ev");
-    const base=curSel(); $("evDate").value=base; $("tdDue").value=base;
+    const base=curSel(); $("evDate").value=base; $("evDue").value=base; $("phOpen").hidden=!!(x&&x.id);
     $("evSubmit").textContent=editing?"保存する":"追加する";
     if(x){
       $("evTitle").value=String(x.title||"").replace(/^🔒/,""); $("evMemo").value=x.memo||x.note||"";
@@ -3217,14 +3203,15 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       $("w-family").checked = x.id ? isFam(x) : (x.who||[]).includes("family");
       setCat(x.cat||"");
       if(kind==="ev"&&x.id){$("evDate").value=x.date;$("evTime").value=x.time||"";$("evEnd").value=x.end||"";$("evSpan").checked=isSpan(x);$("evEndDate").value=x.endDate||"";$("evRepeat").value=x.repeat==="weekly"?"weekly":"";$("evRemind").value=["10","60","120","none"].includes(x.remind)?x.remind:"";$("evUntil").value=x.until||""}
-      if(kind==="todo"&&x.id){$("tdDue").value=x.due||""}
+      if(kind==="todo"&&x.id){$("evDue").value=x.due||""}
     }
     if(!x) setCat("");
     $("evPrivate").checked=x&&x.id?!!x._private:!!window.__meDefault; $("pvtWrap").hidden=(window.__koyomiMe&&window.__koyomiMe())==="mama"&&!$("evPrivate").checked; syncPrivate();
     $("qText").value=""; $("qPrev").hidden=true; multi=[]; $("qMulti").hidden=true; $("quickBox").hidden=!!(x&&x.id); renderFavs(); renderPlPick();
     { const D=$("evDelBox"), on=!!(x&&x.id&&kind==="ev"); D.hidden=!on; D.replaceChildren(); if(on){ const k=curSel(), ref=()=>db.collection("events").doc(x.id);
       if(x.repeat==="weekly"&&occursOn(x,k)) D.append(armBtn(md(k)+"だけ消す",async()=>{ await ref().update({skip:(Array.isArray(x.skip)?x.skip:[]).concat(k)}); closeSheet(); }));
-      D.append(armBtn(x.repeat==="weekly"?"毎週分を消す":"この予定を消す",async()=>{ await ref().delete(); closeSheet(); })); } }
+      D.append(armBtn(x.repeat==="weekly"?"毎週分を消す":"この予定を消す",async()=>{ await ref().delete(); closeSheet(); })); }
+      else if(x&&x.id&&kind==="todo"){ D.hidden=false; D.append(armBtn("このやることを消す",async()=>{ await db.collection("todos").doc(x.id).delete(); closeSheet(); })); } }
     const brief=isMama()&&!(x&&x.id); $("evForm").classList.toggle("brief",brief);
     syncBits(); $("scrim").hidden=false; setTimeout(()=>(brief&&!x?$("qText"):$("evTitle")).focus(),60);
   }
@@ -3246,7 +3233,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       const span=$("evSpan").checked&&$("evEndDate").value>date, rep=$("evRepeat").value==="weekly"&&!span, t=$("evTime").value||"";
       data={_private:$("evPrivate").checked,title,date,...((!editing&&window.__wishLink)?{wishId:window.__wishLink}:{}),remind:t?$("evRemind").value:"",endDate:span?$("evEndDate").value:"",time:t,end:(t&&$("evEnd").value>t)?$("evEnd").value:"",repeat:rep?"weekly":"",until:rep?($("evUntil").value||""):"",who,cat,memo:$("evMemo").value.trim()};
       coll="events"; jump=date;
-    } else { data={_private:$("evPrivate").checked,title,due:$("tdDue").value||"",who,cat,memo:$("evMemo").value.trim()}; coll="todos"; jump=data.due||curSel(); }
+    } else { data={_private:$("evPrivate").checked,title,due:$("evDue").value||"",who,cat,memo:$("evMemo").value.trim()}; coll="todos"; jump=data.due||curSel(); const o=editing&&todos.find(t=>t.id===editing.id); if(o&&(o.due||"")!==data.due) data.span=""; }   // a new date replaces 「今週中」
     $("evSubmit").disabled=true;
     try{
       if(editing){await db.collection(coll).doc(editing.id).update(data);status("保存しました")}
@@ -3770,7 +3757,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     if(!q) return;
     if(!editing) setFormMode(q.todo||(!q.date&&!q.time&&!q.repeat)?"todo":"ev");
     $("evTitle").value=q.title||"";
-    if(q.date){ $("evDate").value=q.date; $("tdDue").value=q.date; }
+    if(q.date){ $("evDate").value=q.date; $("evDue").value=q.date; }
     if(q.time!==undefined){ $("evTime").value=q.time||""; }
     if(q.end) $("evEnd").value=q.end;
     if(q.repeat) $("evRepeat").value="weekly";
@@ -3910,15 +3897,14 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   $("plDel").addEventListener("click",async()=>{ if(!plEditing) return; try{ await db.collection("places").doc(plEditing.id).delete(); $("plScrim").hidden=true; status("消しました"); }catch(e){ status("消せませんでした。",true); } });
 
   /* ---------- todo tab ---------- */
+  // one line per item: tick on the left, tap the words to edit (the sheet has everything else)
   function todoRow(t){
-    const li=el("li","item"+(t.done?" done":"")); const tx=labelWith("tx",t,t.title);
-    const d=dueText(t); const sb=el("span","sb"); const ax=axisOf(t); if(ax) sb.append(ax.ic+" "); sb.append(el("span",d.cls,d.txt)); if((t.who||[]).length) sb.append("・"+whoText(t.who)); if(t.memo) sb.append(el("span","memob",memoOpen.has(t.id)?"📝 とじる":"📝 メモ")); tx.append(sb);
-    const ed=el("button","lnk","直す"); ed.type="button"; ed.addEventListener("click",()=>openSheet("todo",t));
-    li.append(chk(t),tx,ed,armBtn("消す",()=>db.collection("todos").doc(t.id).delete()));
-    if(!t.memo) return li;
-    tx.classList.add("tap"); tx.addEventListener("click",()=>{ memoOpen.has(t.id)?memoOpen.delete(t.id):memoOpen.add(t.id); renderTodos(); });
-    if(!memoOpen.has(t.id)) return li;
-    const fr=document.createDocumentFragment(); fr.append(li, el("li","memobox",String(t.memo))); return fr;
+    const li=el("li","item"+(t.done?" done":"")), tx=el("button","tx"); tx.type="button"; tx.append(el("span","tt",String(t.title||"").replace(/^🔒/,"")));
+    const sub=[]; if((t.who||[]).length&&!t._private&&!t.who.includes("family")) sub.push(whoText(t.who)); if(t.memo&&String(t.title||"").length<=17) sub.push(String(t.memo).split("\n")[0]); if(sub.length) tx.append(el("span","sb",sub.join("・")));
+    const n=t.due?dayDiff(todayKey,t.due):null, wk=t.span==="week"&&n>=0;
+    const when=t.done||n===null||n===0?"":wk?(n<=6?"":"来週中"):n===1?"明日":n>1&&n<=6?DOW[k2d(t.due).getDay()]+"曜":md(t.due);
+    li.append(chk(t),tx); if(when) li.append(el("span","dd"+(n<0?" late":""),when)); if(t._private&&!t.done) { const k=el("span","lk","🔒"); k.setAttribute("aria-label","自分だけ"); li.append(k); }
+    tx.addEventListener("click",()=>openSheet("todo",t)); return li;
   }
   const memoOpen=new Set();   // which todo memos are unfolded (tap the title to open/close)
   const meNow=()=>(window.__koyomiMe?window.__koyomiMe():"papa");
@@ -3935,39 +3921,32 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     f.addEventListener("submit",async ev=>{ev.preventDefault();const v=i.value.trim();if(!v||!db)return;i.value="";try{await db.collection("todos").add({title:v,due:addDays(s0,6),span:"week",who:[],memo:"",done:false,createdAt:new Date().toISOString()})}catch(e){status("追加できませんでした。",true)}});
     box.append(f);
   }
-  function renderWeekBoard(){
-    const s0=weekStart(todayKey), box=$("weekBoard"); box.replaceChildren();
-    $("twRange").textContent=md(s0)+"〜"+md(addDays(s0,6));
-    const days=el("div","wbdays");
-    for(let i=0;i<7;i++){ const k=addDays(s0,i), dw=k2d(k).getDay();
-      const d=el("div","wbd"+(k===todayKey?" today":"")+(k<todayKey?" past":"")+(dw===0?" sun":dw===6?" sat":""));
-      const h=el("div","h"); h.append(DOW[dw],el("b","",k2d(k).getDate())); d.append(h);
-      todos.filter(t=>t.due===k&&!weekly(t,s0)).forEach(t=>{const b=el("button","wbt"+(t.done?" done":""),t.title);b.type="button";b.addEventListener("click",()=>openSheet("todo",t));d.append(b)});
-      days.append(d); }
-    box.append(days);
-    const nt=el("div","wbnote"); nt.append(el("h4","","今週中に"));
-    const n=todos.filter(t=>weekly(t,s0)).length; 
-    todos.filter(t=>weekly(t,s0)).sort((a,b)=>a.done-b.done).forEach(t=>{ const r=el("div","wbli"+(t.done?" done":"")); r.append(chk(t),labelWith("tx",t,t.title)); r.querySelector(".tx").addEventListener("click",()=>openSheet("todo",t)); nt.append(r); });
-    if(!n) nt.append(el("p","empty","「今週中」で追加したものがここに並びます。"));
-    box.append(nt);
-  }
+  let lateAll=false;
   function renderTodos(){
-    renderWeekBoard();
-    const s0=weekStart(todayKey), e0=addDays(s0,6);
-    // overdue items from earlier this week also go in the list (on the board they are only a faded chip) so it matches the badge
-    const open=todos.filter(t=>!t.done&&!papaOnly(t)&&(!inWeek(t,s0)||(t.due&&t.due<todayKey))).sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999"));
-    const far=addDays(todayKey,60);
-    const G=[["すぎているもの",t=>t.due&&t.due<todayKey],["来週から",t=>t.due&&t.due>e0&&t.due<=far],["来週以降の今週分",t=>!t.due&&t.week&&t.week!==s0],["期限なし",t=>!t.due&&!t.week]];
-    const box=$("todoGroups"); box.replaceChildren();
-    G.forEach(([n,f])=>{const it=open.filter(f);if(!it.length)return;box.append(el("div","tgh",n==="来週以降の今週分"?"前に書いた「今週中に」":n));const ul=el("ul","items");it.forEach(t=>ul.append(todoRow(t)));box.append(ul)});
-    const fl=open.filter(t=>t.due&&t.due>far); if(fl.length){ const d=el("details","tfar"); d.append(el("summary","","📮 先のお知らせ（2か月以上先）"+fl.length+"件 — 時期が近づくと上に出ます")); const ul=el("ul","items"); fl.forEach(t=>ul.append(todoRow(t))); d.append(ul); box.append(d); }
-    { const pp=todos.filter(t=>!t.done&&papaOnly(t)); if(pp.length){ const d=el("details","papabox"); d.append(el("summary","","パパのやること "+pp.length+"件")); const ul=el("ul","items"); pp.forEach(t=>ul.append(todoRow(t))); d.append(ul); box.append(d); } }
+    const s0=weekStart(todayKey), e0=addDays(s0,6), far=addDays(todayKey,60), box=$("todoGroups"); box.replaceChildren();
+    const open=todos.filter(t=>!t.done&&!papaOnly(t)).sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999"));
+    const list=(it,to)=>{ const ul=el("ul","items"); it.forEach(t=>ul.append(todoRow(t))); to.append(ul); };
+    const fold=(name,it)=>{ if(!it.length) return; const d=el("details","tdfold"); const sm=el("summary","",name+" "); sm.append(el("span","num",it.length)); d.append(sm); list(it,d); box.append(d); };
+    const group=(name,it,cls,lim)=>{ if(!it.length) return; const g=el("section","tdg"+(cls||"")), h=el("h3","",name+" "); h.append(el("span","num",it.length)); g.append(h);
+      const cut=lim&&!lateAll&&it.length>lim+1; list(cut?it.slice(0,lim):it,g);
+      if(cut){ const b=el("button","tdmore","ほか"+(it.length-lim)+"件を見る"); b.type="button"; b.addEventListener("click",()=>{ lateAll=true; renderTodos(); }); g.append(b); } box.append(g); };
+    const late=t=>t.due&&t.due<todayKey, wk=t=>!late(t)&&t.due!==todayKey&&inWeek(t,s0);
+    group("今日",open.filter(t=>t.due===todayKey)," now");
+    group("すぎているもの",open.filter(late).reverse(),"",3);
+    group("今週中",open.filter(wk));
+    group("来週から",open.filter(t=>t.due&&t.due>e0&&t.due<=far));
+    group("いつか",open.filter(t=>!t.due&&!wk(t)));
+    fold("2か月以上先",open.filter(t=>t.due&&t.due>far&&t.due>e0));
+    fold("パパのやること",todos.filter(t=>!t.done&&papaOnly(t)));
     $("todoEmpty").hidden=open.length>0;
-    const done=todos.filter(t=>t.done&&!inWeek(t,s0)); $("todoDoneBox").hidden=!done.length; $("todoDoneN").textContent=done.length;
+    const done=todos.filter(t=>t.done).sort((a,b)=>(b.due||"").localeCompare(a.due||"")); $("todoDoneBox").hidden=!done.length; $("todoDoneN").textContent=done.length;
     const du=$("todoDone"); du.replaceChildren(); done.forEach(t=>du.append(todoRow(t)));
   }
+  // the "by when" row only shows while writing
+  $("todoInput").addEventListener("focus",()=>$("todoOpts").hidden=false);
+  document.addEventListener("pointerdown",e=>{ if(!$("todoOpts").hidden&&!e.target.closest("#todoForm")&&!$("todoInput").value.trim()) $("todoOpts").hidden=true; });
   (function(){ const box=$("todoWhen");
-    [["today","今日"],["tmr","明日"],["week","今週中"],["next","来週中"],["date","日付"],["none","なし"]].forEach(([v,l],i)=>{const lab=el("label");const inp=document.createElement("input");inp.type="radio";inp.name="twhen";inp.value=v;if(v==="week")inp.checked=true;lab.append(inp,l);box.append(lab)});
+    [["today","今日"],["tmr","明日"],["week","今週中"],["next","来週中"],["date","日付"],["none","いつか"]].forEach(([v,l],i)=>{const lab=el("label");const inp=document.createElement("input");inp.type="radio";inp.name="twhen";inp.value=v;if(v==="week")inp.checked=true;lab.append(inp,l);box.append(lab)});
     box.addEventListener("change",()=>{ const v=(box.querySelector("input:checked")||{}).value; $("todoDue").hidden=v!=="date"; if(v==="date"&&!$("todoDue").value) $("todoDue").value=addDays(todayKey,7); }); })();
   function todoDeadline(){ const v=($("todoWhen").querySelector("input:checked")||{}).value, s0=weekStart(todayKey);
     if(v==="today") return {due:todayKey}; if(v==="tmr") return {due:tmrKey};
@@ -4252,7 +4231,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     const how=S.find(x=>x.h.includes("やり方")); if(how){ const parts=how.lines.filter(mBul).map(l=>mTxt(l).split(/[：:]/)); const done=parts.filter(x=>x[1]&&x[1].trim()).length; return parts.map(x=>x[0]).join("・")+"（"+done+"/"+parts.length+" 記入）"; }
     const first=S.flatMap(x=>x.lines).find(Boolean)||m.memo||""; return first.length>40?first.slice(0,40)+"…":first; }
   let mrCur=null;
-  function openMemoRead(m){ mrCur=m; $("mrTitle").textContent=m.title||"（名前なし）"; const B=$("mrBody"); B.replaceChildren();
+  function openMemoRead(m){ mrCur=m; $("mrHead").textContent=m.title||"（名前なし）"; const B=$("mrBody"); B.replaceChildren();
     if(m.cat) B.append(el("span","mrcat",m.cat));
     const S=memoParse(m.body); if(!S.length) B.append(el("p","empty","まだ中身がありません。"));
     S.forEach(sec=>{ const w=el("section","mrsec"); if(sec.h) w.append(el("h4","",sec.h)); let ul=null;
@@ -5383,7 +5362,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     if(one&&one.due&&one.due<todayKey) w.append(el("span","late",tdMd(one.due)+"から持ち越し"));
     return w; }
   function renderTdTop(){ const box=$("tdTop"); if(!box) return; box.replaceChildren(); const d=k2d(todayKey);
-    const hd=el("div","tdhd"), L=el("div","tddate"); L.append(el("small","",DOW[d.getDay()]+"曜日"), el("h2","",(d.getMonth()+1)+"月"+d.getDate()+"日")); hd.append(L);
+    const hd=el("div","tdhd"), L=el("div","tddate"); $("tdDow").textContent=DOW[d.getDay()]+"曜日"; L.append(el("h2","",(d.getMonth()+1)+"月"+d.getDate()+"日")); hd.append(L);
     const w=weather&&(weather.days||[]).find(x=>x.date===todayKey);
     if(w){ const wb=el("button","tdwx"); wb.type="button"; wb.setAttribute("aria-label","くわしい天気（家族のホーム）"); wb.append(tdIcon(tdWx(w.text)));
       const t=el("span","tdwxt"), tv=el("b"); tv.append(el("span","hi",w.hi!=null?w.hi+"°":"–"), el("span","sl"," / "), el("span","lo",w.lo!=null?w.lo+"°":"–"));
