@@ -1842,19 +1842,21 @@ html.isMama{--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
 /* 🛍 お店で見る「買い物」だけの画面（ホーム画面の専用アイコンから） */
 .app-shop :is(.nav,.fab,#pane-shop .gear,#shopShare,#shopGo){display:none!important}
 .app-shop #stEdit,.app-shop #shopStaples{display:none}
-.app-shop #shopAisles .item{min-height:54px} .app-shop #shopAisles .chk{width:34px;height:34px;flex:none} .app-shop #shopAisles .tx{font-size:18px} .app-shop #shopAisles .stb{display:none}
+.app-shop #shopAisles .item{min-height:48px} .app-shop #shopAisles .chk{width:32px;height:32px;flex:none} .app-shop #shopAisles .tx{font-size:18px} .app-shop #shopAisles .stb{display:none}
 .shopnew{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin:6px 0 12px;font-size:14px} .shopnew>*{min-height:44px;display:inline-flex;align-items:center;color:var(--muted);text-decoration:none} .app-shop .shopnew{display:none}
 body:has(#pane-shop:not([hidden])) .fab{display:none!important}
 #shopForm input{min-height:50px;font-size:17px} .sghint{min-height:20px;margin:4px 2px 0;font-size:13px;color:var(--muted)}
 .sghint:empty{min-height:0;margin-top:8px} .sgrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:2px -16px 14px;padding:2px 16px} .sgrow::-webkit-scrollbar{display:none} .sgrow.wrap{flex-wrap:wrap;overflow:visible}
 .sgrow button{flex:none;min-height:42px;border:1px solid var(--line);background:var(--paper);color:var(--fg);border-radius:999px;padding:0 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer} .sgrow button::before{content:"＋";color:var(--muted);margin-right:3px}
-.sgp{margin:0 0 14px;border-radius:14px} .sgp>h4{margin:0 2px 2px;font-size:14px;font-weight:700;color:var(--muted)} .sgp.over{background:color-mix(in srgb,var(--accent) 14%,var(--paper));box-shadow:0 0 0 2px var(--accent)}
-.sgp .item{padding:2px 0;gap:4px;border-top:1px solid var(--line)} .sgp .item .chk{width:28px;height:28px;margin:8px 8px 8px 4px} .sgp .item .tx{border:0;background:none;color:inherit;font:inherit;font-size:16.5px;text-align:left;min-height:46px;padding:8px 0;cursor:pointer} .sgp .item.done .tx{color:var(--muted)}
-.sgp .qty{margin-left:6px;font-size:14px;color:var(--accent);font-weight:700} .sgp .sgrab{flex:none;width:46px;height:46px;border:0;background:none;color:var(--muted);touch-action:none;cursor:grab;display:grid;place-items:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} .sgp .sgrab svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.shtabs{margin-bottom:8px} .shtabs .fchip{font-size:14px;font-weight:600;min-height:40px;padding:0 13px} .shtabs .fchip.on{background:var(--fg);border-color:var(--fg);color:var(--paper)}
+.sst{margin:0 0 16px} .sst>h3{margin:0;padding:6px 2px;font-size:16px;border-bottom:1.5px solid var(--fg);display:flex;align-items:center;gap:6px} .sst>h3 small{font-size:13px;color:var(--muted);font-weight:600} .sst.bought{opacity:.7}
+.sgp{display:grid;grid-template-columns:56px minmax(0,1fr);border-bottom:1px solid var(--line)} .sgp.one{grid-template-columns:minmax(0,1fr)} .sgp>h4{margin:0;padding:7px 2px 0;font-size:11.5px;line-height:1.25;font-weight:600;color:var(--muted);text-align:center} .sgp>h4 span{display:block;font-size:18px;line-height:1.3} .over{background:color-mix(in srgb,var(--accent) 14%,var(--paper));box-shadow:0 0 0 2px var(--accent);border-radius:10px}
+.sgp .item{padding:0;gap:2px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)} .sgp .item:first-child{border-top:0} .sgp .item .chk{width:27px;height:27px;margin:7px 8px 7px 4px} .sgp .item .tx{border:0;background:none;color:inherit;font:inherit;font-size:16.5px;text-align:left;min-height:42px;padding:6px 0;cursor:pointer} .sgp .item.done .tx{color:var(--muted)}
+.sgp .qty{margin-left:6px;font-size:14px;color:var(--accent);font-weight:700} .sgp .sgrab{flex:none;width:44px;height:42px;border:0;background:none;color:var(--muted);touch-action:none;cursor:grab;display:grid;place-items:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} .sgp .sgrab svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .sgp.bought{opacity:.7} .item.fresh{animation:siF 1.6s ease-out} @keyframes siF{0%{background:color-mix(in srgb,var(--accent) 26%,transparent)}100%{background:transparent}} .item.lift{opacity:.3}
 #shopClear{width:100%;margin:0 0 12px} .sighost{position:fixed;left:0;top:0;z-index:95;pointer-events:none;background:var(--paper);color:var(--fg);border-radius:12px;padding:10px 16px;font-size:16px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.24)}
-.sitray{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:12px 12px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .sitray[hidden]{display:none} .sitray span{min-height:46px;display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-radius:12px;font-size:14px;font-weight:600} .sitray .now{color:var(--muted);border-style:dashed} .sitray .over{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.sirow{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px} .sil{margin:16px 0 8px;font-size:13px;color:var(--muted)} .sicats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .sicats button{min-height:46px;border:1px solid var(--line);background:var(--paper);color:var(--fg);border-radius:12px;font:inherit;font-size:14px;font-weight:600;text-align:left;padding:0 12px} .sicats button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)} .sibtn{display:flex;justify-content:space-between;margin-top:18px}
+.sitray{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:8px 12px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px} .sitray p{grid-column:1/-1;margin:4px 0 0;font-size:13px;font-weight:600;color:var(--muted)} .sitray[hidden]{display:none} .sitray span{min-height:44px;display:flex;align-items:center;padding:0 8px;border:1px solid var(--line);border-radius:12px;font-size:13.5px;font-weight:600} .sitray .now{color:var(--muted);border-style:dashed} .sitray .over{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sirow{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px} .sil{margin:16px 0 8px;font-size:13px;color:var(--muted)} .sicats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px} .sicats button{min-height:44px;border:1px solid var(--line);background:var(--paper);color:var(--fg);border-radius:12px;font:inherit;font-size:13.5px;font-weight:600;text-align:left;padding:0 8px} .sicats button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)} .sibtn{display:flex;justify-content:space-between;margin-top:18px}
 @media (prefers-reduced-motion:reduce){.item.fresh{animation:none}}
 </style>
 </head>
@@ -2029,6 +2031,7 @@ body:has(#pane-shop:not([hidden])) .fab{display:none!important}
     </form>
     <p class="sghint" id="shopHint" aria-live="polite"></p>
     <div class="sgrow" id="shopSug" role="group" aria-label="よく買うもの"></div>
+    <div class="sttabs shtabs" id="shopTabs" role="group" aria-label="お店でしぼる"></div>
     <div id="shopAisles"></div>
     <p class="empty card" id="shopEmpty">買うものはありません。</p>
     <button class="btn" id="shopClear" type="button" hidden>買い物おわり（カゴの中を片づける）</button>
@@ -2522,7 +2525,8 @@ body:has(#pane-shop:not([hidden])) .fab{display:none!important}
 <div class="sitray" id="siTray" hidden aria-hidden="true"></div>
 <div class="scrim" id="siScrim" hidden><form class="sheet" id="siForm" role="dialog" aria-modal="true" aria-label="買うものを直す" autocomplete="off">
   <div class="sirow"><input type="text" id="siName" aria-label="品名" required><input type="text" id="siQty" aria-label="数" placeholder="数"></div>
-  <p class="sil">売り場（押すとすぐ移ります。次からも覚えます）</p><div class="sicats" id="siCats"></div>
+  <p class="sil">お店</p><div class="sicats" id="siStores"></div>
+  <p class="sil">売り場</p><div class="sicats" id="siCats"></div>
   <div class="sibtn"><button type="button" class="btn ghost" id="siDel">消す</button><button type="submit" class="btn">できた</button></div>
 </form></div>
 <div class="scrim" id="memScrim" hidden>
@@ -3965,13 +3969,17 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     db.collection("notes").doc("note-shopcat").set({key:"shopcat",list:L.map(([n,v])=>({n,c:v}))}).catch(()=>status("覚えられませんでした。",true)); }
   function splitQty(v){ const m=String(v).trim().match(/^(.*?)[\s　]*(?:[x×✕*]\s*)?(\d{1,3})(個|本|袋|パック|枚|缶|箱|玉)?$/); return m&&m[1]?{name:m[1].trim(),qty:m[2]+(m[3]||"")}:{name:String(v).trim(),qty:""}; }
   // where to buy it: a guess, then whatever the family taught it (shared, one small note record)
-  const STORES=[["super","🛒","スーパー"],["drug","💊","ドラッグストア"],["daiso","💯","100均"],["home","🔨","ホームセンター"],["net","📦","ネット"],["other","🛍","そのほか"]];
+  const STORES=[["super","🛒","スーパー"],["drug","💊","ドラッグ"],["daiso","💯","100均"],["home","🔨","ホムセン"],["net","📦","ネット"],["other","🛍","そのほか"]];
   const STORE=Object.fromEntries(STORES.map(x=>[x[0],x]));
   const DRUG=/(薬|ハイター|ブリーチ|漂白|カビ|除菌|消臭|ファブリーズ|洗剤|柔軟剤|シャンプー|リンス|コンディショナー|ボディソープ|石けん|せっけん|ハンドソープ|歯ブラシ|歯磨き|マスク|絆創膏|ばんそうこう|綿棒|入浴剤|化粧水|日焼け止め|目薬|湿布|ビタミン|サプリ|生理|ナプキン|おむつ|オムツ|おしりふき|ティッシュ|トイレット)/;
   let storeRec=null;
   const learned=n=>{ const m=(storeRec&&storeRec.map)||{}; return STORE[m[n]]?m[n]:""; };
-  function guessStore(n){ return learned(n)||(DRUG.test(n)?"drug":"super"); }
-  const storeOf=s=>STORE[s.store]?s.store:guessStore(s.name);
+  const DRUG2=/(キュレル|保湿|リップ|コンタクト|ブルーレット|クレンジング|カミソリ|粉ミルク|哺乳|産じょく|母乳パッド|コットン)/, DAISO=/(ラミネート|ハンガー|フック|収納|飾り|クリップ|マスキング|タッパー|保存容器|ポリ袋|ラッピング|折り紙|シール|ペン$|ノート$|ファイル|排水溝|[Ss]字|仕切り|カゴ$|入れ$)/, HOMEC=/(電球|ネジ|ねじ|工具|ペンキ|木材|培養土|園芸|灯油|物置|防草)/, NETS=/(自撮り|セルカ|充電|ケーブル|イヤホン|スマホ|モバイル|三脚)/, WEAR=/(かっぱ|カッパ|レインコート|長靴|上履き|靴|服|ズボン|シャツ|パジャマ|帽子)/;
+  function guessStore(n){ if(learned(n)) return learned(n); if(DRUG.test(n)||DRUG2.test(n)) return "drug"; const st=stItems().find(x=>x.n===n);
+    if(HOMEC.test(n)) return "home"; if(NETS.test(n)) return "net"; if(DAISO.test(n)) return "daiso"; if(WEAR.test(n)) return "other"; return st||aisleOf(n)!=="other"?"super":"other"; }
+  const storeOf=s=>learned(s.name)||(STORE[s.store]&&s.store!=="other"?s.store:guessStore(s.name)), storeTx=k=>STORE[k][1]+" "+STORE[k][2];
+  const AISHORT={veg:"野菜",meat:"肉・魚",dairy:"乳製品",staple:"パン・麺",season:"調味料",frozen:"冷凍",snack:"おやつ",kids:"子ども",daily:"日用品",other:"そのほか"}, aisIcon=k=>SCAT[k].split(" ")[0];
+  let shopTab="all";
   function learnStore(name,store){ if(!db||!name||!STORE[store]||learned(name)===store) return;
     const m=Object.assign({},(storeRec&&storeRec.map)||{}); delete m[name]; m[name]=store;
     const keys=Object.keys(m); if(keys.length>300) keys.slice(0,keys.length-300).forEach(k=>delete m[k]);
@@ -4000,10 +4008,16 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     if(siDrag) return;   // 指で動かしている間は描き直さない
     const box=$("shopAisles"); box.replaceChildren();
     const left=shop.filter(s=>!s.done), at=(a,b)=>String(a.createdAt).localeCompare(String(b.createdAt));
-    SCATS.forEach(([k,t])=>{ const L=left.filter(x=>aisleOf(x.name)===k).sort(at); if(!L.length) return;
-      const g=el("div","sgp"); g.dataset.cat=k; g.append(el("h4","",t)); const ul=el("ul","items"); L.forEach(x=>ul.append(shopRow(x))); g.append(ul); box.append(g); });
+    const used=STORES.map(t=>t[0]).filter(k=>left.some(x=>storeOf(x)===k)); if(shopTab!=="all"&&!used.includes(shopTab)) shopTab="all";
+    const tb=$("shopTabs"), sl=tb.scrollLeft; tb.hidden=used.length<2; tb.replaceChildren(...["all",...used].map(k=>{ const n=k==="all"?left.length:left.filter(x=>storeOf(x)===k).length, b=el("button","fchip"+(shopTab===k?" on":""),(k==="all"?"ぜんぶ":storeTx(k))+" "+n); b.type="button"; b.setAttribute("aria-pressed",shopTab===k?"true":"false"); b.addEventListener("click",()=>{ shopTab=k; renderShop(); }); return b; })); tb.scrollLeft=sl;
+    used.filter(k=>shopTab==="all"||shopTab===k).forEach(st=>{ const inS=left.filter(x=>storeOf(x)===st), box2=el("section","sst"), cs=SCATS.map(c=>c[0]).filter(c=>inS.some(x=>aisleOf(x.name)===c));
+      if(shopTab==="all"){ const h=el("h3","",storeTx(st)); h.append(el("small","",inS.length)); box2.append(h); }
+      const one=st!=="super"; (one?[""]:cs).forEach(c=>{ const g=el("div","sgp"+(one?" one":"")); g.dataset.store=st; if(c) g.dataset.cat=c;
+        if(!one){ const h=el("h4"); h.append(el("span","",aisIcon(c)),AISHORT[c]); g.append(h); }
+        const ul=el("ul","items"); (one?inS.slice().sort((a,b)=>SCATS.findIndex(q=>q[0]===aisleOf(a.name))-SCATS.findIndex(q=>q[0]===aisleOf(b.name))||at(a,b)):inS.filter(x=>aisleOf(x.name)===c).sort(at)).forEach(x=>ul.append(shopRow(x))); g.append(ul); box2.append(g); });
+      box.append(box2); });
     const done=shop.filter(s=>s.done);
-    if(done.length){ const c=el("div","sgp bought"); c.append(el("h4","","✓ カゴに入れた（"+done.length+"）")); const ul=el("ul","items"); done.forEach(s=>ul.append(shopRow(s))); c.append(ul); box.append(c); }
+    if(done.length){ const c=el("section","sst bought"), dg=el("div","sgp one"); c.append(el("h3","","✓ カゴに入れた "+done.length)); const ul=el("ul","items"); done.forEach(s=>ul.append(shopRow(s))); dg.append(ul); c.append(dg); box.append(c); }
     $("shopEmpty").hidden=shop.length>0; $("shopClear").hidden=!done.length;
     // frequent items, one tap to add again
     renderStaples(new Set(left.map(s=>s.name)));
@@ -4028,28 +4042,31 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     box.classList.toggle("wrap",!!q); box.replaceChildren(...L.map(x=>{ const b=el("button","",x.n); b.type="button"; b.setAttribute("aria-label",x.n+"を入れる");
       b.addEventListener("pointerdown",e=>{ if(document.activeElement===$("shopInput")) e.preventDefault(); });   // キーボードを閉じずに続けて入れられる
       b.addEventListener("click",()=>{ $("shopInput").value=v.includes("、")||/[,，]/.test(v)?v.replace(/[^、,，]*$/,""):""; addShop(x.n); renderSug(); }); return b; }));
-    box.hidden=!L.length; $("shopHint").textContent=q&&aisleOf(splitQty(last).name)!=="other"?"→ "+catText(aisleOf(splitQty(last).name))+" に入ります":""; }
+    box.hidden=!L.length; { const n=splitQty(last).name, st=q?guessStore(n):"other"; $("shopHint").textContent=st==="other"?"":"→ "+STORE[st][2]+(st==="super"?"・"+catText(aisleOf(n)):"")+" に入ります"; } }
   $("shopInput").addEventListener("input",renderSug);
-  async function moveSi(x,c){ if(!SCAT[c]||aisleOf(x.name)===c) return; learnCat(x.name,c); siFresh=x.name; renderShop();
-    status("「"+x.name+"」を "+catText(c)+" へ。次からも覚えます"); try{ await db.collection("shopping").doc(x.id).update({aisle:c}); }catch(e){} }
+  async function moveSi(x,st,c){ c=c||aisleOf(x.name); const a=storeOf(x)!==st, b=aisleOf(x.name)!==c; if(!a&&!b) return; if(a) learnStore(x.name,st); if(b) learnCat(x.name,c); siFresh=x.name; if(shopTab!=="all"&&shopTab!==st) shopTab="all"; renderShop();
+    status("「"+x.name+"」を "+STORE[st][2]+(st==="super"?"の"+AISHORT[c]:"")+" へ。次からも覚えます"); try{ await db.collection("shopping").doc(x.id).update({store:st,aisle:c}); }catch(e){} }
   /* ≡ をつまんで動かす：下に出る売り場か、リストの見出しのところで離す */
-  function grabSi(ev,x,li,h){ if(ev.button>0) return; ev.preventDefault(); siDrag=true; const cur=aisleOf(x.name), tray=$("siTray"), g=el("div","sighost",x.name); let over=null, py=ev.clientY;
-    tray.replaceChildren(...SCATS.map(([k,t])=>{ const b=el("span",k===cur?"now":"",t); b.dataset.cat=k; return b; })); tray.hidden=false; document.body.append(g); li.classList.add("lift"); try{ h.setPointerCapture(ev.pointerId); }catch(e){}
+  function grabSi(ev,x,li,h){ if(ev.button>0) return; ev.preventDefault(); siDrag=true; const cur=aisleOf(x.name), cst=storeOf(x), tray=$("siTray"), g=el("div","sighost",x.name); let over=null, py=ev.clientY;
+    const chip=(t,st,c)=>{ const b=el("span",st===cst&&(!c||c===cur)?"now":"",t); b.dataset.store=st; if(c) b.dataset.cat=c; return b; };
+    tray.replaceChildren(el("p","","お店"),...STORES.filter(t=>t[0]!=="super").map(t=>chip(storeTx(t[0]),t[0])),el("p","","🛒 スーパーの売り場"),...SCATS.map(([k])=>chip(aisIcon(k)+" "+AISHORT[k],"super",k))); tray.hidden=false; document.body.append(g); li.classList.add("lift"); try{ h.setPointerCapture(ev.pointerId); }catch(e){}
     const place=e=>{ py=e.clientY; g.style.transform=`translate(${Math.min(innerWidth-g.offsetWidth-8,Math.max(8,e.clientX-g.offsetWidth/2))}px,${e.clientY-64}px)`;
-      const t=document.elementsFromPoint(e.clientX,e.clientY).map(n=>n.closest&&n.closest("[data-cat]")).find(Boolean)||null; if(t!==over){ if(over) over.classList.remove("over"); over=t; if(over) over.classList.add("over"); } };
+      const t=document.elementsFromPoint(e.clientX,e.clientY).map(n=>n.closest&&n.closest("[data-store]")).find(Boolean)||null; if(t!==over){ if(over) over.classList.remove("over"); over=t; if(over) over.classList.add("over"); } };
     const roll=setInterval(()=>{ if(py<90) scrollBy(0,-9); },16);
-    const fin=ok=>{ clearInterval(roll); h.removeEventListener("pointermove",place); h.removeEventListener("pointerup",up); h.removeEventListener("pointercancel",no); g.remove(); tray.hidden=true; li.classList.remove("lift"); if(over) over.classList.remove("over"); siDrag=false; const c=ok&&over?over.dataset.cat:""; if(c&&c!==cur) moveSi(x,c); else renderShop(); }, up=()=>fin(true), no=()=>fin(false);
+    const fin=ok=>{ clearInterval(roll); h.removeEventListener("pointermove",place); h.removeEventListener("pointerup",up); h.removeEventListener("pointercancel",no); g.remove(); tray.hidden=true; li.classList.remove("lift"); if(over) over.classList.remove("over"); siDrag=false; const t=ok&&over?over.dataset:null; renderShop(); if(t&&t.store) moveSi(x,t.store,t.cat); }, up=()=>fin(true), no=()=>fin(false);
     h.addEventListener("pointermove",place); h.addEventListener("pointerup",up); h.addEventListener("pointercancel",no); place(ev); }
-  function openSi(x){ siCur=x; $("siName").value=x.name; $("siQty").value=x.qty||""; const cur=aisleOf(x.name);
-    $("siCats").replaceChildren(...SCATS.map(([k,t])=>{ const b=el("button",k===cur?"on":"",t); b.type="button"; b.setAttribute("aria-pressed",k===cur?"true":"false"); b.addEventListener("click",async()=>{ const y=await saveSi(); $("siScrim").hidden=true; if(y) moveSi(y,k); }); return b; })); $("siScrim").hidden=false; }
+  function openSi(x){ siCur=x; $("siName").value=x.name; $("siQty").value=x.qty||""; siTo={st:storeOf(x),c:aisleOf(x.name)}; paintSi(); $("siScrim").hidden=false; }
+  let siTo=null;
+  function paintSi(){ const mk=(id,L,key)=>$(id).replaceChildren(...L.map(([k,t])=>{ const on=siTo[key]===k, b=el("button",on?"on":"",t); b.type="button"; b.setAttribute("aria-pressed",on?"true":"false"); b.addEventListener("click",()=>{ siTo[key]=k; paintSi(); }); return b; }));
+    mk("siStores",STORES.map(t=>[t[0],storeTx(t[0])]),"st"); mk("siCats",SCATS.map(([k])=>[k,aisIcon(k)+" "+AISHORT[k]]),"c"); }
   async function saveSi(){ const x=siCur, name=$("siName").value.trim(), qty=$("siQty").value.trim(); if(!x||!name) return null; if(name===x.name&&qty===(x.qty||"")) return x;
     const ch={name,qty}; if(name!==x.name&&/^いつもの：/.test(x.note||"")) ch.note=""; try{ await db.collection("shopping").doc(x.id).update(ch); return Object.assign({},x,ch); }catch(e){ status("直せませんでした。",true); return null; } }
-  $("siForm").addEventListener("submit",async e=>{ e.preventDefault(); if(await saveSi()) $("siScrim").hidden=true; });
+  $("siForm").addEventListener("submit",async e=>{ e.preventDefault(); const y=await saveSi(); if(y){ $("siScrim").hidden=true; moveSi(y,siTo.st,siTo.c); } });
   $("siScrim").addEventListener("click",e=>{ if(e.target===$("siScrim")) $("siScrim").hidden=true; });
   $("siDel").addEventListener("click",async()=>{ const x=siCur; $("siScrim").hidden=true; try{ await db.collection("shopping").doc(x.id).delete(); status("「"+x.name+"」を消しました"); }catch(e){ status("消せませんでした。",true); } });
   async function addShop(v){ if(!db) return; const {name,qty}=splitQty(v); if(!name) return;
     const dup=shop.find(s=>!s.done&&s.name===name); if(dup){ status("「"+name+"」はもう入っています"); return; }
-    const u=usualFor(name); const store=u&&STORE[u.store]?u.store:guessStore(name); siFresh=name; setTimeout(()=>{ if(siFresh===name) siFresh=""; },1700);
+    const u=usualFor(name); const store=u&&STORE[u.store]?u.store:guessStore(name); siFresh=name; if(shopTab!=="all"&&shopTab!==(learned(name)||store)) shopTab="all"; setTimeout(()=>{ if(siFresh===name) siFresh=""; },1700);
     try{ await db.collection("shopping").add(Object.assign({name,qty,aisle:aisleOf(name),store,done:false,createdAt:new Date().toISOString()},usualNote(u)?{note:usualNote(u)}:{})); }catch(e){ status("追加できませんでした。",true); } }
   $("shopForm").addEventListener("submit",async ev=>{ev.preventDefault();const v=$("shopInput").value.trim();if(!v)return;$("shopInput").value="";
     for(const part of v.split(/[、,，]/).map(x=>x.trim()).filter(Boolean)) await addShop(part); renderSug(); });
@@ -4058,7 +4075,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   $("shopGo").addEventListener("click",async()=>{ const b=$("shopGo"); b.disabled=true; try{ await window.__koyomiApi("shop_go",{count:shop.filter(s=>!s.done).length}); status("家族に知らせました。いってらっしゃい！"); }catch(e){ status(e&&e.status===429?"さっき知らせたばかりです":"知らせられませんでした。",true); } setTimeout(()=>b.disabled=false,4000); });
   $("shopShare").addEventListener("click",async()=>{
     const left=shop.filter(s=>!s.done); if(!left.length){ status("買うものはありません"); return; }
-    const lines=["🛒 買い物リスト"]; SCATS.forEach(([k])=>{ const L=left.filter(x=>aisleOf(x.name)===k); if(!L.length) return; lines.push("","【"+catText(k)+"】"); L.forEach(x=>lines.push("・"+x.name+(x.qty?" ×"+x.qty:""))); });
+    const lines=["🛒 買い物リスト"]; STORES.forEach(t=>{ const L=left.filter(x=>storeOf(x)===t[0]).sort((a,b)=>SCATS.findIndex(q=>q[0]===aisleOf(a.name))-SCATS.findIndex(q=>q[0]===aisleOf(b.name))); if(!L.length) return; lines.push("","【"+t[2]+"】"); L.forEach(x=>lines.push("・"+x.name+(x.qty?" ×"+x.qty:""))); });
     const text=lines.join("\n");
     try{ if(navigator.share){ await navigator.share({text}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
     try{ await navigator.clipboard.writeText(text); status("コピーしました。LINEに貼りつけてください"); }catch(e){ location.href="https://line.me/R/msg/text/?"+encodeURIComponent(text); }
