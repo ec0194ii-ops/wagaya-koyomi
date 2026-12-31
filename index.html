@@ -6052,7 +6052,14 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   }
   async function currentSub(){ try{ const r=swReg||await navigator.serviceWorker?.getRegistration(); return r?await r.pushManager.getSubscription():null }catch(e){return null} }
   const b64ToU8=s=>{const p="=".repeat((4-s.length%4)%4);const b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+  let pushSynced="";
+  async function pushSync(){   // once per launch: keep this phone registered while its notifications are on
+    if(!token||pushSynced===me||!("Notification" in window)||Notification.permission!=="granted") return;
+    const sub=await currentSub(); if(!sub||pushSynced===me) return;
+    pushSynced=me; try{ await api("push_subscribe",{subscription:sub.toJSON()}) }catch(e){ pushSynced="" }
+  }
   async function pushUI(){
+    pushSync();
     const btn=$("pushBtn"), note=$("pushNote");
     $("whoami").textContent=me==="mama"?"ママとしてログイン中":"パパとしてログイン中";
     if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){
@@ -6073,8 +6080,8 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
         const perm=await Notification.requestPermission(); if(perm!=="granted"){ await pushUI(); return; }
         const reg=swReg||await navigator.serviceWorker.ready; const {key}=await api("push_key");
         sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToU8(key)});
-        await api("push_subscribe",{subscription:sub.toJSON()});
       }
+      await api("push_subscribe",{subscription:sub.toJSON()});   // always: the server may have dropped this phone
       await api("push_test"); status("テスト通知を送りました");
     }catch(e){ status(e.status===429?"少し時間をおいてからお試しください。":"通知をオンにできませんでした。もう一度お試しください。",true); }
     finally{ btn.disabled=false; pushUI(); }
