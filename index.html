@@ -1777,9 +1777,9 @@ body{font-family:var(--f-body)}
 .isMama .card,.isMama .qk button{border-radius:18px} .isMama .btn{border-radius:12px!important}
 .isMama .hero.cover{min-height:250px} .isMama .hero.cover .hcov{background-position:center 35%}
 .isMama #homeSuggest .suggest{background:var(--c-blue);border-radius:18px} .isMama #homeSuggest .tx small{display:none}
-#evMore,#shopMore{display:none;border:0;background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0;text-align:left}
+#evMore{display:none;border:0;background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0;text-align:left}
 #evForm.brief .fold{display:none!important} #evForm.brief #evMore{display:block}
-.isMama #shopMore{display:block} .isMama #shopWhereAdd:not(.open){display:none}
+
 .papabox summary{min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--muted);cursor:pointer}
 
 /* ===================== 📅 カレンダー：名前が読める月＋「これからの予定」（2026-12） ===================== */
@@ -1841,10 +1841,21 @@ html.isMama{--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
 
 /* 🛍 お店で見る「買い物」だけの画面（ホーム画面の専用アイコンから） */
 .app-shop :is(.nav,.fab,#pane-shop .gear,#shopShare,#shopGo){display:none!important}
-.app-shop #pane-shop>.sec{display:flex;flex-direction:column;gap:14px} .app-shop #pane-shop>.sec>*{margin-top:0;margin-bottom:0}
-.app-shop #shopFilter{order:1} .app-shop #shopAisles{order:2} .app-shop #shopEmpty{order:2} .app-shop #shopClearW{order:3} .app-shop #pane-shop>.sec>.card:first-child{order:4} .app-shop #shopStaples{order:5}
+.app-shop #stEdit,.app-shop #shopStaples{display:none}
 .app-shop #shopAisles .item{min-height:54px} .app-shop #shopAisles .chk{width:34px;height:34px;flex:none} .app-shop #shopAisles .tx{font-size:18px} .app-shop #shopAisles .stb{display:none}
-.shopnew{border:1px dashed var(--accent);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.6} .shopnew a{color:var(--accent);font-weight:700} .app-shop .shopnew{display:none}
+.shopnew{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin:6px 0 12px;font-size:14px} .shopnew>*{min-height:44px;display:inline-flex;align-items:center;color:var(--muted);text-decoration:none} .app-shop .shopnew{display:none}
+body:has(#pane-shop:not([hidden])) .fab{display:none!important}
+#shopForm input{min-height:50px;font-size:17px} .sghint{min-height:20px;margin:4px 2px 0;font-size:13px;color:var(--muted)}
+.sghint:empty{min-height:0;margin-top:8px} .sgrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:2px -16px 14px;padding:2px 16px} .sgrow::-webkit-scrollbar{display:none} .sgrow.wrap{flex-wrap:wrap;overflow:visible}
+.sgrow button{flex:none;min-height:42px;border:1px solid var(--line);background:var(--paper);color:var(--fg);border-radius:999px;padding:0 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer} .sgrow button::before{content:"＋";color:var(--muted);margin-right:3px}
+.sgp{margin:0 0 14px;border-radius:14px} .sgp>h4{margin:0 2px 2px;font-size:14px;font-weight:700;color:var(--muted)} .sgp.over{background:color-mix(in srgb,var(--accent) 14%,var(--paper));box-shadow:0 0 0 2px var(--accent)}
+.sgp .item{padding:2px 0;gap:4px;border-top:1px solid var(--line)} .sgp .item .chk{width:28px;height:28px;margin:8px 8px 8px 4px} .sgp .item .tx{border:0;background:none;color:inherit;font:inherit;font-size:16.5px;text-align:left;min-height:46px;padding:8px 0;cursor:pointer} .sgp .item.done .tx{color:var(--muted)}
+.sgp .qty{margin-left:6px;font-size:14px;color:var(--accent);font-weight:700} .sgp .sgrab{flex:none;width:46px;height:46px;border:0;background:none;color:var(--muted);touch-action:none;cursor:grab;display:grid;place-items:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} .sgp .sgrab svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sgp.bought{opacity:.7} .item.fresh{animation:siF 1.6s ease-out} @keyframes siF{0%{background:color-mix(in srgb,var(--accent) 26%,transparent)}100%{background:transparent}} .item.lift{opacity:.3}
+#shopClear{width:100%;margin:0 0 12px} .sighost{position:fixed;left:0;top:0;z-index:95;pointer-events:none;background:var(--paper);color:var(--fg);border-radius:12px;padding:10px 16px;font-size:16px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.24)}
+.sitray{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:12px 12px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .sitray[hidden]{display:none} .sitray span{min-height:46px;display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-radius:12px;font-size:14px;font-weight:600} .sitray .now{color:var(--muted);border-style:dashed} .sitray .over{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sirow{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px} .sil{margin:16px 0 8px;font-size:13px;color:var(--muted)} .sicats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .sicats button{min-height:46px;border:1px solid var(--line);background:var(--paper);color:var(--fg);border-radius:12px;font:inherit;font-size:14px;font-weight:600;text-align:left;padding:0 12px} .sicats button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)} .sibtn{display:flex;justify-content:space-between;margin-top:18px}
+@media (prefers-reduced-motion:reduce){.item.fresh{animation:none}}
 </style>
 </head>
 <body>
@@ -2011,24 +2022,19 @@ html.isMama{--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
 <!-- ================= SHOP ================= -->
 <section id="pane-shop" role="tabpanel" aria-labelledby="tab-shop" hidden>
   <div class="mhead"><h2>買い物</h2><button class="tbtn" id="shopShare" type="button">LINEで送る</button><button type="button" class="gear" data-more aria-label="その他・設定"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
-  <div class="sec" style="margin-top:12px">
-    <div class="card">
-      <form class="addrow" id="shopForm" autocomplete="off">
-        <input type="text" id="shopInput" placeholder="買うもの（例：牛乳 2）" aria-label="買うもの" required>
-        <button class="btn" type="submit">追加</button>
-      </form>
-      <button type="button" id="shopMore">お店を選ぶ（おまかせでOK）</button>
-      <div class="where" id="shopWhereAdd" aria-label="買う場所"></div>
-      <div class="whint" id="shopWhint"></div>
-    </div>
-    <div class="sec" id="shopStaples" hidden><div class="sech"><h2>いつもの</h2><button type="button" class="lnk" id="stEdit">整理</button></div>
-      <div class="sttabs" id="stTabs" role="group" aria-label="売り場でさがす"></div><div class="stlist" id="stList"></div></div>
-    <button type="button" class="gobtn" id="shopGo"><span aria-hidden="true">🛒</span><span><b>いまから買い物に行く</b><small>家族に「ほしいものは今のうちに」と通知します</small></span></button>
-    <div class="stfilter" id="shopFilter" aria-label="お店でしぼる"></div>
+  <div class="sec" id="shopSec" style="margin-top:12px">
+    <form class="addrow" id="shopForm" autocomplete="off">
+      <input type="text" id="shopInput" placeholder="買うものを書く" aria-label="買うもの" enterkeyhint="done" required>
+      <button class="btn" type="submit">追加</button>
+    </form>
+    <p class="sghint" id="shopHint" aria-live="polite"></p>
+    <div class="sgrow" id="shopSug" role="group" aria-label="よく買うもの"></div>
     <div id="shopAisles"></div>
     <p class="empty card" id="shopEmpty">買うものはありません。</p>
-    <p class="shopnew" id="shopNew">お店ですぐ見たいときは、ホーム画面に「買い物」だけのアイコンを置けます。<a href="shop.html">置き方を見る ›</a></p>
-    <div id="shopClearW" style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn ghost sm" id="shopClear" type="button" hidden>買ったものを消す</button></div>
+    <button class="btn" id="shopClear" type="button" hidden>買い物おわり（カゴの中を片づける）</button>
+    <button type="button" class="gobtn" id="shopGo"><span aria-hidden="true">🛒</span><span><b>いまから買い物に行く</b><small>家族に「ほしいものは今のうちに」と通知します</small></span></button>
+    <p class="shopnew" id="shopNew"><button type="button" class="lnk" id="stEdit">よく買うものを整理</button><a href="shop.html">「買い物」だけのアイコンを置く ›</a></p>
+    <div class="sec" id="shopStaples" hidden><div class="sttabs" id="stTabs" role="group" aria-label="売り場でさがす"></div><div class="stlist" id="stList"></div></div>
   </div>
 </section>
 
@@ -2513,6 +2519,12 @@ html.isMama{--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
   </div>
   <p class="mvmsg" id="mvMsg" role="status"></p>
 </div>
+<div class="sitray" id="siTray" hidden aria-hidden="true"></div>
+<div class="scrim" id="siScrim" hidden><form class="sheet" id="siForm" role="dialog" aria-modal="true" aria-label="買うものを直す" autocomplete="off">
+  <div class="sirow"><input type="text" id="siName" aria-label="品名" required><input type="text" id="siQty" aria-label="数" placeholder="数"></div>
+  <p class="sil">売り場（押すとすぐ移ります。次からも覚えます）</p><div class="sicats" id="siCats"></div>
+  <div class="sibtn"><button type="button" class="btn ghost" id="siDel">消す</button><button type="submit" class="btn">できた</button></div>
+</form></div>
 <div class="scrim" id="memScrim" hidden>
   <form class="sheet" id="memForm" role="dialog" aria-modal="true" aria-labelledby="memTitle" autocomplete="off">
     <div class="grab"></div>
@@ -3932,24 +3944,31 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   /* ---------- shop ---------- */
   // aisles, so the list reads in the order you walk the shop
   const AISLES=[
-    ["veg","🥬 野菜・くだもの",/(キャベツ|レタス|白菜|ねぎ|ネギ|玉ねぎ|たまねぎ|にんじん|人参|じゃがいも|ジャガイモ|さつまいも|かぼちゃ|トマト|きゅうり|なす|ナス|ピーマン|ほうれん草|小松菜|ブロッコリー|もやし|大根|ごぼう|しめじ|えのき|しいたけ|まいたけ|きのこ|にんにく|しょうが|生姜|大葉|ねぎ|豆苗|アボカド|バナナ|りんご|みかん|いちご|ぶどう|キウイ|レモン|梨|柿|果物|野菜|サラダ)/],
-    ["meat","🍖 お肉・お魚",/(肉|豚|牛|鶏|とり|ひき|ミンチ|ベーコン|ハム|ウインナー|ソーセージ|魚|鮭|さけ|サーモン|さば|サバ|ぶり|まぐろ|刺身|えび|エビ|いか|たこ|しらす|ちくわ|かまぼこ)/],
+    ["veg","🥬 野菜・くだもの",/(キャベツ|レタス|白菜|ねぎ|ネギ|玉ねぎ|たまねぎ|にんじん|人参|じゃがいも|ジャガイモ|さつまいも|かぼちゃ|トマト|きゅうり|なす|ナス|ピーマン|ほうれん草|小松菜|ブロッコリー|もやし|大根|ごぼう|しめじ|えのき|しいたけ|まいたけ|きのこ|にんにく|しょうが|生姜|大葉|ねぎ|豆苗|アボカド|バナナ|りんご|みかん|いちご|ぶどう|キウイ|レモン|梨|柿|果物|野菜|サラダ|オクラ|ブルーベリー|ズッキーニ|セロリ|パプリカ|とうもろこし|れんこん|水菜|春菊|チンゲン菜|長芋|里芋|いんげん|かいわれ|メロン|すいか|パイナップル|グレープフルーツ)/],
+    ["meat","🍖 お肉・お魚",/(肉|豚|牛|鶏|とり|ひき|ミンチ|ベーコン|ハム|ウインナー|ソーセージ|魚|鮭|さけ|サーモン|さば|サバ|ぶり|まぐろ|刺身|えび|エビ|いか|たこ|しらす|ちくわ|かまぼこ|ささみ|ミートボール|つくね|たら|あじ|いわし|かに|ほたて|うなぎ|明太子|たらこ|いくら|もずく|わかめ)/],
     ["dairy","🥛 たまご・乳製品・豆腐",/(卵|たまご|玉子|牛乳|ミルク|ヨーグルト|チーズ|バター|生クリーム|豆腐|とうふ|納豆|厚揚げ|油揚げ|豆乳)/],
-    ["staple","🍞 パン・お米・麺",/(パン|食パン|米|お米|ごはん|パックご飯|うどん|そば|パスタ|スパゲ|ラーメン|焼きそば|麺|シリアル|もち)/],
-    ["season","🧂 調味料・乾物",/(醤油|しょうゆ|味噌|みそ|砂糖|塩|酢|みりん|酒|油|オイル|マヨ|ケチャップ|ソース|だし|コンソメ|カレー|ルー|小麦粉|片栗粉|パン粉|ふりかけ|のり|海苔|ごま|ドレッシング|ツナ|缶)/],
-    ["frozen","🧊 冷凍・お惣菜",/(冷凍|アイス|餃子|ぎょうざ|からあげ|唐揚げ|コロッケ|惣菜|お弁当)/],
-    ["snack","🍪 おやつ・飲みもの",/(お菓子|おかし|チョコ|クッキー|せんべい|グミ|ジュース|お茶|麦茶|水|炭酸|コーヒー|紅茶|ビール|ワイン)/],
-    ["kids","🧸 ゆづのもの",/(おむつ|オムツ|おしりふき|子ども|こども|キッズ|幼児|ベビー|園)/],
-    ["daily","🧻 日用品・薬",/(ティッシュ|トイレット|ペーパー|キッチンペーパー|ラップ|アルミ|ホイル|ゴミ袋|ごみ袋|洗剤|柔軟剤|シャンプー|リンス|ボディ|石けん|せっけん|歯ブラシ|歯磨き|マスク|電池|薬|絆創膏|ばんそうこう|綿棒|スポンジ|ハンドソープ|ハイター|ブリーチ|漂白|カビ|除菌|消臭|ファブリーズ|入浴剤|化粧水|日焼け止め|目薬|湿布|ビタミン|サプリ|生理|ナプキン)/],
+    ["staple","🍞 パン・お米・麺",/(パン|食パン|米|お米|ごはん|パックご飯|うどん|そば|パスタ|スパゲ|ラーメン|焼きそば|麺|シリアル|もち|フレーク|オートミール|そうめん|マカロニ|春雨)/],
+    ["season","🧂 調味料・乾物",/(醤油|しょうゆ|味噌|みそ|砂糖|塩|酢|みりん|酒|油|オイル|マヨ|ケチャップ|ソース|だし|コンソメ|カレー|ルー|小麦粉|片栗粉|パン粉|ふりかけ|のり|海苔|ごま|ドレッシング|ツナ|缶|キムチ|こしょう|胡椒|わさび|からし|ポン酢|めんつゆ|はちみつ|ジャム|スープ|の素|オリーブ|スパイス)/],
+    ["frozen","🧊 冷凍・お惣菜",/(冷凍|アイス|餃子|ぎょうざ|からあげ|唐揚げ|コロッケ|惣菜|お弁当|枝豆|焼きおにぎり|ピザ|コーン|シャーベット)/],
+    ["snack","🍪 おやつ・飲みもの",/(お菓子|おかし|チョコ|クッキー|せんべい|グミ|ジュース|お茶|麦茶|^水$|天然水|ミネラルウォーター|炭酸|コーヒー|紅茶|ビール|ワイン|ティー|カフェ|ゼリー|プリン|ビスケット|ポテチ|ポテトチップ|飴|ガム|ラムネ|ケーキ)/],
+    ["kids","🧸 子どものもの",/(ゆづ|アンパンマン|かっぱ|カッパ|上履き|粉ミルク|哺乳|離乳|名前シール|おむつ|オムツ|おしりふき|子ども|こども|キッズ|幼児|ベビー|園)/],
+    ["daily","🧻 日用品・薬",/(ティッシュ|トイレット|ペーパー|キッチンペーパー|ラップ|アルミ|ホイル|ゴミ袋|ごみ袋|洗剤|柔軟剤|シャンプー|リンス|ボディ|石けん|せっけん|歯ブラシ|歯磨き|マスク|電池|薬|絆創膏|ばんそうこう|綿棒|スポンジ|ハンドソープ|ハイター|ブリーチ|漂白|カビ|除菌|消臭|ファブリーズ|入浴剤|化粧水|日焼け止め|目薬|湿布|ビタミン|サプリ|生理|ナプキン|キュレル|保湿|リップ|ブルーレット|クレンジング|排水溝|ジップロック|保存袋|カミソリ|電球|ウェットシート|コンタクト|ヘアゴム)/],
   ];
-  const AISLE_CHECK=["dairy","kids","frozen","snack","season","staple","meat","veg","daily"];   // 牛乳 is dairy, not meat
-  function aisleOf(name){ for(const k of AISLE_CHECK){ const a=AISLES.find(x=>x[0]===k); if(a&&a[2].test(name)) return k; } return "other"; }
+  const AISLE_CHECK=["kids","dairy","frozen","snack","season","staple","meat","veg","daily"];   // 牛乳 is dairy, not meat
+  function guessAisle(name){ for(const k of AISLE_CHECK){ const a=AISLES.find(x=>x[0]===k); if(a&&a[2].test(name)) return k; } return "other"; }
+  const SCATS=[...AISLES.map(a=>[a[0],a[1]]),["other","🛍 そのほか"]], SCAT=Object.fromEntries(SCATS), catText=k=>SCAT[k].replace(/^[^\p{L}]+/u,"");
+  /* 売り場は、家族が動かして覚えさせたもの → よく買うものの記録 → 言葉から予想、の順で決める */
+  let catRec=null;
+  function aisleOf(name){ const m=(catRec&&catRec.map)||{}; if(SCAT[m[name]]) return m[name]; const x=stItems().find(y=>y.n===name); return x&&SCAT[x.c]&&x.c!=="other"?x.c:guessAisle(name); }
+  function learnCat(name,c){ if(!db||!name||!SCAT[c]) return; const m=Object.assign({},(catRec&&catRec.map)||{}); delete m[name]; m[name]=c;
+    const L=Object.entries(m).slice(-190); catRec={map:Object.fromEntries(L)};
+    db.collection("notes").doc("note-shopcat").set({key:"shopcat",list:L.map(([n,v])=>({n,c:v}))}).catch(()=>status("覚えられませんでした。",true)); }
   function splitQty(v){ const m=String(v).trim().match(/^(.*?)[\s　]*(?:[x×✕*]\s*)?(\d{1,3})(個|本|袋|パック|枚|缶|箱|玉)?$/); return m&&m[1]?{name:m[1].trim(),qty:m[2]+(m[3]||"")}:{name:String(v).trim(),qty:""}; }
   // where to buy it: a guess, then whatever the family taught it (shared, one small note record)
   const STORES=[["super","🛒","スーパー"],["drug","💊","ドラッグストア"],["daiso","💯","100均"],["home","🔨","ホームセンター"],["net","📦","ネット"],["other","🛍","そのほか"]];
   const STORE=Object.fromEntries(STORES.map(x=>[x[0],x]));
   const DRUG=/(薬|ハイター|ブリーチ|漂白|カビ|除菌|消臭|ファブリーズ|洗剤|柔軟剤|シャンプー|リンス|コンディショナー|ボディソープ|石けん|せっけん|ハンドソープ|歯ブラシ|歯磨き|マスク|絆創膏|ばんそうこう|綿棒|入浴剤|化粧水|日焼け止め|目薬|湿布|ビタミン|サプリ|生理|ナプキン|おむつ|オムツ|おしりふき|ティッシュ|トイレット)/;
-  let storeRec=null, addStore="";
+  let storeRec=null;
   const learned=n=>{ const m=(storeRec&&storeRec.map)||{}; return STORE[m[n]]?m[n]:""; };
   function guessStore(n){ return learned(n)||(DRUG.test(n)?"drug":"super"); }
   const storeOf=s=>STORE[s.store]?s.store:guessStore(s.name);
@@ -3958,16 +3977,6 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     const keys=Object.keys(m); if(keys.length>300) keys.slice(0,keys.length-300).forEach(k=>delete m[k]);
     storeRec=Object.assign({},storeRec||{key:"shopstore"},{map:m});
     const ref=db.collection("notes").doc("note-shopstore"); ref.set({key:"shopstore",list:Object.entries(m).slice(-190).map(([n,v])=>({n,s:v}))}).catch(()=>{}); }
-  function renderWhereAdd(){
-    const box=$("shopWhereAdd"); box.replaceChildren(); box.append(el("span","fl","買う場所："));
-    const v=splitQty($("shopInput").value).name, g=v?guessStore(v):"";
-    [["","おまかせ"],...STORES.filter(x=>x[0]!=="other").map(x=>[x[0],x[1]+x[2]])].forEach(([k,t])=>{
-      const b=el("button","fchip"+(addStore===k?" on":"")+(!addStore&&k&&k===g?" guess":""),t); b.type="button"; b.setAttribute("aria-pressed",addStore===k?"true":"false");
-      b.addEventListener("click",()=>{ addStore=addStore===k?"":k; renderWhereAdd(); $("shopInput").focus(); }); box.append(b); });
-    $("shopWhint").textContent=addStore?"「"+(v||"この品")+"」は"+STORE[addStore][2]+"で買う、と覚えます":v?"→ "+STORE[g][1]+STORE[g][2]+(learned(v)?"（覚えた場所）":"（予想）"):"";
-  }
-  $("shopInput").addEventListener("input",renderWhereAdd);
-  let shopFilter="all";
   /* いつもの：家族で共有する1枚の記録。items:[{n 品名, c 売り場, k 買った回数, l 最後に買った日, g だいたい何日おき}] */
   let staples=null, stCat="soon", stEdit=false;
   const stItems=()=>(staples&&Array.isArray(staples.items)?staples.items:[]), stSave=items=>db.collection("notes").doc("note-staples").set({type:"staples",items:items.slice(0,190)});
@@ -3976,7 +3985,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     names.forEach(n=>{ const x=L.find(y=>y.n===n); if(!x){ L.push({n,c:aisleOf(n),k:1,l:todayKey,g:0}); return; }
       const d=x.l?dayDiff(x.l,todayKey):0; if(d>=2) x.g=x.g?Math.round(x.g*.7+Math.min(d,x.g*3)*.3):d; x.k=Math.min(999,(x.k||0)+1); x.l=todayKey; });
     L.sort((a,b)=>(b.k||0)-(a.k||0)); stSave(L).catch(()=>{}); }
-  function renderStaples(have){ const box=$("shopStaples"), all=stItems().filter(x=>x.k>=2); box.hidden=!all.length; if(!all.length) return;
+  function renderStaples(have){ const box=$("shopStaples"), all=stItems().filter(x=>x.k>=2); box.hidden=!stEdit||!all.length; $("stEdit").textContent=stEdit?"整理をおわる":"よく買うものを整理"; if(box.hidden) return;
     const soon=all.filter(x=>x.k>=3&&stSoon(x)&&!have.has(x.n)).sort((a,b)=>b.k-a.k).slice(0,6), lab=Object.fromEntries(AISLES.map(a=>[a[0],a[1].replace(/^[^\p{L}]+/u,"")])); lab.other="そのほか";
     const cats=[["soon","そろそろ"],["top","よく買う"]].concat([...AISLES.map(a=>a[0]),"other"].filter(c=>all.some(x=>x.c===c)).map(c=>[c,lab[c]]));
     const tb=$("stTabs"), sl=tb.scrollLeft; tb.replaceChildren(...cats.map(([k,t])=>{ const b=el("button","fchip"+(stCat===k?" on":""),t); b.type="button"; b.setAttribute("aria-pressed",stCat===k?"true":"false"); b.addEventListener("click",()=>{ stCat=k; renderShop(); }); return b; })); tb.scrollLeft=sl;
@@ -3984,65 +3993,72 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     $("stList").replaceChildren(...list.map(x=>{ const on=have.has(x.n), b=el("button","stb2"+(on?" on":"")+(stEdit?" del":"")); b.type="button"; b.append(el("b","",(stEdit?"× ":on?"✓ ":"＋ ")+x.n)); if(stCat==="soon") b.append(el("small","",dayDiff(x.l,todayKey)+"日前に買った"));
       b.setAttribute("aria-label",stEdit?x.n+"を「いつもの」から外す":on?x.n+"はリストに入っています":x.n+"をリストに入れる");
       b.addEventListener("click",()=>{ if(stEdit){ stSave(stItems().filter(y=>y.n!==x.n)).catch(()=>status("外せませんでした。",true)); return; } if(!on){ addShop(x.n); return; } const it=shop.find(q=>!q.done&&q.name===x.n); if(it) db.collection("shopping").doc(it.id).delete().catch(()=>{}); }); return b; }));
-    if(!list.length) $("stList").append(el("p","upn",stCat==="soon"?"そろそろ切れそうなものはありません":"まだありません")); $("stEdit").textContent=stEdit?"できた":"整理"; }
+    if(!list.length) $("stList").append(el("p","upn",stCat==="soon"?"そろそろ切れそうなものはありません":"まだありません")); }
   const noteTried=new Set();
   function renderShop(){
     if(db&&things.length) shop.filter(s=>!s.done&&!s.note&&!noteTried.has(s.id)).forEach(s=>{ noteTried.add(s.id); const n=usualNote(usualFor(s.name)); if(n) db.collection("shopping").doc(s.id).update({note:n}).catch(()=>{}); });
+    if(siDrag) return;   // 指で動かしている間は描き直さない
     const box=$("shopAisles"); box.replaceChildren();
-    const order=[...AISLES.map(a=>a[0]),"other"], label=Object.fromEntries([...AISLES.map(a=>[a[0],a[1]]),["other","🛍 そのほか"]]);
-    const left=shop.filter(s=>!s.done);
-    const used=STORES.filter(st=>left.some(s=>storeOf(s)===st[0]));
-    if(shopFilter!=="all"&&!used.some(u=>u[0]===shopFilter)) shopFilter="all";
-    const fb=$("shopFilter"); fb.replaceChildren();
-    if(used.length>1){ [["all","ぜんぶ "+left.length]].concat(used.map(st=>[st[0],st[1]+st[2]+" "+left.filter(s=>storeOf(s)===st[0]).length])).forEach(([k,t])=>{
-      const b=el("button","fchip"+(shopFilter===k?" on":""),t); b.type="button"; b.addEventListener("click",()=>{shopFilter=k;renderShop();}); fb.append(b); }); }
-    fb.hidden=used.length<2;
-    used.filter(st=>shopFilter==="all"||shopFilter===st[0]).forEach(st=>{
-      const items=left.filter(s=>storeOf(s)===st[0]);
-      const card=el("div","card aisle stcard"); const h=el("h3","",st[1]+" "+st[2]); h.append(el("small","",items.length+"品")); card.append(h);
-      if(st[0]==="super"){   // in the supermarket, walk it aisle by aisle
-        order.forEach(key=>{
-          const list=items.filter(s=>aisleOf(s.name)===key).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));
-          if(!list.length) return;
-          card.append(el("h4","",label[key]));
-          const ul=el("ul","items"); list.forEach(s=>ul.append(shopRow(s))); card.append(ul);
-        });
-      } else { const ul=el("ul","items"); items.sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt))).forEach(s=>ul.append(shopRow(s))); card.append(ul); }
-      box.append(card);
-    });
+    const left=shop.filter(s=>!s.done), at=(a,b)=>String(a.createdAt).localeCompare(String(b.createdAt));
+    SCATS.forEach(([k,t])=>{ const L=left.filter(x=>aisleOf(x.name)===k).sort(at); if(!L.length) return;
+      const g=el("div","sgp"); g.dataset.cat=k; g.append(el("h4","",t)); const ul=el("ul","items"); L.forEach(x=>ul.append(shopRow(x))); g.append(ul); box.append(g); });
     const done=shop.filter(s=>s.done);
-    if(done.length){ const c=el("div","card aisle bought"); c.append(el("h4","","✓ カゴに入れた（"+done.length+"）")); const ul=el("ul","items"); done.forEach(s=>ul.append(shopRow(s))); c.append(ul); box.append(c); }
+    if(done.length){ const c=el("div","sgp bought"); c.append(el("h4","","✓ カゴに入れた（"+done.length+"）")); const ul=el("ul","items"); done.forEach(s=>ul.append(shopRow(s))); c.append(ul); box.append(c); }
     $("shopEmpty").hidden=shop.length>0; $("shopClear").hidden=!done.length;
     // frequent items, one tap to add again
     renderStaples(new Set(left.map(s=>s.name)));
     $("shopGo").querySelector("small").textContent=left.length?"家族に通知します・いま"+left.length+"品":"家族に「ほしいものは今のうちに」と通知します";
-    renderWhereAdd();
+    renderSug();
   }
   function shopRow(s){
     const li=el("li","item"+(s.done?" done":"")); const c=el("button","chk"+(s.done?" on":""),s.done?"✓":""); c.type="button"; c.setAttribute("aria-label",(s.done?"カゴから戻す：":"カゴに入れた：")+s.name);
     c.addEventListener("click",async()=>{c.disabled=true;try{await db.collection("shopping").doc(s.id).update({done:!s.done})}catch(e){status("更新できませんでした。",true)}c.disabled=false});
-    const tx=el("span","tx",s.name); if(s.qty) tx.append(el("span","qty","×"+s.qty)); if(s.note) tx.append(el("span","sb",s.note));
-    if(!s.done){ const cur=storeOf(s), b=el("span","stb","場所▾"); const sel=document.createElement("select"); sel.setAttribute("aria-label","「"+s.name+"」を買う場所");
-      STORES.forEach(st=>{ const o=document.createElement("option"); o.value=st[0]; o.textContent=st[1]+" "+st[2]; if(st[0]===cur) o.selected=true; sel.append(o); });
-      sel.addEventListener("change",async()=>{ const v=sel.value; learnStore(s.name,v); try{ await db.collection("shopping").doc(s.id).update({store:v}); status("「"+s.name+"」は"+STORE[v][2]+"で買う、と覚えました"); }catch(e){ status("変えられませんでした。",true); } });
-      b.append(sel); tx.append(b); }
-    li.append(c,tx,armBtn("消す",()=>db.collection("shopping").doc(s.id).delete())); return li;
+    const tx=el("button","tx",s.name); tx.type="button"; tx.setAttribute("aria-label",s.name+"を直す・売り場を変える"); if(s.qty) tx.append(el("span","qty","×"+s.qty)); if(s.note) tx.append(el("span","sb",s.note)); tx.addEventListener("click",()=>openSi(s));
+    li.append(c,tx); if(s.name===siFresh&&!s.done) li.classList.add("fresh");
+    if(!s.done){ const h=el("button","sgrab"); h.type="button"; h.tabIndex=-1; h.setAttribute("aria-hidden","true"); h.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></svg>'; h.addEventListener("pointerdown",ev=>grabSi(ev,s,li,h)); li.append(h); }
+    return li;
   }
+  /* 書くところの下：何も書いていなければよく買うもの、書き始めたら合うものだけ */
+  let siFresh="", siDrag=false, siCur=null;
+  const kana=t=>String(t||"").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-96));
+  function renderSug(){ const v=$("shopInput").value.trim(), last=v.split(/[、,，]/).pop().trim(), q=kana(splitQty(last).name), have=new Set(shop.filter(x=>!x.done).map(x=>x.name)), box=$("shopSug");
+    let L=stItems().filter(x=>!have.has(x.n));
+    if(q){ const hit=x=>{ const n=kana(x.n); return n===q?0:n.startsWith(q)?1:n.includes(q)?2:9; }; L=L.filter(x=>hit(x)<9).sort((a,b)=>hit(a)-hit(b)||(b.k||0)-(a.k||0)).slice(0,8); }
+    else L=L.filter(x=>x.k>=2).sort((a,b)=>(stSoon(b)&&b.k>=3)-(stSoon(a)&&a.k>=3)||(b.k||0)-(a.k||0)).slice(0,14);
+    box.classList.toggle("wrap",!!q); box.replaceChildren(...L.map(x=>{ const b=el("button","",x.n); b.type="button"; b.setAttribute("aria-label",x.n+"を入れる");
+      b.addEventListener("pointerdown",e=>{ if(document.activeElement===$("shopInput")) e.preventDefault(); });   // キーボードを閉じずに続けて入れられる
+      b.addEventListener("click",()=>{ $("shopInput").value=v.includes("、")||/[,，]/.test(v)?v.replace(/[^、,，]*$/,""):""; addShop(x.n); renderSug(); }); return b; }));
+    box.hidden=!L.length; $("shopHint").textContent=q&&aisleOf(splitQty(last).name)!=="other"?"→ "+catText(aisleOf(splitQty(last).name))+" に入ります":""; }
+  $("shopInput").addEventListener("input",renderSug);
+  async function moveSi(x,c){ if(!SCAT[c]||aisleOf(x.name)===c) return; learnCat(x.name,c); siFresh=x.name; renderShop();
+    status("「"+x.name+"」を "+catText(c)+" へ。次からも覚えます"); try{ await db.collection("shopping").doc(x.id).update({aisle:c}); }catch(e){} }
+  /* ≡ をつまんで動かす：下に出る売り場か、リストの見出しのところで離す */
+  function grabSi(ev,x,li,h){ if(ev.button>0) return; ev.preventDefault(); siDrag=true; const cur=aisleOf(x.name), tray=$("siTray"), g=el("div","sighost",x.name); let over=null, py=ev.clientY;
+    tray.replaceChildren(...SCATS.map(([k,t])=>{ const b=el("span",k===cur?"now":"",t); b.dataset.cat=k; return b; })); tray.hidden=false; document.body.append(g); li.classList.add("lift"); try{ h.setPointerCapture(ev.pointerId); }catch(e){}
+    const place=e=>{ py=e.clientY; g.style.transform=`translate(${Math.min(innerWidth-g.offsetWidth-8,Math.max(8,e.clientX-g.offsetWidth/2))}px,${e.clientY-64}px)`;
+      const t=document.elementsFromPoint(e.clientX,e.clientY).map(n=>n.closest&&n.closest("[data-cat]")).find(Boolean)||null; if(t!==over){ if(over) over.classList.remove("over"); over=t; if(over) over.classList.add("over"); } };
+    const roll=setInterval(()=>{ if(py<90) scrollBy(0,-9); },16);
+    const fin=ok=>{ clearInterval(roll); h.removeEventListener("pointermove",place); h.removeEventListener("pointerup",up); h.removeEventListener("pointercancel",no); g.remove(); tray.hidden=true; li.classList.remove("lift"); if(over) over.classList.remove("over"); siDrag=false; const c=ok&&over?over.dataset.cat:""; if(c&&c!==cur) moveSi(x,c); else renderShop(); }, up=()=>fin(true), no=()=>fin(false);
+    h.addEventListener("pointermove",place); h.addEventListener("pointerup",up); h.addEventListener("pointercancel",no); place(ev); }
+  function openSi(x){ siCur=x; $("siName").value=x.name; $("siQty").value=x.qty||""; const cur=aisleOf(x.name);
+    $("siCats").replaceChildren(...SCATS.map(([k,t])=>{ const b=el("button",k===cur?"on":"",t); b.type="button"; b.setAttribute("aria-pressed",k===cur?"true":"false"); b.addEventListener("click",async()=>{ const y=await saveSi(); $("siScrim").hidden=true; if(y) moveSi(y,k); }); return b; })); $("siScrim").hidden=false; }
+  async function saveSi(){ const x=siCur, name=$("siName").value.trim(), qty=$("siQty").value.trim(); if(!x||!name) return null; if(name===x.name&&qty===(x.qty||"")) return x;
+    const ch={name,qty}; if(name!==x.name&&/^いつもの：/.test(x.note||"")) ch.note=""; try{ await db.collection("shopping").doc(x.id).update(ch); return Object.assign({},x,ch); }catch(e){ status("直せませんでした。",true); return null; } }
+  $("siForm").addEventListener("submit",async e=>{ e.preventDefault(); if(await saveSi()) $("siScrim").hidden=true; });
+  $("siScrim").addEventListener("click",e=>{ if(e.target===$("siScrim")) $("siScrim").hidden=true; });
+  $("siDel").addEventListener("click",async()=>{ const x=siCur; $("siScrim").hidden=true; try{ await db.collection("shopping").doc(x.id).delete(); status("「"+x.name+"」を消しました"); }catch(e){ status("消せませんでした。",true); } });
   async function addShop(v){ if(!db) return; const {name,qty}=splitQty(v); if(!name) return;
     const dup=shop.find(s=>!s.done&&s.name===name); if(dup){ status("「"+name+"」はもう入っています"); return; }
-    const u=usualFor(name); const store=addStore||(u&&STORE[u.store]?u.store:guessStore(name)); if(addStore) learnStore(name,addStore);
+    const u=usualFor(name); const store=u&&STORE[u.store]?u.store:guessStore(name); siFresh=name; setTimeout(()=>{ if(siFresh===name) siFresh=""; },1700);
     try{ await db.collection("shopping").add(Object.assign({name,qty,aisle:aisleOf(name),store,done:false,createdAt:new Date().toISOString()},usualNote(u)?{note:usualNote(u)}:{})); }catch(e){ status("追加できませんでした。",true); } }
   $("shopForm").addEventListener("submit",async ev=>{ev.preventDefault();const v=$("shopInput").value.trim();if(!v)return;$("shopInput").value="";
-    for(const part of v.split(/[、,，]/).map(x=>x.trim()).filter(Boolean)) await addShop(part); addStore=""; renderWhereAdd(); });
+    for(const part of v.split(/[、,，]/).map(x=>x.trim()).filter(Boolean)) await addShop(part); renderSug(); });
   $("shopClear").addEventListener("click",async()=>{ const d=shop.filter(s=>s.done); bumpStaples(d.map(s=>s.name)); try{for(const s of d)await db.collection("shopping").doc(s.id).delete();status("おつかれさま！買ったものを片づけました")}catch(e){status("一部消せませんでした。",true)}});
   $("stEdit").addEventListener("click",()=>{ stEdit=!stEdit; renderShop(); });
-  $("shopMore").addEventListener("click",()=>$("shopWhereAdd").classList.toggle("open"));
   $("shopGo").addEventListener("click",async()=>{ const b=$("shopGo"); b.disabled=true; try{ await window.__koyomiApi("shop_go",{count:shop.filter(s=>!s.done).length}); status("家族に知らせました。いってらっしゃい！"); }catch(e){ status(e&&e.status===429?"さっき知らせたばかりです":"知らせられませんでした。",true); } setTimeout(()=>b.disabled=false,4000); });
   $("shopShare").addEventListener("click",async()=>{
     const left=shop.filter(s=>!s.done); if(!left.length){ status("買うものはありません"); return; }
-    const lines=["🛒 買い物リスト"]; const order=[...AISLES.map(a=>a[0]),"other"];
-    STORES.forEach(st=>{ const inS=left.filter(s=>storeOf(s)===st[0]); if(!inS.length) return; lines.push("","【"+st[2]+"】");
-      order.forEach(k=>{ inS.filter(s=>aisleOf(s.name)===k).forEach(s=>lines.push("・"+s.name+(s.qty?" ×"+s.qty:""))); }); });
+    const lines=["🛒 買い物リスト"]; SCATS.forEach(([k])=>{ const L=left.filter(x=>aisleOf(x.name)===k); if(!L.length) return; lines.push("","【"+catText(k)+"】"); L.forEach(x=>lines.push("・"+x.name+(x.qty?" ×"+x.qty:""))); });
     const text=lines.join("\n");
     try{ if(navigator.share){ await navigator.share({text}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
     try{ await navigator.clipboard.writeText(text); status("コピーしました。LINEに貼りつけてください"); }catch(e){ location.href="https://line.me/R/msg/text/?"+encodeURIComponent(text); }
@@ -6014,7 +6030,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       db.collection("recipes").onSnapshot(s=>{recipes=rows(s);renderMe()});
       db.collection("routines").onSnapshot(s=>{routines=rows(s);renderMe()});
       db.collection("keeps").onSnapshot(s=>{keeps=rows(s);renderKeeps();renderMemHome()});
-      db.collection("notes").onSnapshot(s=>{const all=rows(s); renderBaby(all); prints=all.filter(x=>x.type==="print"&&!x._private); renderPrints(); values=all.find(x=>x.type==="values"&&x._private&&Array.isArray(x.axes))||null; money=all.find(x=>x.type==="money"&&x._private)||null; dbests=all.filter(x=>x.type==="diarybest"&&x._private&&x.key); medias=all.filter(x=>x.type==="media"&&x._private&&x.title).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.createdAt||"").localeCompare(String(a.createdAt||""))); exps=all.filter(x=>x.type==="experiment"&&x._private).sort((a,b)=>String(b.start).localeCompare(String(a.start))); daymemos=all.filter(x=>x.type==="daymemo"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); reviews=all.filter(x=>x.type==="review"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); memos=all.filter(x=>x.type==="memo"&&x._private); health=all.filter(x=>x.type==="health"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")); hlLogs={}; all.forEach(x=>{ if(x.type==="healthlog"&&x._private&&x.res) hlLogs[x.res]=x; }); diaries=all.filter(x=>x.type==="diary"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); checklists=all.filter(x=>x.type==="checklist"&&x._private&&Array.isArray(x.steps)); news=all.filter(x=>x.type==="news"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); meals=all.filter(x=>x.type==="meal"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); mealCfg=all.find(x=>x.type==="mealcfg"&&x._private)||null; recaps=all.filter(x=>x.type==="newsrecap"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); hlReps=all.filter(x=>x.type==="healthreport"&&x._private&&Array.isArray(x.lines)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.id).localeCompare(String(a.id))); renderMe(); staples=all.find(x=>x.type==="staples"&&!x._private)||null; storeRec=all.find(x=>x.key==="shopstore")||null; if(storeRec) storeRec=Object.assign({},storeRec,{map:Object.fromEntries((storeRec.list||[]).map(x=>[x.n,x.s]))}); renderShop();});
+      db.collection("notes").onSnapshot(s=>{const all=rows(s); renderBaby(all); prints=all.filter(x=>x.type==="print"&&!x._private); renderPrints(); values=all.find(x=>x.type==="values"&&x._private&&Array.isArray(x.axes))||null; money=all.find(x=>x.type==="money"&&x._private)||null; dbests=all.filter(x=>x.type==="diarybest"&&x._private&&x.key); medias=all.filter(x=>x.type==="media"&&x._private&&x.title).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.createdAt||"").localeCompare(String(a.createdAt||""))); exps=all.filter(x=>x.type==="experiment"&&x._private).sort((a,b)=>String(b.start).localeCompare(String(a.start))); daymemos=all.filter(x=>x.type==="daymemo"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); reviews=all.filter(x=>x.type==="review"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); memos=all.filter(x=>x.type==="memo"&&x._private); health=all.filter(x=>x.type==="health"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")); hlLogs={}; all.forEach(x=>{ if(x.type==="healthlog"&&x._private&&x.res) hlLogs[x.res]=x; }); diaries=all.filter(x=>x.type==="diary"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); checklists=all.filter(x=>x.type==="checklist"&&x._private&&Array.isArray(x.steps)); news=all.filter(x=>x.type==="news"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); meals=all.filter(x=>x.type==="meal"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); mealCfg=all.find(x=>x.type==="mealcfg"&&x._private)||null; recaps=all.filter(x=>x.type==="newsrecap"&&x._private&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")).sort((a,b)=>b.date.localeCompare(a.date)); hlReps=all.filter(x=>x.type==="healthreport"&&x._private&&Array.isArray(x.lines)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.id).localeCompare(String(a.id))); renderMe(); staples=all.find(x=>x.type==="staples"&&!x._private)||null; catRec=all.find(x=>x.key==="shopcat"&&!x._private)||null; if(catRec) catRec=Object.assign({},catRec,{map:Object.fromEntries((catRec.list||[]).map(x=>[x.n,x.c]))}); storeRec=all.find(x=>x.key==="shopstore")||null; if(storeRec) storeRec=Object.assign({},storeRec,{map:Object.fromEntries((storeRec.list||[]).map(x=>[x.n,x.s]))}); renderShop();});
       db.collection("shopping").onSnapshot(s=>{const all=rows(s); wants=all.filter(x=>x._private&&x.list==="wants"); shop=all.filter(x=>!(x._private&&x.list==="wants"));renderShop();renderHome();renderPrints();renderWants()});
       db.collection("wishes").onSnapshot(s=>{wishes=rows(s);renderWish()});
       db.collection("garbage").onSnapshot(s=>{garbage=rows(s);renderHome();renderCal();renderPlaces();try{renderTdTop();renderTdNight()}catch(e){}});
