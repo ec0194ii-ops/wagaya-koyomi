@@ -1785,7 +1785,7 @@ body{font-family:var(--f-body)}
 .mgrid.nmview .cc[class*="p-"]{background:color-mix(in srgb,var(--c) 36%,var(--paper))} .mgrid.nmview .cc.sp[class*="p-"]{background:color-mix(in srgb,var(--c) 50%,var(--paper));padding-left:3px;letter-spacing:0} .mgrid.nmview .cc.sp.lb b{font-weight:700;letter-spacing:-.03em;text-overflow:clip}
 .mgrid.nmview .cc.kari[class*="p-"]{background:color-mix(in srgb,var(--c) 14%,var(--paper));box-shadow:none;border:1.5px dashed var(--c);border-inline-width:0;padding-top:.5px} .mgrid.nmview .cc.kari.st,.mgrid.nmview .cc.kari:not(.sp){border-left-width:1.5px} .mgrid.nmview .cc.kari.en,.mgrid.nmview .cc.kari:not(.sp){border-right-width:1.5px}
 .mgrid.nmview .day.past{background:color-mix(in srgb,var(--fg) 5%,transparent)} .mgrid.nmview .day.past .dn{color:var(--muted)!important;font-weight:400;opacity:.75}
-.mgrid.nmview .day.past .cc[class*="p-"]{background:color-mix(in srgb,var(--fg) 9%,var(--paper));color:var(--muted);font-weight:500} .mgrid.nmview .day.past :is(.wkd,.hname){opacity:.4}
+.mgrid.nmview .day.past .cc[class*="p-"]{background:color-mix(in srgb,var(--fg) 9%,var(--paper));color:var(--muted);font-weight:500} .mgrid.nmview .day.past .hname{opacity:.4}
 .mgrid.nmview .day.past[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .dyln{margin:16px 0 0;scroll-margin:12px 0 calc(92px + env(safe-area-inset-bottom))} .dylh{display:flex;align-items:center;gap:2px;margin:0 -6px 8px} .dylh h2{margin:0 2px;font-size:18px;white-space:nowrap} .dylh h2 em{font-style:normal;font-size:12px;font-weight:700;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--accent-ink);vertical-align:2px;font-family:inherit;letter-spacing:0} .dylh h2 em.fin{background:var(--sunk);color:var(--muted)} .dylh .dnav{width:40px;height:44px} .dylw{margin-left:auto;padding-right:8px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dyla{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px} .dyla>button,.dyla>span{border:0;font:inherit;font-size:14px;font-weight:600;line-height:1.35;min-height:36px;display:inline-flex;align-items:center;gap:6px;text-align:left;padding:6px 11px;border-radius:10px;background:color-mix(in srgb,var(--c,var(--faint)) 22%,var(--paper));color:var(--fg)} .dyla .td.ok{color:var(--muted);font-weight:500;box-shadow:none;padding-inline:4px} .dyla .td{background:none;box-shadow:inset 0 0 0 1px var(--line)} .dyla .gb{background:none;padding-inline:2px;color:var(--muted);font-weight:500} .dyla small{font-weight:500;font-size:12.5px;color:var(--muted)}
@@ -1796,7 +1796,6 @@ body{font-family:var(--f-body)}
 .dylr.nowr .tm{color:var(--hot);font-size:14px;padding-top:0} .dylr.nowr .rl::after{background:var(--hot);top:4px;left:4px;width:10px;height:10px} .dylr.nowr .bd0{height:2px;background:var(--hot);margin:8px 0 14px;border-radius:2px;position:relative} .dylr.nowr .bd0::after{content:"いま";position:absolute;right:0;top:-9px;font-size:12px;font-weight:700;line-height:18px;color:var(--hot);background:var(--bg,var(--paper));padding-left:6px}
 .dylr.fin .tm,.dylr.fin .bd b{color:var(--muted);font-weight:500} .dylr.fin .bd{background:color-mix(in srgb,var(--fg) 5%,var(--paper))} .dylr.fin .rl::after{background:var(--faint)} .dyln .none{margin:2px 2px 6px;font-size:14px;color:var(--muted)}
 #cdBody :is(.vt2,#cdAll,#cdEmpty,#cdTimeBox,#cdPills),#cdList>li:not(.ogday){display:none!important} #cdListBox:not(:has(.ogday)){display:none} .evdel{display:flex;justify-content:flex-end;gap:16px} .evdel[hidden]{display:none} .evdel button{min-height:40px;font-size:14px}
-.mgrid.nmview .wkd{display:flex;gap:3px;justify-content:center;height:6px;margin-top:1px} .mgrid.nmview .wkd i{width:6px;height:6px;border-radius:50%}
 .mgrid.nmview .more{font-size:11px;text-align:center;color:var(--muted)}
 .mgrid.nmview .hname{font-size:10.5px;color:var(--hot);text-align:center;line-height:1.2;margin:0!important;order:0}
 #foldBtn,#calWeekNote{display:none}
@@ -1870,7 +1869,8 @@ body:has(:is(#pane-shop,#pane-todo):not([hidden])) .fab{display:none!important}
 #pane-todo .item .tx{border:0;background:none;color:inherit;font:inherit;font-size:16px;text-align:left;min-height:48px;padding:8px 0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;line-height:1.45} #pane-todo .item.done .tx{color:var(--muted)}
 #pane-todo .item .sb{font-size:14px;line-height:1.4;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #pane-todo .item .dd{flex:none;margin-left:10px;font-size:14px;color:var(--muted)} #pane-todo .item .dd.late{color:var(--danger)} #pane-todo .lk{flex:none;margin-left:8px;font-size:12px;opacity:.45}
 .tdmore{width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:600;text-align:left;padding:0 2px 0 38px;cursor:pointer}
-.tdfold{margin-top:24px} .tdfold>summary{min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer} .tdfold+.tdfold,#todoDoneBox{margin-top:0} #todoEmpty{margin-top:24px} .phbtn[hidden]{display:none}
+.tdfold{margin-top:24px} .tdfold>summary{min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer} .tdfold+.tdfold,#todoDoneBox{margin-top:0} .mgrid.nmview .cc.wkly[class*="p-"]{background:color-mix(in srgb,var(--c) 16%,var(--paper));font-weight:500} .mgrid.nmview .day.past .cc.wkly[class*="p-"]{background:none}
+#todoEmpty{margin-top:24px} .phbtn[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1959,7 +1959,7 @@ body:has(:is(#pane-shop,#pane-todo):not([hidden])) .fab{display:none!important}
   <section class="dyln" id="dylSecx" aria-label="えらんだ日の予定"><div class="dylh"><button class="dnav" id="dPrev" type="button" aria-label="前の日">‹</button><h2 id="dylTx"></h2><button class="dnav" id="dNext" type="button" aria-label="次の日">›</button><span class="dylw" id="dylWx"></span></div><div id="dylBoxx"></div></section>
   <div id="calWeekNote"></div>
   <div class="legend" id="calLegend">
-    <span><span class="pp sm p-papa">パ</span><span class="pp sm p-mama">マ</span><span class="pp sm p-yuzu">ゆ</span><span class="pp sm p-family">家</span>&nbsp; 色＝だれの予定　● 毎週　点線＝仮　灰＝終わった日</span>
+    <span><span class="pp sm p-papa">パ</span><span class="pp sm p-mama">マ</span><span class="pp sm p-yuzu">ゆ</span><span class="pp sm p-family">家</span>&nbsp; 色＝だれの予定　うすい色＝毎週　点線＝仮　灰＝終わった日</span>
   </div>
   <div class="up" id="upSec"><h2>これからの予定</h2><div id="upList"></div></div>
   <details class="dayfold" id="dayFold"><summary id="dayFoldT">この日の写真・天気</summary>
@@ -2985,15 +2985,15 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     const evs=eventsOn(k), tds=todosOn(k), w=wxFor(k);
     b.setAttribute("aria-label",fmtDay(k)+(HOL[k]?"、"+HOL[k]:"")+(evs.length?`、予定${evs.length}件`:"")+(tds.length?`、締切${tds.length}件`:""));
     const dh=el("span","dh"); dh.append(el("span","dn",d.getDate())); b.append(dh);
-    const chips=[], wkd=new Set();
+    const chips=[], wkly=[];
     evs.forEach(e=>{ const kk=colorOf(e.who), t=calShort(e.title), kr=/[（(]仮[）)]/.test(e.title||"")?" kari":"";
       if(isSpan(e)){ const st=k===e.date, en=k===e.endDate, lb=st||col===0, c=el("span","cc sp p-"+kk+kr+(st?" st":"")+(en?" en":"")+(lb?" lb":""));
         if(lb){ const x=el("b","",t); x.style.width="calc("+(Math.min(7-col,dayDiff(k,e.endDate)+1)*100)+"% - 4px)"; c.append(x); } chips.push(c); }
-      else if(e.repeat==="weekly") wkd.add(kk);
+      else if(e.repeat==="weekly") wkly.push(el("span","cc wkly p-"+kk,t));
       else chips.push(el("span","cc p-"+kk+kr,t)); });
     tds.filter(t=>!t.done&&!papaOnly(t)).forEach(t=>chips.push(el("span","cc todo"+(t.due<todayKey?" late":""),calShort(t.title))));
+    chips.push(...wkly);   // 毎週のものは最後に、うすい見た目で
     const max=3; chips.slice(0,max).forEach(c=>b.append(c)); if(chips.length>max) b.append(el("span","more","ほか"+(chips.length-max)));
-    if(wkd.size){ const w2=el("span","wkd"); wkd.forEach(x=>{ const i=el("i"); i.style.background="var(--"+x+")"; w2.append(i); }); b.append(w2); }
     if(HOL[k]) b.append(el("span","hname",HOL[k]));
     b.addEventListener("click",()=>{ selectDay(k); $("dylSecx").scrollIntoView({block:"nearest",behavior:"smooth"}); });
     return b;
@@ -4019,7 +4019,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   function renderShop(){
     if(db&&things.length) shop.filter(s=>!s.done&&!s.note&&!noteTried.has(s.id)).forEach(s=>{ noteTried.add(s.id); const n=usualNote(usualFor(s.name)); if(n) db.collection("shopping").doc(s.id).update({note:n}).catch(()=>{}); });
     if(siDrag) return;   // 指で動かしている間は描き直さない
-    const box=$("shopAisles"); box.replaceChildren();
+    const y0=window.scrollY, host=$("shopAisles"), box=document.createDocumentFragment();   // 作り終えてから一度に差し替える（途中で縦が縮むと上に戻ってしまう）
     const left=shop.filter(s=>!s.done), at=(a,b)=>String(a.createdAt).localeCompare(String(b.createdAt));
     const used=STORES.map(t=>t[0]).filter(k=>left.some(x=>storeOf(x)===k)); if(shopTab!=="all"&&!used.includes(shopTab)) shopTab="all";
     const tb=$("shopTabs"), sl=tb.scrollLeft; tb.hidden=used.length<2; tb.replaceChildren(...["all",...used].map(k=>{ const n=k==="all"?left.length:left.filter(x=>storeOf(x)===k).length, b=el("button","fchip"+(shopTab===k?" on":""),(k==="all"?"ぜんぶ":storeTx(k))+" "+n); b.type="button"; b.setAttribute("aria-pressed",shopTab===k?"true":"false"); b.addEventListener("click",()=>{ shopTab=k; renderShop(); }); return b; })); tb.scrollLeft=sl;
@@ -4031,11 +4031,13 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       box.append(box2); });
     const done=shop.filter(s=>s.done);
     if(done.length){ const c=el("section","sst bought"), dg=el("div","sgp one"); c.append(el("h3","","✓ カゴに入れた "+done.length)); const ul=el("ul","items"); done.forEach(s=>ul.append(shopRow(s))); dg.append(ul); c.append(dg); box.append(c); }
+    host.replaceChildren(box);
     $("shopEmpty").hidden=shop.length>0; $("shopClear").hidden=!done.length;
     // frequent items, one tap to add again
     renderStaples(new Set(left.map(s=>s.name)));
     $("shopGo").querySelector("small").textContent=left.length?"家族に通知します・いま"+left.length+"品":"家族に「ほしいものは今のうちに」と通知します";
     renderSug();
+    if(!$("pane-shop").hidden&&window.scrollY!==y0) window.scrollTo(0,y0);
   }
   function shopRow(s){
     const li=el("li","item"+(s.done?" done":"")); const c=el("button","chk"+(s.done?" on":""),s.done?"✓":""); c.type="button"; c.setAttribute("aria-label",(s.done?"カゴから戻す：":"カゴに入れた：")+s.name);
