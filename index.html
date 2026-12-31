@@ -1796,6 +1796,18 @@ body{font-family:var(--f-body)}
 .mgrid.nmview .cc{font-size:11.5px;line-height:1.28;padding:2px 1px 2px 2px;margin:0 1px;-webkit-line-clamp:3;letter-spacing:-.02em;font-weight:700}
 .mgrid.nmview .cc[class*="p-"]{background:color-mix(in srgb,var(--c) 36%,var(--paper))} .mgrid.nmview .cc.sp[class*="p-"]{background:color-mix(in srgb,var(--c) 50%,var(--paper));padding-left:3px;letter-spacing:0} .mgrid.nmview .cc.sp.lb b{font-weight:700;letter-spacing:-.03em;text-overflow:clip}
 .mgrid.nmview .cc.kari[class*="p-"]{background:color-mix(in srgb,var(--c) 14%,var(--paper));box-shadow:none;border:1.5px dashed var(--c);border-inline-width:0;padding-top:.5px} .mgrid.nmview .cc.kari.st,.mgrid.nmview .cc.kari:not(.sp){border-left-width:1.5px} .mgrid.nmview .cc.kari.en,.mgrid.nmview .cc.kari:not(.sp){border-right-width:1.5px}
+.mgrid.nmview .day.past{background:color-mix(in srgb,var(--fg) 5%,transparent)} .mgrid.nmview .day.past .dn{color:var(--muted)!important;font-weight:400;opacity:.75}
+.mgrid.nmview .day.past .cc[class*="p-"]{background:color-mix(in srgb,var(--fg) 9%,var(--paper));color:var(--muted);font-weight:500} .mgrid.nmview .day.past :is(.wkd,.hname){opacity:.4}
+.mgrid.nmview .day.past[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.dyln{margin:16px 0 0;scroll-margin:12px 0 calc(92px + env(safe-area-inset-bottom))} .dylh{display:flex;align-items:center;gap:2px;margin:0 -6px 8px} .dylh h2{margin:0 2px;font-size:18px;white-space:nowrap} .dylh h2 em{font-style:normal;font-size:12px;font-weight:700;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--accent-ink);vertical-align:2px;font-family:inherit;letter-spacing:0} .dylh h2 em.fin{background:var(--sunk);color:var(--muted)} .dylh .dnav{width:40px;height:44px} .dylw{margin-left:auto;padding-right:8px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dyla{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px} .dyla>button,.dyla>span{border:0;font:inherit;font-size:14px;font-weight:600;line-height:1.35;min-height:36px;display:inline-flex;align-items:center;gap:6px;text-align:left;padding:6px 11px;border-radius:10px;background:color-mix(in srgb,var(--c,var(--faint)) 22%,var(--paper));color:var(--fg)} .dyla .td.ok{color:var(--muted);font-weight:500;box-shadow:none;padding-inline:4px} .dyla .td{background:none;box-shadow:inset 0 0 0 1px var(--line)} .dyla .gb{background:none;padding-inline:2px;color:var(--muted);font-weight:500} .dyla small{font-weight:500;font-size:12.5px;color:var(--muted)}
+.dylr{display:grid;grid-template-columns:50px 18px minmax(0,1fr);column-gap:6px;position:relative} .dylr .tm{text-align:right;font-family:var(--f-num);font-size:16px;font-weight:700;line-height:1.3;padding-top:9px} .dylr .tm small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.dylr .rl{position:relative} .dylr .rl::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--line)} .dylr.first .rl::before{top:16px} .dylr.last .rl::before{bottom:calc(100% - 16px)} .dylr .rl::after{content:"";position:absolute;left:3px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--bg,var(--paper))}
+.dylr .bd{border:0;font:inherit;color:var(--fg);text-align:left;border-radius:12px;background:color-mix(in srgb,var(--c) 18%,var(--paper));padding:8px 12px;margin:0 0 8px;min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer} .dylr .bd>span:first-child{flex:1;min-width:0} .dylr .bd b{display:block;font-size:15.5px;font-weight:700;line-height:1.4;overflow-wrap:anywhere} .dylr .bd small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;color:var(--muted);line-height:1.45}
+.dylr.gap .bd0{font-size:12.5px;color:var(--muted);padding:1px 0 9px 2px} .dylr.gap .rl::before{background:repeating-linear-gradient(var(--line) 0 4px,transparent 4px 8px)} .dylr.gap .rl::after{display:none}
+.dylr.nowr .tm{color:var(--hot);font-size:14px;padding-top:0} .dylr.nowr .rl::after{background:var(--hot);top:4px;left:4px;width:10px;height:10px} .dylr.nowr .bd0{height:2px;background:var(--hot);margin:8px 0 14px;border-radius:2px;position:relative} .dylr.nowr .bd0::after{content:"いま";position:absolute;right:0;top:-9px;font-size:12px;font-weight:700;line-height:18px;color:var(--hot);background:var(--bg,var(--paper));padding-left:6px}
+.dylr.fin .tm,.dylr.fin .bd b{color:var(--muted);font-weight:500} .dylr.fin .bd{background:color-mix(in srgb,var(--fg) 5%,var(--paper))} .dylr.fin .rl::after{background:var(--faint)} .dyln .none{margin:2px 2px 6px;font-size:14px;color:var(--muted)}
+#cdBody :is(.vt2,#cdAll,#cdEmpty,#cdTimeBox,#cdPills),#cdList>li:not(.ogday){display:none!important} #cdListBox:not(:has(.ogday)){display:none} .evdel{display:flex;justify-content:flex-end;gap:16px} .evdel[hidden]{display:none} .evdel button{min-height:40px;font-size:14px}
 .mgrid.nmview .wkd{display:flex;gap:3px;justify-content:center;height:6px;margin-top:1px} .mgrid.nmview .wkd i{width:6px;height:6px;border-radius:50%}
 .mgrid.nmview .more{font-size:11px;text-align:center;color:var(--muted)}
 .mgrid.nmview .hname{font-size:10.5px;color:var(--hot);text-align:center;line-height:1.2;margin:0!important;order:0}
@@ -1942,14 +1954,15 @@ body:has(#pane-shop:not([hidden])) .fab{display:none!important}
     <div class="mgrid" id="grid" role="group" aria-label="カレンダー"></div>
     <button class="foldbtn" id="foldBtn" type="button" aria-expanded="true"><span class="grip" aria-hidden="true"></span><span id="foldTx"></span></button>
   </div>
+  <section class="dyln" id="dylSecx" aria-label="えらんだ日の予定"><div class="dylh"><button class="dnav" id="dPrev" type="button" aria-label="前の日">‹</button><h2 id="dylTx"></h2><button class="dnav" id="dNext" type="button" aria-label="次の日">›</button><span class="dylw" id="dylWx"></span></div><div id="dylBoxx"></div></section>
   <div id="calWeekNote"></div>
   <div class="legend" id="calLegend">
-    <span><span class="pp sm p-papa">パ</span><span class="pp sm p-mama">マ</span><span class="pp sm p-yuzu">ゆ</span><span class="pp sm p-family">家</span>&nbsp; 色＝だれの予定　● 毎週　点線＝仮</span>
+    <span><span class="pp sm p-papa">パ</span><span class="pp sm p-mama">マ</span><span class="pp sm p-yuzu">ゆ</span><span class="pp sm p-family">家</span>&nbsp; 色＝だれの予定　● 毎週　点線＝仮　灰＝終わった日</span>
   </div>
   <div class="up" id="upSec"><h2>これからの予定</h2><div id="upList"></div></div>
-  <details class="dayfold" id="dayFold"><summary id="dayFoldT">この日の写真・天気・時間割</summary>
+  <details class="dayfold" id="dayFold"><summary id="dayFoldT">この日の写真・天気</summary>
   <div class="sec" id="cdBody">
-    <div class="sech"><div class="cdt"><button class="dnav" id="dPrev" type="button" aria-label="前の日">‹</button><h2 id="cdTitle"></h2><button class="dnav" id="dNext" type="button" aria-label="次の日">›</button></div>
+    <div class="sech"><div class="cdt"><h2 id="cdTitle"></h2></div>
       <div class="vt vt2" role="group" aria-label="この日の見かた"><button type="button" id="vList" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>リスト</button><button type="button" id="vTime" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>時間割</button></div>
     </div>
     <div id="cdSuggest"></div>
@@ -2436,6 +2449,7 @@ body:has(#pane-shop:not([hidden])) .fab{display:none!important}
   <form class="sheet" id="evForm" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="evFormTitle">
     <div class="grab"></div>
     <div class="shh"><h3 id="evFormTitle">予定を追加</h3><button type="button" class="lnk" id="evClose" style="font-size:14px">閉じる</button></div>
+    <div class="evdel" id="evDelBox" hidden></div>
     <button type="button" class="phbtn" id="phOpen"><span aria-hidden="true">📷</span><span><b>写真から予定にする</b><small>おたよりや紙の予定表を撮るだけ</small></span><span aria-hidden="true">›</span></button>
     <div class="quick" id="quickBox">
       <input type="text" id="qText" placeholder="ひとことで：明日10時 歯医者／牛乳と卵、金曜までに書類" aria-label="ひとことで入力" enterkeyhint="done">
@@ -2593,7 +2607,6 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   let db=null, events=[], todos=[], shop=[], wishes=[], garbage=[], places=[], weather=null, outings=[], ogMeta=null, things=[], recipes=[], routines=[], keeps=[], memos=[], health=[], hlLogs={}, hlReps=[], news=[], recaps=[], meals=[], mealCfg=null, checklists=[], diaries=[], values=null, reviews=[], wants=[], daymemos=[], money=null, exps=[], dbests=[], medias=[];
   let homeSel=todayKey, calSel=todayKey, view=new Date(now.getFullYear(),now.getMonth(),1);
   let editing=null, formMode="ev", dayMode="list";
-  try{ if(localStorage.getItem("wagaya-daymode")==="time") dayMode="time"; }catch(e){}
 
   /* ---------- model helpers ---------- */
   const whoList=w=>{const a=Array.isArray(w)?w:[];if(a.includes("family"))return ["family"];const b=a.filter(x=>WHO[x]);return b.length?b:["family"]};
@@ -2972,7 +2985,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   })();
   function calCell(d,out){
     const k=ymd(d), dw=d.getDay(), col=(dw+6)%7;
-    const b=el("button","day"+(out?" out":"")+(k===todayKey?" today":"")+(dw===0?" sun":dw===6?" sat":"")+(HOL[k]?" hol":"")); b.type="button";
+    const b=el("button","day"+(out?" out":"")+(k===todayKey?" today":k<todayKey?" past":"")+(dw===0?" sun":dw===6?" sat":"")+(HOL[k]?" hol":"")); b.type="button";
     b.setAttribute("aria-pressed",k===calSel?"true":"false");
     if(calLayer==="photo"){
       const ph=photoOf(k); if(ph) b.classList.add("has"); if(k>todayKey) b.classList.add("future");
@@ -2996,7 +3009,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     const max=3; chips.slice(0,max).forEach(c=>b.append(c)); if(chips.length>max) b.append(el("span","more","ほか"+(chips.length-max)));
     if(wkd.size){ const w2=el("span","wkd"); wkd.forEach(x=>{ const i=el("i"); i.style.background="var(--"+x+")"; w2.append(i); }); b.append(w2); }
     if(HOL[k]) b.append(el("span","hname",HOL[k]));
-    b.addEventListener("click",()=>selectDay(k));
+    b.addEventListener("click",()=>{ selectDay(k); $("dylSecx").scrollIntoView({block:"nearest",behavior:"smooth"}); });
     return b;
   }
   const calName=t=>String(t||"").replace(/^[^\p{L}\p{N}（(]+/u,"").replace(/^[（(]仮[）)]/,"")||String(t||"");   // マス目では絵文字を省いて名前を読ませる
@@ -3013,8 +3026,26 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     if(!evs.length&&!tds.length) li.append(el("p","upn","予定はありません"));
     const g=garbageFor(k); if(g.length) li.append(el("div","upg",""+g.map(x=>x.kind).join("・")+"の日"));
     r.append(dc,li); return r; }
-  function renderUp(){ const box=$("upList"), photo=calLayer==="photo"; $("upSec").hidden=photo; $("dayFold").classList.toggle("ph",photo); if(photo) $("dayFold").open=true; $("dayFoldT").textContent=md(calSel)+"に写真をのせる・天気・時間割";
-    box.replaceChildren(upDay(calSel,true)); if(photo) return; let n=1, skip=new Set(eventsOn(calSel).filter(isSpan).map(e=>e.id));
+  const minText=m=>(m>=60?Math.floor(m/60)+"時間":"")+(m%60?m%60+"分":"");
+  function renderDayLine(){ const k=calSel, photo=calLayer==="photo", past=k<todayKey, box=$("dylBoxx"); $("dylSecx").hidden=photo; if(photo) return;
+    const evs=eventsOn(k), tds=todosOn(k).filter(t=>!papaOnly(t)), timed=evs.filter(e=>e.time).sort((a,b)=>toMin(a.time)-toMin(b.time)), g=garbageFor(k), w=wxFor(k), h=$("dylTx");
+    h.replaceChildren(md(k)+"（"+DOW[k2d(k).getDay()]+"）"); if(k===todayKey||k===tmrKey||past) h.append(el("em",past?"fin":"",past?"終わった日":k===todayKey?"今日":"明日"));
+    $("dylWx").textContent=w&&!past?(w.icon||"")+" "+(hiOf(w)??"-")+"°/"+(loOf(w)??"-")+"°"+(w.pop!=null&&w.pop>=30?" ☂"+w.pop+"%":""):"";
+    const all=el("div","dyla");
+    evs.filter(e=>!e.time).forEach(e=>{ const b=el("button","",calName(e.title)); b.type="button"; b.style.setProperty("--c","var(--"+colorOf(e.who)+")"); if(isSpan(e)) b.append(el("small","",md(e.date)+"〜"+md(e.endDate))); whoList(e.who).forEach(x=>b.append(badge(x,true))); b.addEventListener("click",()=>openSheet("ev",e)); all.append(b); });
+    tds.slice().sort((a,b)=>!!a.done-!!b.done).forEach(t=>{ const b=el("button","td"+(t.done?" ok":""),(t.done?"✓ ":"")+calName(t.title)); b.type="button"; if(!t.done) b.append(el("small","","締め切り")); b.addEventListener("click",()=>openSheet("todo",t)); all.append(b); });
+    if(g.length) all.append(el("span","gb","🗑 "+g.map(x=>x.kind).join("・"))); box.replaceChildren(); if(all.children.length) box.append(all);
+    if(!timed.length){ box.append(el("p","none",evs.length||tds.length?"時間の決まった予定はありません":"予定はありません")); return; }
+    const row=(cls,t,sub)=>{ const r=el("div","dylr "+cls), tm=el("span","tm",t); if(sub) tm.append(el("small","",sub)); r.append(tm,el("span","rl")); return r; }, d=new Date(), nowM=d.getHours()*60+d.getMinutes(), today=k===todayKey;
+    let last=null, put=!today; lastOpen=false; const nowRow=()=>{ const r=row("nowr",d.getHours()+":"+pad(d.getMinutes())); r.append(el("span","bd0")); box.append(r); put=true; };
+    timed.forEach(e=>{ const a=toMin(e.time), z=e.end&&toMin(e.end)>a?toMin(e.end):a; const gap=tx=>{ const r=row("gap",""); r.append(el("span","bd0",tx)); box.append(r); };
+      if(!put&&nowM<a){ nowRow(); if(a-nowM>=10) gap("次まで "+minText(a-nowM)); } else if(last!=null&&!lastOpen&&a-last>=30) gap(minText(a-last)+" あき"); const fin=past||today&&(e.end?z:a+60)<=nowM, r=row(fin?"fin":"",e.time,e.end?"〜"+e.end:""); r.style.setProperty("--c","var(--"+colorOf(e.who)+")");
+      const b=el("button","bd"), t=el("span"), ws=el("span","whos"); b.type="button"; t.append(el("b","",e.title)); const info=[e.end?minText(z-a):"",e.repeat==="weekly"?"毎週":"",e.memo?String(e.memo).split("\n")[0]:""].filter(Boolean).join("・"); if(info) t.append(el("small","",info)); whoList(e.who).forEach(x=>ws.append(badge(x,true))); b.append(t,ws); b.addEventListener("click",()=>openSheet("ev",e)); r.append(b); box.append(r);
+      if(last==null||z>=last){ last=z; lastOpen=!e.end; } });
+    if(!put) nowRow(); const R=[...box.querySelectorAll(".dylr")]; R[0].classList.add("first"); R[R.length-1].classList.add("last"); }
+  let lastOpen=false; setInterval(()=>{ if(!$("pane-cal").hidden&&calSel===todayKey) renderDayLine(); },60000);
+  function renderUp(){ renderDayLine(); const box=$("upList"), photo=calLayer==="photo"; $("upSec").hidden=photo; $("dayFold").classList.toggle("ph",photo); if(photo) $("dayFold").open=true; $("dayFoldT").textContent=md(calSel)+"の写真・天気";
+    box.replaceChildren(); if(photo) return; let n=1, skip=new Set(eventsOn(calSel).filter(isSpan).map(e=>e.id));
     for(let i=1;i<=90&&n<9;i++){ const k=addDays(calSel,i); const evs=eventsOn(k), fresh=evs.some(e=>e.repeat!=="weekly"&&!(isSpan(e)&&skip.has(e.id)))||todosOn(k).some(t=>!t.done&&!papaOnly(t)); evs.filter(isSpan).forEach(e=>skip.add(e.id)); if(!fresh) continue; const r=upDay(k); if(r){ box.append(r); n++; } } }
   /* ホーム：毎週の予定を除いた「次の予定」を3つ */
   function renderHomeNext(){ const box=$("homeNext"); if(!box) return; const L=[]; for(let i=1;i<=60&&L.length<3;i++){ const k=addDays(todayKey,i); eventsOn(k).filter(e=>e.repeat!=="weekly"&&(!isSpan(e)||e.date===k)).forEach(e=>{ if(L.length<3) L.push([k,e]); }); }
@@ -3022,7 +3053,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
   function selectDay(k){
     const oldW=weekStart(calSel); const n=k>calSel?1:-1; calSel=k; renderCal();
     if(weekStart(k)!==oldW) slide($("grid"),n);
-    slide($("cdBody"),n);
+    slide($("dylBoxx"),n);
   }
   function slide(box,n){ if(!box) return; box.classList.remove("slideL","slideR"); void box.offsetWidth; box.classList.add(n>0?"slideL":"slideR"); }
   function renderCal(animate){
@@ -3133,7 +3164,7 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
       area=t.closest("#calMonth")?"cal":t.closest(".mhead,#calLegend")?"":"day";
       if(!area) on=false;
       if(!on) return;
-      sx=lx=e.touches[0].clientX; sy=ly=e.touches[0].clientY; dir=0; box=area==="cal"?$("grid"):$("cdBody");
+      sx=lx=e.touches[0].clientX; sy=ly=e.touches[0].clientY; dir=0; box=area==="cal"?$("grid"):$("dylBoxx");
     },{passive:true});
     pane.addEventListener("touchmove",e=>{
       if(!on) return;
@@ -3191,6 +3222,9 @@ window.addEventListener("error",e=>{ if(e&&e.message&&/Script error/.test(e.mess
     if(!x) setCat("");
     $("evPrivate").checked=x&&x.id?!!x._private:!!window.__meDefault; $("pvtWrap").hidden=(window.__koyomiMe&&window.__koyomiMe())==="mama"&&!$("evPrivate").checked; syncPrivate();
     $("qText").value=""; $("qPrev").hidden=true; multi=[]; $("qMulti").hidden=true; $("quickBox").hidden=!!(x&&x.id); renderFavs(); renderPlPick();
+    { const D=$("evDelBox"), on=!!(x&&x.id&&kind==="ev"); D.hidden=!on; D.replaceChildren(); if(on){ const k=curSel(), ref=()=>db.collection("events").doc(x.id);
+      if(x.repeat==="weekly"&&occursOn(x,k)) D.append(armBtn(md(k)+"だけ消す",async()=>{ await ref().update({skip:(Array.isArray(x.skip)?x.skip:[]).concat(k)}); closeSheet(); }));
+      D.append(armBtn(x.repeat==="weekly"?"毎週分を消す":"この予定を消す",async()=>{ await ref().delete(); closeSheet(); })); } }
     const brief=isMama()&&!(x&&x.id); $("evForm").classList.toggle("brief",brief);
     syncBits(); $("scrim").hidden=false; setTimeout(()=>(brief&&!x?$("qText"):$("evTitle")).focus(),60);
   }
